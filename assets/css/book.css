@@ -1,0 +1,11 @@
+/* Definitions get their own color, so they stand apart from theorems.
+   Everything else comes from the PreTeXt "denver" theme. */
+:root:not(.dark-mode) {
+  --definition-like-border-color: #1d6fa5;
+  --definition-like-body-background: #f1f7fb;
+  --theorem-like-border-color: #8a3fa8;
+  --theorem-like-body-background: #f8f3fa;
+}
+.ptx-content .proof::after {
+  color: #8a3fa8;
+}

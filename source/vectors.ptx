@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter xml:id="vectors"><title>Vectors and area</title>
+<introduction><p>A tile is a closed walk. A ring of decagons is a closed walk too. Vectors describe walks, and two products of vectors measure angles and areas.</p>
+<p>In this chapter you will learn to</p>
+<p><ul><li><p>add steps, and test whether a walk closes;</p></li>
+<li><p>use the dot product for angles and the cross product for sides and areas;</p></li>
+<li><p>find the area of any polygon from its corners;</p></li>
+<li><p>find the length of a median, which the paper needs for Lemma 1.</p></li>
+</ul></p></introduction>
+<section xml:id="les-vectors"><title>Vectors as steps</title>
+<definition xml:id="def-vector"><title>Vector</title><statement><p>A <term>vector</term> in the plane is a pair <m>u=(u_1,u_2)</m> of real numbers. Think of it as a step: <m>u_1</m> across and <m>u_2</m> up. Vectors are added and scaled coordinate by coordinate:
+<md>u+v=(u_1+v_1,\ u_2+v_2),\qquad ku=(ku_1,\ ku_2).</md>
+The <term>length</term> of <m>u</m> is <m>|u|=\sqrt{u_1^2+u_2^2}</m>. A vector of length 1 is a <term>unit vector</term>.</p></statement></definition>
+<p>The step from a point <m>P</m> to a point <m>Q</m> is <m>Q-P</m>, so the distance between them is <m>|Q-P|</m>. The paper usually compares squared distances, to avoid square roots.</p>
+<figure xml:id="fig-vectors"><caption>Left: adding steps. Right: turning an arrow, the subject of the next chapter.</caption><image source="figures/16_vectors" width="85%"><shortdescription>Arrows u and v placed head to tail with their sum; an arrow z and the same arrow turned by 36 degrees.</shortdescription></image></figure>
+<proposition xml:id="prop-closed"><title>Closed walks</title><statement><p>A walk with steps <m>v_1,\dots,v_n</m> ends where it started if and only if <m>v_1+\dots+v_n=0</m>. Changing the order of the steps does not change the end point.</p></statement>
+<proof><p>The walk starts at <m>P</m> and ends at <m>P+v_1+\dots+v_n</m>. This is <m>P</m> exactly when the sum is zero. Addition of vectors does not depend on the order.</p></proof>
+</proposition>
+<example xml:id="ex-walk"><title>Opposite steps cancel</title><statement><p>A walk has steps <m>(1,0)</m>, <m>(2,3)</m>, <m>(-1,0)</m>, <m>(-2,-3)</m>. Does it close?</p></statement>
+<solution><p>Yes. The first and third steps cancel, and so do the second and fourth. They need not be neighbors in the walk. The paper stretches a ring in just this way: it inserts two opposite steps far apart.</p></solution>
+</example>
+<exercise xml:id="chk-close"><statement><p>Three steps of a closed walk are <m>(3,1)</m>, <m>(-1,2)</m> and <m>(1,-5)</m>. What is the fourth and last step, and how long is it?</p></statement>
+<hint><p>All four add up to <m>(0,0)</m>.</p></hint>
+<solution><p>The first three add up to <m>(3,-2)</m>, so the last step is <m>(-3,2)</m>, with length <m>\sqrt{13}</m>.</p></solution>
+</exercise>
+</section>
+<section xml:id="sec-products"><title>Two products</title>
+<definition xml:id="def-dot"><title>Dot product and cross product</title><statement><p>For <m>u=(u_1,u_2)</m> and <m>v=(v_1,v_2)</m>, the <term>dot product</term> and the <term>cross product</term> are the numbers
+<md>u\cdot v=u_1v_1+u_2v_2,\qquad u\times v=u_1v_2-u_2v_1 .</md></p></statement></definition>
+<p>The cross product is the determinant of the <m>2\times2</m> matrix with rows <m>u</m> and <m>v</m>. Both products can be multiplied out like ordinary products. The dot product is symmetric, and <m>u\cdot u=|u|^2</m>. The cross product changes sign: <m>v\times u=-u\times v</m>, and <m>u\times u=0</m>.</p>
+<theorem xml:id="thm-products"><title>What the products measure</title><statement><p>Let <m>\theta</m> be the angle from <m>u</m> to <m>v</m>, counterclockwise. Then
+<md>u\cdot v=|u||v|\cos\theta,\qquad u\times v=|u||v|\sin\theta .</md></p></statement>
+<proof><p>Write <m>u=|u|(\cos\alpha,\sin\alpha)</m> and <m>v=|v|(\cos\beta,\sin\beta)</m>, so <m>\theta=\beta-\alpha</m>. Then
+<md>\begin{aligned}u\cdot v\amp =|u||v|(\cos\alpha\cos\beta+\sin\alpha\sin\beta)=|u||v|\cos(\beta-\alpha),\\u\times v\amp =|u||v|(\cos\alpha\sin\beta-\sin\alpha\cos\beta)=|u||v|\sin(\beta-\alpha).\end{aligned}</md></p></proof>
+</theorem>
+<figure xml:id="fig-cross"><caption>The dot product, the cross product, and the idea of the shoelace formula.</caption><image source="figures/32_dot_cross" width="95%"><shortdescription>A projection of v on u; a parallelogram spanned by u and v; a quadrilateral joined to a point O outside it.</shortdescription></image></figure>
+<p>Three uses follow.</p>
+<p><ul><li><p><m>u\cdot v=0</m> exactly when <m>u</m> and <m>v</m> are perpendicular (or one is zero).</p></li>
+<li><p><m>|u\times v|</m> is the area of the parallelogram with sides <m>u</m> and <m>v</m>. Half of it is the area of the triangle.</p></li>
+<li><p>The sign of <m>(V-U)\times(X-U)</m> tells on which side of the line <m>UV</m> the point <m>X</m> lies: positive for left, negative for right, zero for on the line.</p></li>
+</ul></p>
+<example xml:id="ex-side"><title>Which side?</title><statement><p>Let <m>U=(0,0)</m>, <m>V=(4,1)</m> and <m>X=(2,1)</m>. Is <m>X</m> to the left of the line from <m>U</m> to <m>V</m>?</p></statement>
+<solution><p><m>(4,1)\times(2,1)=4\cdot1-1\cdot2=2\gt 0</m>, so <m>X</m> is on the left.</p></solution>
+</example>
+</section>
+<section xml:id="les-area"><title>Area from coordinates</title>
+<theorem xml:id="thm-shoelace"><title>Shoelace formula</title><statement><p>Let a polygon have corners <m>P_1=(x_1,y_1),\dots,P_m=(x_m,y_m)</m> in counterclockwise order, and put <m>P_{m+1}=P_1</m>. Then
+<md>2\cdot\area=\sum_{i=1}^{m}P_i\times P_{i+1}=\sum_{i=1}^{m}\left(x_iy_{i+1}-x_{i+1}y_i\right).</md></p></statement>
+<proof><p>First take a triangle <m>ABC</m> in counterclockwise order. Twice its area is <m>(B-A)\times(C-A)</m>. Multiply out, using <m>A\times A=0</m> and <m>B\times A=-A\times B</m>:
+<md>\begin{aligned}(B-A)\times(C-A)\amp =B\times C-B\times A-A\times C\\\amp =A\times B+B\times C+C\times A .\end{aligned}</md>
+That is the formula for <m>m=3</m>. Now cut the polygon into triangles by diagonals, and add up their formulas. Each diagonal <m>PQ</m> belongs to two triangles, once in the direction <m>P\times Q</m> and once as <m>Q\times P</m>. These cancel. Only the sides of the polygon remain.</p></proof>
+</theorem>
+<example xml:id="ex-shoe"><title>A triangle</title><statement><p>Find the area of the triangle <m>(0,0),(4,0),(1,3)</m>.</p></statement>
+<solution><p>The terms are <m>0</m>, then <m>4\cdot3-1\cdot0=12</m>, then <m>0</m>. The area is 6. Check: <m>\frac12\cdot4\cdot3=6</m>.</p></solution>
+</example>
+<p>Canceling along shared sides is an idea to remember. It returns at the end of the book, as the proof that a checked filling has no gaps.</p>
+<proposition xml:id="prop-tile-areas"><title>Areas of the tiles</title><statement><p>With <m>s=\sin36\dg</m>, the bowtie has area <m>(2\tau-1)s\approx1.314</m> and the bobbin has area <m>(\tau+2)s\approx2.127</m>. The bobbin is exactly <m>\tau</m> times as large as the bowtie.</p></statement>
+<proof><p>Cut the bowtie at its waist into two equal trapezoids. The waist has length <m>1-2\cos72\dg=2-\tau</m>, and the height is <m>\sin72\dg=\tau s</m>. So the area is
+<md>2\cdot\frac{1+(2-\tau)}2\cdot\tau s=(3-\tau)\tau s=(3\tau-\tau-1)s=(2\tau-1)s .</md>
+Cut the bobbin along the line joining its two sharp corners into two equal trapezoids. The parallel sides are 1 and <m>1+2\cos36\dg=1+\tau</m>, and the height is <m>s</m>. The area is <m>2\cdot\frac{1+(1+\tau)}2\cdot s=(\tau+2)s</m>. Finally, <m>\tau(2\tau-1)=2\tau^2-\tau=\tau+2</m>.</p></proof>
+</proposition>
+</section>
+<section xml:id="sec-median"><title>Midpoints and the median formula</title>
+<theorem xml:id="thm-parallelogram"><title>Parallelogram law</title><statement><p>For any vectors <m>u</m> and <m>v</m>, <m>|u+v|^2+|u-v|^2=2|u|^2+2|v|^2</m>.</p></statement>
+<proof><p><m>|u\pm v|^2=(u\pm v)\cdot(u\pm v)=|u|^2\pm2\,u\cdot v+|v|^2</m>. Add the two versions. The dot products cancel.</p></proof>
+</theorem>
+<p>In words: the squares of the two diagonals of a parallelogram add up to the squares of its four sides. A triangle is half of a parallelogram, and its median is half of a diagonal. That gives a formula for the distance from a point to the midpoint of a segment.</p>
+<corollary xml:id="cor-median"><title>Median formula</title><statement><p>Let <m>M</m> be the midpoint of <m>UV</m>. For every point <m>X</m>,
+<md>|XM|^2=\frac{|XU|^2+|XV|^2}2-\frac{|UV|^2}4 .</md></p></statement>
+<proof><p>Use the parallelogram law with <m>u=U-X</m> and <m>v=V-X</m>. Then <m>u+v=2(M-X)</m> and <m>u-v=U-V</m>. So <m>4|XM|^2+|UV|^2=2|XU|^2+2|XV|^2</m>. Divide by 4.</p></proof>
+</corollary>
+<example xml:id="ex-median-num"><title>A first estimate</title><statement><p>The points <m>U</m> and <m>V</m> are <m>3.618</m> apart, and <m>X</m> is at least <m>3.451</m> from both. How close can <m>X</m> be to the midpoint of <m>UV</m>?</p></statement>
+<solution><p><m>|XM|^2\ge3.451^2-3.618^2/4\approx11.91-3.27=8.64</m>, so <m>|XM|\ge2.939</m>. This number appears in Lemma 1 of the paper.</p></solution>
+</example>
+</section>
+<exercises xml:id="exercises-vectors"><title>Exercises</title><introduction></introduction>
+<exercisegroup><title>Warm-up</title>
+<exercise><statement><p>A walk has steps <m>(3,1)</m>, <m>(-1,2)</m>, <m>(-2,-3)</m>. Does it return to its start?</p></statement>
+<hint><p>Add the first coordinates, then the second.</p></hint>
+<solution><p>Yes. Across: <m>3-1-2=0</m>. Up: <m>1+2-3=0</m>.</p></solution>
+</exercise>
+<exercise><statement><p>Find the area of the quadrilateral <m>(0,0),(5,1),(6,4),(1,3)</m>.</p></statement>
+<hint><p>Shoelace, four terms.</p></hint>
+<solution><p>The terms are <m>0</m>, <m>5\cdot4-6\cdot1=14</m>, <m>6\cdot3-1\cdot4=14</m>, <m>0</m>. The area is 14.</p></solution>
+</exercise>
+<exercise><statement><p>Half a bowtie is the trapezoid with corners <m>(0,0)</m>, <m>(1,0)</m>, <m>(1-c,\tau s)</m>, <m>(c,\tau s)</m>, where <m>c=\cos72\dg</m>. Use the shoelace formula to find its area, then double it.</p></statement>
+<hint><p>You will need <m>1-2c=2-\tau</m>.</p></hint>
+<solution><p>The four terms are <m>0</m>, then <m>\tau s</m>, then <m>(1-c)\tau s-c\tau s=(1-2c)\tau s</m>, and <m>0</m>. The sum is <m>(3-\tau)\tau s=(2\tau-1)s</m>. The trapezoid's area is half of that. Doubling gives the bowtie: <m>(2\tau-1)s</m>.</p></solution>
+</exercise>
+</exercisegroup>
+<exercisegroup><title>Problems</title>
+<exercise><statement><p>Show that the triangle inequality <m>|u+v|\le|u|+|v|</m> follows from <m>u\cdot v\le|u||v|</m>.</p></statement>
+<hint><p>Compare the squares of both sides.</p></hint>
+<solution><p><m>|u+v|^2=|u|^2+2u\cdot v+|v|^2\le|u|^2+2|u||v|+|v|^2=(|u|+|v|)^2</m>. Both sides are non-negative, so we may take roots.</p></solution>
+</exercise>
+<exercise><statement><p>A polygon has all its corners at points with whole-number coordinates. Show that twice its area is a whole number. Can an equilateral triangle have all its corners at such points?</p></statement>
+<hint><p>Suppose the side is <m>a</m>. Then <m>a^2</m> is a whole number. What is the area?</p></hint>
+<solution><p>Each shoelace term is a whole number, so twice the area is one too. An equilateral triangle with side <m>a</m> has area <m>\frac{\sqrt3}4a^2</m>. Since <m>a^2</m> is a sum of two squares of whole numbers, it is a positive whole number, and twice the area would be <m>\frac{\sqrt3}2a^2</m>, which is irrational. So it is impossible.</p></solution>
+</exercise>
+<exercise><statement><p>Use the dot product to show that the diagonals of a rhombus are perpendicular.</p></statement>
+<hint><p>If the sides are <m>u</m> and <m>v</m>, the diagonals are <m>u+v</m> and <m>u-v</m>.</p></hint>
+<solution><p><m>(u+v)\cdot(u-v)=|u|^2-|v|^2=0</m>, because the sides are equal.</p></solution>
+</exercise>
+<exercise><statement><p>Two segments <m>UV</m> and <m>WZ</m> have midpoints <m>M</m> and <m>N</m>. Show that
+<md>\begin{aligned}|MN|^2={}\amp \tfrac14\left(|UW|^2+|UZ|^2+|VW|^2+|VZ|^2\right)\\\amp -\tfrac14\left(|UV|^2+|WZ|^2\right).\end{aligned}</md></p></statement>
+<hint><p>Apply the median formula three times: to <m>N</m> and <m>UV</m>, then to <m>U</m> and <m>WZ</m>, then to <m>V</m> and <m>WZ</m>.</p></hint>
+<solution><p>First, <m>|MN|^2=\frac12(|NU|^2+|NV|^2)-\frac14|UV|^2</m>. Next, <m>|NU|^2=\frac12(|UW|^2+|UZ|^2)-\frac14|WZ|^2</m>, and the same with <m>V</m>. Put these in. The two terms <m>-\frac14|WZ|^2</m> are averaged, which gives <m>-\frac14|WZ|^2</m>. The paper uses this for two connectors.</p></solution>
+</exercise>
+</exercisegroup>
+</exercises>
+</chapter>

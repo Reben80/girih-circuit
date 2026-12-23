@@ -1,10 +1,10 @@
-# Study guide: When short-span girih circuits fail to tile
+# Girih Circuit
 
-A study guide for the paper *When short-span girih circuits fail to tile* by Dr. Rebin Muhammad (Montgomery College), written in [PreTeXt](https://pretextbook.org).
+A self-study textbook that leads from high-school geometry to the paper *When short-span girih circuits fail to tile* by Dr. Rebin Muhammad (Montgomery College), written in [PreTeXt](https://pretextbook.org).
 
 **Read it online:** https://reben80.github.io/girih-study-guide/
 
-It covers the prerequisites from scratch, the paper section by section, 30 exercises with solutions, a poster plan, and the full proofs.
+Seven foundation chapters (polygons, the golden ratio, vectors, complex numbers, groups, rings, tilings) come first, with definitions, proofs, examples, and problems with hints and solutions. Then the paper is explained section by section.
 
 ## What is here
 

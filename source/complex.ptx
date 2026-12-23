@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter xml:id="complex"><title>Complex numbers</title>
+<introduction><p>Complex numbers are vectors that can also be multiplied, and multiplication turns them. That is exactly what we need for tiles, whose sides turn by multiples of <m>36\dg</m>.</p>
+<p>In this chapter you will learn to</p>
+<p><ul><li><p>calculate with complex numbers, including division;</p></li>
+<li><p>read multiplication as turning and stretching;</p></li>
+<li><p>find all roots of unity and place them on a circle;</p></li>
+<li><p>decide when unit steps in the ten directions add up to zero.</p></li>
+</ul></p></introduction>
+<section xml:id="sec-complex-def"><title>The complex numbers</title>
+<definition xml:id="def-complex"><title>Complex number</title><statement><p>A <term>complex number</term> is an expression <m>z=x+iy</m> with real numbers <m>x</m> and <m>y</m>, where <m>i</m> is a symbol with <m>i^2=-1</m>. The number <m>x</m> is the <term>real part</term> of <m>z</m>, and <m>y</m> is its <term>imaginary part</term>. The set of all complex numbers is written <m>\mathbb C</m>. We add and multiply as usual, and replace <m>i^2</m> by <m>-1</m>:
+<md>\begin{aligned}(a+bi)+(c+di)\amp =(a+c)+(b+d)i,\\(a+bi)(c+di)\amp =(ac-bd)+(ad+bc)i.\end{aligned}</md></p></statement></definition>
+<p>We draw <m>x+iy</m> as the point or arrow <m>(x,y)</m>. This picture is called the <term>complex plane</term>. Addition is addition of vectors.</p>
+<example xml:id="ex-cmult"><title>A product</title><statement><p>Compute <m>(2+3i)(1-4i)</m>.</p></statement>
+<solution><p><m>2-8i+3i-12i^2=2-5i+12=14-5i</m>.</p></solution>
+</example>
+<definition xml:id="def-conj"><title>Conjugate and modulus</title><statement><p>The <term>conjugate</term> of <m>z=x+iy</m> is <m>\bar z=x-iy</m>, its mirror image in the horizontal axis. The <term>modulus</term> of <m>z</m> is its length, <m>|z|=\sqrt{x^2+y^2}</m>.</p></statement></definition>
+<proposition xml:id="prop-conj"><title>Rules</title><statement><p>For all complex numbers <m>z</m> and <m>w</m>:</p>
+<p><ol><li><p><m>z\bar z=|z|^2</m>;</p></li>
+<li><p><m>\overline{z+w}=\bar z+\bar w</m> and <m>\overline{zw}=\bar z\,\bar w</m>;</p></li>
+<li><p><m>|zw|=|z||w|</m>;</p></li>
+<li><p>if <m>z\ne0</m>, then <m>\dfrac1z=\dfrac{\bar z}{|z|^2}</m>.</p></li>
+</ol></p></statement>
+<proof><p>For the first rule, <m>(x+iy)(x-iy)=x^2-i^2y^2=x^2+y^2</m>. The second rule is checked by multiplying out both sides. For the third, <m>|zw|^2=zw\,\overline{zw}=z\bar z\,w\bar w=|z|^2|w|^2</m>. For the fourth, multiply <m>\bar z/|z|^2</m> by <m>z</m> and use the first rule.</p></proof>
+</proposition>
+<example xml:id="ex-cdiv"><title>Division</title><statement><p>Write <m>\dfrac{3+i}{1+2i}</m> in the form <m>x+iy</m>.</p></statement>
+<solution><p>Multiply top and bottom by the conjugate <m>1-2i</m>: <m>\dfrac{(3+i)(1-2i)}{5}=\dfrac{3-6i+i+2}{5}=1-i</m>.</p></solution>
+</example>
+<historical><title>Why anyone believed in them</title><p>In the sixteenth century Italian mathematicians found a formula for cubic equations. For <m>x^3=15x+4</m> it leads through <m>\sqrt{-121}</m>, although the equation has the ordinary solution <m>x=4</m>. Rafael Bombelli calculated with such roots by fixed rules and got the right answer. The picture as a plane came more than two hundred years later, with Wessel, Argand and Gauss.</p></historical>
+</section>
+<section xml:id="les-complex"><title>Multiplication turns</title>
+<definition xml:id="def-polar"><title>Polar form</title><statement><p>Every complex number <m>z\ne0</m> can be written as <m>z=r(\cos\theta+i\sin\theta)</m>, with <m>r=|z|</m> and an angle <m>\theta</m>, its <term>argument</term>. The argument is determined up to multiples of <m>360\dg</m>. We use the short notation
+<md>e^{i\theta}=\cos\theta+i\sin\theta .</md></p></statement></definition>
+<p>The notation <m>e^{i\theta}</m> comes from calculus, where <m>\theta</m> is measured in radians (<m>180\dg=\pi</m>). In this book you may read it as <q>the unit arrow at angle <m>\theta</m></q>. The next theorem shows why a power is the right notation.</p>
+<theorem xml:id="thm-rotation"><title>Lengths multiply, angles add</title><statement><p><md>r e^{i\alpha}\cdot t e^{i\beta}=rt\,e^{i(\alpha+\beta)} .</md></p></statement>
+<proof><p>Multiply out and use the addition formulas:
+<md>\begin{aligned}\amp (\cos\alpha+i\sin\alpha)(\cos\beta+i\sin\beta)\\\amp =(\cos\alpha\cos\beta-\sin\alpha\sin\beta)+i(\sin\alpha\cos\beta+\cos\alpha\sin\beta)\\\amp =\cos(\alpha+\beta)+i\sin(\alpha+\beta).\end{aligned}</md></p></proof>
+</theorem>
+<p>So multiplying by a unit arrow <m>e^{i\beta}</m> is a rotation by <m>\beta</m>. Multiplying by <m>i=e^{i\pi/2}</m> is a quarter turn, and two quarter turns give <m>i^2=-1</m>, a half turn. The mysterious rule <m>i^2=-1</m> is a statement about turning.</p>
+<figure xml:id="fig-cplane"><caption>Left: modulus, angle and conjugate. Middle: multiplying by <m>w</m> turns and stretches the blue triangle into the orange one. Right: powers of one number turn by the same angle each time.</caption><image source="figures/33_complex_plane" width="95%"><shortdescription>A complex number and its mirror image; two similar triangles; a spiral of thirteen points.</shortdescription></image></figure>
+<corollary xml:id="cor-demoivre"><title>De Moivre's formula</title><statement><p>For every whole number <m>k</m>, <m>(\cos\theta+i\sin\theta)^k=\cos k\theta+i\sin k\theta</m>.</p></statement>
+</corollary>
+<example xml:id="ex-double"><title>Trigonometry for free</title><statement><p>Use the case <m>k=2</m> to find formulas for <m>\cos2\theta</m> and <m>\sin2\theta</m>.</p></statement>
+<solution><p><m>(\cos\theta+i\sin\theta)^2=(\cos^2\theta-\sin^2\theta)+i(2\sin\theta\cos\theta)</m>. Compare real and imaginary parts: <m>\cos2\theta=\cos^2\theta-\sin^2\theta</m> and <m>\sin2\theta=2\sin\theta\cos\theta</m>.</p></solution>
+</example>
+<remark xml:id="sec-complex-remark"><title>Rotation as a matrix</title><p>If you know matrices: multiplying <m>x+iy</m> by <m>\cos\theta+i\sin\theta</m> does the same to <m>(x,y)</m> as the rotation matrix
+<md>\begin{pmatrix}\cos\theta\amp -\sin\theta\\\sin\theta\amp \cos\theta\end{pmatrix}.</md></p></remark>
+<exercise xml:id="chk-rot"><statement><p>Turn the point <m>2+i</m> by <m>90\dg</m> counterclockwise about the origin, and then about the point <m>1</m>.</p></statement>
+<hint><p>For the second part, move the point <m>1</m> to the origin first, turn, and move back.</p></hint>
+<solution><p>About the origin: <m>i(2+i)=-1+2i</m>. About 1: <m>1+i(2+i-1)=1+i(1+i)=1+i-1=i</m>.</p></solution>
+</exercise>
+</section>
+<section xml:id="sec-roots"><title>Roots of unity</title>
+<definition xml:id="def-root"><title>Root of unity</title><statement><p>Let <m>n\ge1</m>. A complex number <m>z</m> with <m>z^n=1</m> is an <m>n</m>th <term>root of unity</term>. It is <term>primitive</term> if no smaller positive power of it is 1.</p></statement></definition>
+<theorem xml:id="thm-roots"><title>All roots of unity</title><statement><p>There are exactly <m>n</m> of them: <m>1,\omega,\omega^2,\dots,\omega^{n-1}</m>, where <m>\omega=e^{2\pi i/n}</m> is the unit arrow at angle <m>360\dg/n</m>. They are the corners of a regular <m>n</m>-gon.</p></statement>
+<proof><p>Let <m>z=re^{i\theta}</m> and <m>z^n=1</m>. Then <m>r^n=1</m>, so <m>r=1</m>, and <m>n\theta</m> is a multiple of <m>360\dg</m>. So <m>\theta=k\cdot360\dg/n</m> for a whole number <m>k</m>. The values <m>k=0,1,\dots,n-1</m> give different arrows, and after that they repeat.</p></proof>
+</theorem>
+<figure xml:id="fig-roots"><caption>Roots of unity for <m>n=3,4,5,10</m>. The red ones are primitive.</caption><image source="figures/34_roots" width="98%"><shortdescription>An equilateral triangle, a square, a regular pentagon and a regular decagon on the unit circle.</shortdescription></image></figure>
+<example xml:id="ex-famous-roots"><title>Famous cases</title><p><ul><li><p><m>n=2</m>: the roots are <m>1</m> and <m>-1</m>.</p></li>
+<li><p><m>n=3</m>: the roots are <m>1</m>, <m>\omega=\frac{-1+i\sqrt3}2</m> and <m>\omega^2</m>.</p></li>
+<li><p><m>n=4</m>: the roots are <m>1,i,-1,-i</m>.</p></li>
+<li><p><m>n=5</m>: the real part of the first root is <m>\cos72\dg=\frac{\tau-1}2</m>. The golden ratio hides in the pentagon again.</p></li>
+</ul></p></example>
+<theorem xml:id="thm-root-sum"><title>They add up to zero</title><statement><p>For <m>n\ge2</m>, <m>1+\omega+\omega^2+\dots+\omega^{n-1}=0</m>.</p></statement>
+<proof><p>Call the sum <m>S</m>. Multiplying by <m>\omega</m> moves every root to the next one, so <m>\omega S=S</m>, that is, <m>(\omega-1)S=0</m>. Since <m>\omega\ne1</m>, we get <m>S=0</m>.</p></proof>
+</theorem>
+<p>In pictures: turning the regular <m>n</m>-gon by one step leaves it unchanged, so its sum of arrows is unchanged too. The only arrow that a rotation leaves unchanged is zero.</p>
+</section>
+<section xml:id="sec-ten"><title>The ten directions</title>
+<definition xml:id="def-zeta"><title>Zeta and the digit code</title><statement><p>Throughout the book,
+<md>\z=e^{i\pi/5}=\cos36\dg+i\sin36\dg .</md>
+It is a primitive tenth root of unity. The arrow <m>\z^k</m> points at <m>36k\dg</m>. We often write only the digit <m>k</m> for the step <m>\z^k</m>, and a word of digits for a walk.</p></statement></definition>
+<figure xml:id="fig-directions"><caption>Left: the ten directions. Right: the outline of a bowtie as a walk of six steps.</caption><image source="figures/02_directions" width="88%"><shortdescription>Ten arrows from one point numbered 0 to 9 at multiples of 36 degrees; a bowtie outline drawn with arrows labelled 0, 3, 2, 5, 8, 7.</shortdescription></image></figure>
+<example xml:id="ex-bowtie-word"><title>The bowtie</title><statement><p>The word <m>0,3,2,5,8,7</m> means: walk one unit at <m>0\dg</m>, then at <m>108\dg</m>, <m>72\dg</m>, <m>180\dg</m>, <m>288\dg</m>, <m>252\dg</m>. Show that the walk closes.</p></statement>
+<solution><p>Digits that differ by 5 are opposite, because <m>\z^5=-1</m>. The pairs are 0 and 5, 3 and 8, 2 and 7. All steps cancel.</p></solution>
+</example>
+<p>So far we know two ways for steps to cancel: opposite pairs, and five evenly spaced arrows. The next theorem says that there are no others.</p>
+<theorem xml:id="thm-vanish"><title>When steps in ten directions close up</title><statement><p>Take <m>a_k</m> steps in direction <m>k</m>, for <m>k=0,\dots,9</m>, and let <m>b_k=a_k-a_{k+5}</m> for <m>k=0,\dots,4</m>. The walk closes if and only if
+<md>b_0=-b_1=b_2=-b_3=b_4 .</md></p></statement>
+<proof><p>Since <m>\z^{k+5}=-\z^k</m>, the sum of the steps is <m>b_0+b_1\z+b_2\z^2+b_3\z^3+b_4\z^4</m>. The five evenly spaced arrows give <m>1+\z^2+\z^4+\z^6+\z^8=0</m>, and replacing <m>\z^6=-\z</m>, <m>\z^8=-\z^3</m> we get
+<md>\z^4=\z^3-\z^2+\z-1 .</md>
+So the sum equals <m>(b_0-b_4)+(b_1+b_4)\z+(b_2-b_4)\z^2+(b_3+b_4)\z^3</m>. If the condition of the theorem holds, all four brackets are 0.</p>
+<p>For the converse we must show: if <m>p+q\z+r\z^2+t\z^3=0</m> with rational <m>p,q,r,t</m>, then all four are 0. Look at the imaginary part. The sines of <m>36\dg,72\dg,108\dg</m> are <m>s,\tau s,\tau s</m>. So <m>q+(r+t)\tau=0</m>, and comparing coefficients gives <m>q=0</m> and <m>t=-r</m>. Now the real part. The cosines of <m>72\dg</m> and <m>108\dg</m> are <m>\frac{\tau-1}2</m> and <m>-\frac{\tau-1}2</m>. So <m>p+r\frac{\tau-1}2+r\frac{\tau-1}2=p+r(\tau-1)=0</m>, and comparing coefficients gives <m>r=0</m> and <m>p=0</m>.</p></proof>
+</theorem>
+<p>In words: after canceling opposite pairs, what is left must be equally many of all even digits, or equally many of all odd digits.</p>
+<figure xml:id="fig-vanish"><caption>Every closed walk in the ten directions is made of opposite pairs and pentagons.</caption><image source="figures/35_vanishing" width="98%"><shortdescription>An opposite pair, two pentagons made of even and odd digits, and the outline of a bobbin.</shortdescription></image></figure>
+<exercise xml:id="chk-vanish"><statement><p>Which of these walks close? (a) <c>013568</c> (b) <c>02468</c> (c) <c>112466</c></p></statement>
+<hint><p>Cancel digits that differ by 5. What is left?</p></hint>
+<solution><p>(a) Cancel 0 with 5, 1 with 6, 3 with 8. It closes. (b) Nothing cancels, but these are the five even digits. It closes. (c) Cancel 1 with 6 twice. The digits 2 and 4 are left, so it does not close.</p></solution>
+</exercise>
+</section>
+<exercises xml:id="exercises-complex"><title>Exercises</title><introduction></introduction>
+<exercisegroup><title>Warm-up</title>
+<exercise><statement><p>Compute (a) <m>(1+i)^2</m>, (b) <m>(1+i)^8</m>, (c) <m>1/(3-4i)</m>.</p></statement>
+<hint><p>For (b), square the answer of (a) twice.</p></hint>
+<solution><p>(a) <m>2i</m>. (b) <m>(2i)^4=16</m>. (c) <m>(3+4i)/25</m>.</p></solution>
+</exercise>
+<exercise><statement><p>The bobbin has direction word <m>0,3,4,5,8,9</m>. Show that it closes. Then find its six corner angles from the turns.</p></statement>
+<hint><p>A turn of <m>t</m> digits leaves an interior angle of <m>180\dg-36t\dg</m>.</p></hint>
+<solution><p>Opposite pairs 0 and 5, 3 and 8, 4 and 9 cancel. The turns between consecutive digits are 3, 1, 1, 3, 1, and 1 (from 9 back to 0). So the angles are <m>72\dg,144\dg,144\dg,72\dg,144\dg,144\dg</m>.</p></solution>
+</exercise>
+<exercise><statement><p>Find all solutions of <m>z^4=-4</m>.</p></statement>
+<hint><p>What are the length and the possible angles of <m>z</m>?</p></hint>
+<solution><p><m>|z|^4=4</m>, so <m>|z|=\sqrt2</m>. The angle satisfies <m>4\theta=180\dg</m> up to full turns, so <m>\theta=45\dg,135\dg,225\dg,315\dg</m>. The solutions are <m>\pm1\pm i</m>.</p></solution>
+</exercise>
+</exercisegroup>
+<exercisegroup><title>Problems</title>
+<exercise><statement><p>Show that <m>\z+\z^{-1}=\tau</m> and <m>\z^2+\z^{-2}=\tau-1</m>.</p></statement>
+<hint><p><m>\z^{-1}</m> is the conjugate of <m>\z</m>.</p></hint>
+<solution><p>A number plus its conjugate is twice the real part. So the sums are <m>2\cos36\dg=\tau</m> and <m>2\cos72\dg=\tau-1</m>.</p></solution>
+</exercise>
+<exercise><statement><p>Start from <m>1+\z^2+\z^{-2}+\z^4+\z^{-4}=0</m>. Rewrite it in terms of <m>x=\z^2+\z^{-2}</m>, and find <m>\cos72\dg</m> from it.</p></statement>
+<hint><p><m>x^2=\z^4+2+\z^{-4}</m>.</p></hint>
+<solution><p><m>\z^4+\z^{-4}=x^2-2</m>, so <m>1+x+x^2-2=0</m>, that is <m>x^2+x-1=0</m>. The positive solution is <m>x=\frac{-1+\sqrt5}2=\tau-1</m>. Since <m>x=2\cos72\dg</m>, we get <m>\cos72\dg=\frac{\tau-1}2</m>.</p></solution>
+</exercise>
+<exercise><statement><p>Show that <m>\z^5+\z^7+\z^9=\z^6+\z^8</m>. (The paper uses this to get from its ring of 14 to its ring of 15.)</p></statement>
+<hint><p>Move everything to one side and replace <m>-\z^6</m> and <m>-\z^8</m> by other powers.</p></hint>
+<solution><p><m>-\z^6=\z</m> and <m>-\z^8=\z^3</m>. So the claim is <m>\z+\z^3+\z^5+\z^7+\z^9=0</m>. These are the five odd digits, evenly spaced arrows, which add up to 0.</p></solution>
+</exercise>
+<exercise><statement><p>Can a closed walk have an odd number of unit steps in the ten directions? What is the smallest odd number possible?</p></statement>
+<hint><p>Use Theorem<nbsp/><xref ref="thm-vanish" text="global"/>. What is left after canceling pairs?</p></hint>
+<solution><p>After canceling pairs, <m>5m</m> steps are left, where <m>m=|b_0|</m>. The total has the same parity as <m>m</m>. For an odd total <m>m</m> must be odd, so at least 5 steps are needed. The pentagon <c>02468</c> shows that 5 is possible.</p></solution>
+</exercise>
+<exercise><statement><p>Let <m>z</m> and <m>w</m> be complex numbers. Show that the real part of <m>\bar zw</m> is the dot product of the arrows <m>z</m> and <m>w</m>, and the imaginary part is their cross product.</p></statement>
+<hint><p>Write <m>z=u_1+iu_2</m> and <m>w=v_1+iv_2</m>.</p></hint>
+<solution><p><m>(u_1-iu_2)(v_1+iv_2)=(u_1v_1+u_2v_2)+i(u_1v_2-u_2v_1)</m>.</p></solution>
+</exercise>
+</exercisegroup>
+</exercises>
+</chapter>

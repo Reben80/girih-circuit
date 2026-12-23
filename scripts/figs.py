@@ -319,6 +319,236 @@ def f_blocked14():
         for z,d in bl: w=z+Z[d];ax.plot([z.real,w.real],[z.imag,w.imag],color=RED,lw=5)
         ax.set_title(g,fontsize=12.5)
     save(f,'26_blocked14')
+
+# ---- figures for the foundation chapters ----
+BLUE='#2c6fa8';GRN='#1c8a3c';PALE='#c5d0d8'
+def reg(n,r=1,rot=0,c=0j): return [c+r*cmath.exp(1j*(2*math.pi*k/n+rot)) for k in range(n)]
+def seg(ax,a,b,**k): ax.plot([a.real,b.real],[a.imag,b.imag],**k)
+def dot(ax,z,c=INK,ms=7,**k): ax.plot(z.real,z.imag,'o',color=c,ms=ms,**k)
+def axes(ax): ax.axhline(0,color=PALE,lw=1,zorder=0);ax.axvline(0,color=PALE,lw=1,zorder=0)
+def f_turning():
+    f,a=plt.subplots(1,2,figsize=(13,5));ax=a[0];p=[0j,3+0j,3.9+1.6j,2+2.9j,-.4+1.9j];poly(ax,p,DEC,lw=1.6)
+    for z in(p[2],p[3]): seg(ax,p[0],z,color=MUT,ls='--',lw=1.3)
+    for i in range(1,4): txt(ax,sum((p[0],p[i],p[i+1]))/3,'180°',fontsize=13)
+    fin(ax,-.7,4.4,-.4,3.2);ax.set_title('5 sides, 3 triangles: angle sum 3 × 180° = 540°',fontsize=13)
+    ax=a[1];poly(ax,p,'#eef4fa',lw=1.6);n=5
+    for i in range(n):
+        v=p[i];u=(v-p[i-1])/abs(v-p[i-1]);w=(p[(i+1)%n]-v)/abs(p[(i+1)%n]-v);seg(ax,v,v+.85*u,color=MUT,ls='--');t0=math.degrees(cmath.phase(u));t=math.degrees(cmath.phase(w/u))
+        ax.add_patch(Arc((v.real,v.imag),1,1,theta1=t0,theta2=t0+t,color=RED,lw=2));txt(ax,v+.78*cmath.exp(1j*math.radians(t0+t/2)),f'{t:.0f}°',color=RED,fontsize=11)
+    fin(ax,-1.4,5,-.7,3.8);ax.set_title('Walking once around: the red turns add to 360°',fontsize=13);save(f,'27_turning')
+def f_convex():
+    f,a=plt.subplots(1,3,figsize=(14,4.4));ax=a[0];p=walk(BB);poly(ax,p,BOB);u,v=.1+.3j+0j,.9+1.6j;c=cen(p);u,v=c-.9+.1j,c+.5+.45j;seg(ax,u,v,color=INK,lw=2);dot(ax,u);dot(ax,v);fin(ax,-1.1,2.1,-.2,1.6);ax.set_title('Convex: every segment stays inside',fontsize=12)
+    ax=a[1];p=walk(BT);poly(ax,p,BOW);u,v=.12+.1j,.12+1.8j;seg(ax,u,v,color=RED,lw=2);dot(ax,u);dot(ax,v);fin(ax,-1,2,-.15,2.05);ax.set_title('Not convex: this segment leaves',fontsize=12)
+    ax=a[2];q=[T*z*.62-1.15 for z in Z];poly(ax,q,DEC);r=[z*.8+cmath.rect(1.4,0) -.75-.2j for z in walk(BB,1)];
+    e=max(z.real for z in q);r=[z*1 for z in walk(BB,2)];sh=e+.12-min(z.real for z in r);r=[z+sh-.6j for z in r];poly(ax,r,BOB);xx=e+.06;ax.plot([xx,xx],[-1.2,1.6],color=RED,lw=2,ls='--');fin(ax,-2.4,2.3,-1.25,1.65);ax.set_title('A separating line: no overlap',fontsize=12);save(f,'28_convex')
+def f_regular():
+    f,a=plt.subplots(1,3,figsize=(14,4.7));cols=(DEC,BOW,BOB)
+    for ax,n in zip(a,(3,4,6)):
+        w=2.6
+        if n==4:
+            for i in range(-3,4):
+                for j in range(-3,4): poly(ax,[i+j*1j,i+1+j*1j,i+1+(j+1)*1j,i+(j+1)*1j],cols[(i+j)%2])
+            m=4
+        else:
+            h=cmath.exp(1j*math.pi/3)
+            if n==3:
+                for i in range(-6,7):
+                    for j in range(-4,5): o=i+j*h;poly(ax,[o,o+1,o+h],cols[0]);poly(ax,[o+1,o+1+h,o+h],cols[1])
+                m=6
+            else:
+                for i in range(-4,5):
+                    for j in range(-4,5): o=(1+h)*i+(h*(1+h))*j;poly(ax,[o+z-1 for z in reg(6)],cols[(i-j)%3])
+                m=3
+        dot(ax,0j,RED,10);fin(ax,-w,w,-1.9,1.9);an=180-360//n;ax.set_title(f'{m} × {an}° = 360°',fontsize=14)
+        for t in ax.patches: t.set_clip_on(True)
+    save(f,'29_regular_tilings')
+def f_rect():
+    f,a=plt.subplots(1,2,figsize=(13.5,5));ax=a[0];x0,y0,x1,y1=0,0,13,8;F=[8,5,3,2,1,1];cc=['#cfe4f7','#f9cf8f','#a9ded5','#dfe7ee','#f3b0b0','#e3f5e3']
+    for i,q in enumerate(F):
+        d=i%4
+        if d==0:s0=(x0,y0);x0+=q;ctr=(x0,y0);th=(90,180)
+        elif d==1:s0=(x0,y1-q);y1-=q;ctr=(x0,y1);th=(0,90)
+        elif d==2:s0=(x1-q,y0 if 0 else y1-q);x1-=q;ctr=(x1,y1);th=(270,360)
+        else:s0=(x0,y0);y0+=q;ctr=(x1,y0);th=(180,270)
+        ax.add_patch(plt.Rectangle(s0,q,q,fc=cc[i],ec=INK,lw=1.2));ax.text(s0[0]+q/2,s0[1]+q/2,str(q),ha='center',va='center',fontsize=9+q*1.6)
+    fin(ax,-.2,13.2,-.2,8.2);ax.set_title('Squares with Fibonacci sides: 13 / 8 = 1.625',fontsize=13)
+    ax=a[1];F=[1,1]
+    while len(F)<12: F.append(F[-1]+F[-2])
+    r=[F[i+1]/F[i] for i in range(9)];ax.axhline(T,color=RED,lw=1.6);ax.plot(range(1,10),r,'-o',color=BLUE,lw=2,ms=7);ax.text(9.2,T+.03,'τ ≈ 1.618',color=RED,ha='right',fontsize=12)
+    for i in range(5): ax.text(i+1.12,r[i]+(.055 if i%2 else -.07),f'{F[i+1]}/{F[i]}',fontsize=11)
+    ax.set_ylim(.85,2.15);ax.set_xticks(range(1,10));ax.set_xlabel('position in the sequence')
+    for k in('top','right'): ax.spines[k].set_visible(False)
+    ax.set_title('Ratios of neighbors close in on τ',fontsize=13);save(f,'30_fibonacci')
+def f_pent():
+    f,a=plt.subplots(1,2,figsize=(12,5.4));ax=a[0];p=reg(5,1,math.pi/2);poly(ax,p,'#eef4fa',lw=2)
+    for i in range(5): seg(ax,p[i],p[(i+2)%5],color=BLUE,lw=1.5)
+    seg(ax,p[2],p[3],color=INK,lw=4);seg(ax,p[1],p[4],color=RED,lw=4);txt(ax,(p[2]+p[3])/2-.12j,'side 1',fontsize=13);txt(ax,(p[1]+p[4])/2+.13j,'diagonal τ',color=RED,fontsize=13,bbox=dict(fc='white',ec='none',pad=1));fin(ax,-1.2,1.2,-1.1,1.15);ax.set_title('In a regular pentagon, diagonal : side = τ',fontsize=13)
+    ax=a[1];q=reg(5,1,math.pi/2)
+    for k in range(4):
+        poly(ax,q,('#cfe4f7','#f9cf8f','#a9ded5','#f3b0b0')[k],lw=1.3)
+        for i in range(5): seg(ax,q[i],q[(i+2)%5],color=INK,lw=1)
+        q=reg(5,abs(q[0])/T**2,-cmath.phase(q[0]) if 0 else cmath.phase(q[0])+math.pi)
+    fin(ax,-1.2,1.2,-1.1,1.15);ax.set_title('The diagonals make a smaller pentagon, forever',fontsize=13);save(f,'31_pentagon')
+def f_cross():
+    f,a=plt.subplots(1,3,figsize=(15,4.6));u,v=3+.6j,1.1+2j;ax=a[0];pr=(v*u.conjugate()).real/abs(u)**2*u
+    arrow(ax,0j,u);arrow(ax,0j,v,c=BLUE);seg(ax,v,pr,color=MUT,ls='--');seg(ax,0j,pr,color=RED,lw=4,alpha=.7);txt(ax,u+.18,'u',fontsize=15);txt(ax,v+.18j,'v',fontsize=15);txt(ax,.45+.38j,'θ',fontsize=13);txt(ax,pr/2-.27j,'|v| cos θ',color=RED,fontsize=12);fin(ax,-.4,3.6,-.6,2.6);ax.set_title('Dot product: u · v = |u||v| cos θ',fontsize=13)
+    ax=a[1];poly(ax,[0j,u,u+v,v],'#fdebcb',ec=MUT,lw=1);arrow(ax,0j,u);arrow(ax,0j,v,c=BLUE);txt(ax,(u+v)/2,'area = u × v',fontsize=13);txt(ax,u+.18,'u',fontsize=15);txt(ax,v+.18j,'v',fontsize=15);fin(ax,-.4,4.4,-.4,3);ax.set_title('Cross product: signed area',fontsize=13)
+    ax=a[2];p=[1+.6j,3.6+.9j,3+2.6j,1.4+2.3j]
+    poly(ax,p,DEC,lw=1.6)
+    for i,z in enumerate(p): seg(ax,0j,z,color=MUT,ls='--',lw=1.1)
+    poly(ax,[0j,p[0],p[1]],'#f3b0b0',ec='none',alpha=.55);dot(ax,0j);txt(ax,-.12-.15j,'O',fontsize=13);txt(ax,2.0+.33j,'−',color=RED,fontsize=20);txt(ax,2.4+1.6j,'+',color=BLUE,fontsize=20);fin(ax,-.4,4,-.4,2.9);ax.set_title('Shoelace: triangles from O, with signs',fontsize=13);save(f,'32_dot_cross')
+def f_cplane():
+    f,a=plt.subplots(1,3,figsize=(15.5,5));z=2+1.5j;ax=a[0];axes(ax);arrow(ax,0j,z);seg(ax,2+0j,z,color=MUT,ls='--');seg(ax,1.5j,z,color=MUT,ls='--');dot(ax,z);dot(ax,z.conjugate(),RED);arrow(ax,0j,z.conjugate(),c=RED);txt(ax,z+.45+.12j,'z = x + iy',fontsize=13);txt(ax,z.conjugate()+.45-.15j,'z̄ = x − iy',fontsize=13,color=RED);txt(ax,.8+.95j,'|z|',fontsize=13);txt(ax,2.15-.2j,'x',fontsize=13);txt(ax,-.2+1.5j,'iy',fontsize=13);ax.add_patch(Arc((0,0),1.2,1.2,theta1=0,theta2=math.degrees(cmath.phase(z)),color=BLUE,lw=2));txt(ax,.85+.25j,'θ',color=BLUE,fontsize=14);fin(ax,-.7,3.4,-2,2.1);ax.set_title('Modulus, angle and conjugate',fontsize=13)
+    ax=a[1];axes(ax);z=1.5*cmath.exp(1j*.45);w=1.3*cmath.exp(1j*.95);poly(ax,[0j,1+0j,z],'#cfe4f7',ec=BLUE,alpha=.7);poly(ax,[0j,w,z*w],'#f9cf8f',ec=RED,alpha=.7)
+    for q,t in((1+0j,'1'),(z,'z'),(w,'w'),(z*w,'zw')): dot(ax,q);txt(ax,q+.17*q/abs(q)+(.05-.1j if t=='1' else 0),t,fontsize=15)
+    fin(ax,-.7,2,-.35,2.2);ax.set_title('Multiplying by w: turn and stretch',fontsize=13)
+    ax=a[2];axes(ax);r=1.12*cmath.exp(1j*math.pi/5);ax.add_patch(Circle((0,0),1,fc='none',ec=PALE,ls='--'));ps=[r**k for k in range(12)]
+    for x,y in zip(ps,ps[1:]): seg(ax,x,y,color=BLUE,lw=1.5)
+    for k,q in enumerate(ps): dot(ax,q,RED if k%10==0 else INK,6);txt(ax,q*(1+.2/abs(q)),'1' if k==0 else 'z' if k==1 else f'z{str(k).translate(str.maketrans("0123456789","⁰¹²³⁴⁵⁶⁷⁸⁹"))}',fontsize=11)
+    fin(ax,-2.9,3.6,-2.9,3.1);ax.set_title('Powers of z when |z| = 1.12: a spiral',fontsize=13);save(f,'33_complex_plane')
+def f_roots():
+    f,a=plt.subplots(1,4,figsize=(16,4.4))
+    for ax,n in zip(a,(3,4,5,10)):
+        ax.add_patch(Circle((0,0),1,fc='none',ec=PALE,ls='--'));axes(ax);p=reg(n);poly(ax,p,DEC,ec=BLUE,lw=1.6,alpha=.7)
+        lab={3:['1','ω','ω²'],4:['1','i','−1','−i']}.get(n)
+        for k,z in enumerate(p): dot(ax,z,RED if math.gcd(k,n)==1 else INK,8);txt(ax,z*1.2,lab[k] if lab else str(k),fontsize=13)
+        fin(ax,-1.4,1.4,-1.35,1.35);ax.set_title(f'n = {n}',fontsize=14)
+    save(f,'34_roots')
+def f_vanish():
+    f,a=plt.subplots(1,4,figsize=(16,4.2))
+    for ax,w,t in zip(a,([0,5],[0,2,4,6,8],[1,3,5,7,9],[0,3,4,5,8,9]),('opposite pair','five even digits','five odd digits','three pairs: the bobbin')):
+        p=[0j]
+        for d in w:p.append(p[-1]+Z[d])
+        if len(w)==2: arrow(ax,0j-.0j,1+0j,c=BLUE,lw=2.5);arrow(ax,1-.12j,-.12j,c=RED,lw=2.5);txt(ax,.5+.13j,'0',fontsize=14);txt(ax,.5-.27j,'5',fontsize=14);fin(ax,-.4,1.4,-.9,.8)
+        else:
+            for x,y,d in zip(p,p[1:],w): arrow(ax,x,y,c=BLUE,lw=2.5);txt(ax,(x+y)/2+(y-x)*-1j*.17,str(d),fontsize=14)
+            xs=[z.real for z in p];ys=[z.imag for z in p];fin(ax,min(xs)-.35,max(xs)+.35,min(ys)-.3,max(ys)+.3)
+        ax.set_title(t,fontsize=13)
+    save(f,'35_vanishing')
+def dial(ax,n,hl={},r=1,lab=True):
+    ax.add_patch(Circle((0,0),r,fc='#f7fafc',ec=PALE,lw=1.4))
+    for k,z in enumerate(reg(n)): ax.add_patch(Circle((z.real,z.imag),.13,fc=hl.get(k,DEC),ec=INK,lw=1.2,zorder=4));txt(ax,z,str(k),fontsize=12,zorder=5)
+    fin(ax,-1.45,1.45,-1.3,1.3)
+def f_clock():
+    f,a=plt.subplots(1,3,figsize=(14.5,4.8));z=reg(10)
+    ax=a[0];dial(ax,10,{7:BOW,2:BOB})
+    for k in range(7,12): x=1.28*cmath.exp(1j*math.pi*k/5);y=1.28*cmath.exp(1j*math.pi*(k+1)/5);arrow(ax,x,y,c=RED,lw=1.6,ms=11)
+    ax.set_title('7 + 5 ≡ 2 (mod 10)',fontsize=14)
+    ax=a[1];dial(ax,10,{0:BOW,5:BOW});seg(ax,z[0],z[5],color=RED,lw=2.5);ax.set_title('Subgroup {0, 5}: opposite directions',fontsize=13)
+    ax=a[2];e=[z[2*k] for k in range(5)];poly(ax,e,'#d9efec',ec=GRN,lw=2.2);dial(ax,10,{k:BOB for k in(0,2,4,6,8)});ax.patches[0].set_zorder(1);ax.patches[1].set_zorder(0);ax.set_title('Subgroup {0, 2, 4, 6, 8}: a pentagon',fontsize=13);save(f,'36_clock')
+def f_cayley():
+    f,a=plt.subplots(1,2,figsize=(12.5,5.8));cm=plt.get_cmap('twilight_shifted')
+    for ax,op,t in zip(a,(lambda x,y:(x+y)%10,lambda x,y:x*y%10),('Addition mod 10: a group','Multiplication mod 10: not a group')):
+        for x in range(10):
+            for y in range(10):
+                v=op(x,y);col='#ffd9d9' if v==0 and t[0]=='M' else plt.get_cmap('Blues')(.08+.055*v);ax.add_patch(plt.Rectangle((x,9-y),1,1,fc=col,ec='white'));ax.text(x+.5,9.5-y,str(v),ha='center',va='center',fontsize=12)
+        for x in range(10): ax.text(x+.5,10.35,str(x),ha='center',va='center',weight='bold',color=RED);ax.text(-.4,9.5-x,str(x),ha='center',va='center',weight='bold',color=RED)
+        ax.set_xlim(-.8,10.1);ax.set_ylim(-.1,10.8);ax.set_aspect('equal');ax.axis('off');ax.set_title(t,fontsize=13)
+    save(f,'37_cayley')
+def f_dihedral():
+    f,a=plt.subplots(2,5,figsize=(15,6.4));p=reg(5,1,math.pi/2)
+    for k in range(5):
+        for r in range(2):
+            ax=a[r][k];poly(ax,p,DEC if r==0 else '#fdebcb',lw=1.5);g=lambda i:(i+k)%5 if r==0 else (k-i)%5
+            if r: z=cmath.exp(1j*math.pi*k/5)*1j;seg(ax,-1.25*z,1.25*z,color=RED,ls='--',lw=1.6)
+            for i in range(5): txt(ax,p[g(i)]*.78,'ABCDE'[i],fontsize=14,weight='bold')
+            fin(ax,-1.3,1.3,-1.25,1.3);ax.set_title(f'turn by {72*k}°' if r==0 else 'reflection',fontsize=12.5)
+    save(f,'38_dihedral')
+def f_lattices():
+    f,a=plt.subplots(1,3,figsize=(15,5.2));w=cmath.exp(2j*math.pi/3)
+    for ax,b,t in((a[0],1j,'Gaussian integers ℤ[i]: a square grid'),(a[1],w,'Eisenstein integers ℤ[ω]: triangles')):
+        axes(ax)
+        for i in range(-7,8):
+            for j in range(-5,6):
+                z=i+j*b
+                if abs(z.real)<3.3 and abs(z.imag)<3.3: dot(ax,z,BLUE,6)
+        n=4 if b==1j else 6
+        for z in reg(n): dot(ax,z,RED,9)
+        dot(ax,0j,INK,8);fin(ax,-3.3,3.3,-3.3,3.3);ax.set_title(t,fontsize=13)
+    ax=a[2];axes(ax);import itertools
+    P3=[sum(c*Z[k] for k,c in enumerate(q)) for q in itertools.product(range(-3,4),repeat=4)];P3=[z for z in P3 if abs(z.real)<3.3 and abs(z.imag)<3.3]
+    ax.plot([z.real for z in P3],[z.imag for z in P3],'o',color=BLUE,ms=2.4,alpha=.75)
+    for z in Z: dot(ax,z,RED,9)
+    dot(ax,0j,INK,8);fin(ax,-3.3,3.3,-3.3,3.3);ax.set_title('ℤ[ζ]: points crowd everywhere',fontsize=12.5);save(f,'39_lattices')
+def f_ztau():
+    f,ax=plt.subplots(figsize=(10,6));T2=1-T
+    for p in range(-12,13):
+        for q in range(-9,10):
+            x,y=p+q*T,p+q*T2
+            if abs(x)<5.2 and abs(y)<5.2: ax.plot(x,y,'o',color=BLUE,ms=5,zorder=2);ax.plot([x,x],[-5.6,-5.45],color=MUT,lw=1)
+    ax.axhline(0,color=PALE,zorder=0);ax.axvline(0,color=PALE,zorder=0)
+    for p,q,t in((0,0,'0'),(1,0,'1'),(0,1,'τ'),(-1,1,'τ − 1'),(1,1,'τ + 1'),(2,-1,'2 − τ')):
+        x,y=p+q*T,p+q*T2;ax.plot(x,y,'o',color=RED,ms=8,zorder=3);ax.text(x+.13,y+.18,t,color=RED,fontsize=13)
+    ax.set_xlim(-5.3,5.3);ax.set_ylim(-5.7,5.3);ax.set_aspect('equal');ax.set_xlabel('the number  p + qτ');ax.set_ylabel('its conjugate  p + q(1 − τ)')
+    for k in('top','right'): ax.spines[k].set_visible(False)
+    save(f,'40_golden_integers')
+def f_chess():
+    f,a=plt.subplots(1,2,figsize=(12.5,5.6))
+    for ax,t in zip(a,('62 squares, but 30 dark and 32 light','One domino always covers one of each')):
+        for i in range(8):
+            for j in range(8):
+                if (i,j) in((0,0),(7,7)): continue
+                ax.add_patch(plt.Rectangle((i,j),1,1,fc='#8fb3d1' if (i+j)%2==0 else '#f3f8fc',ec=MUT,lw=.7))
+        ax.set_title(t,fontsize=13);ax.set_xlim(-.1,8.1);ax.set_ylim(-.1,8.1);ax.set_aspect('equal');ax.axis('off')
+    for x,y,h in((1,0,1),(3,0,1),(5,0,1),(0,1,0),(1,1,1),(3,1,0),(4,1,1),(6,1,0),(7,0,0),(1,2,0),(2,2,0),(4,2,1),(0,3,0)): a[1].add_patch(plt.Rectangle((x+.08,y+.08),(2 if h else 1)-.16,(1 if h else 2)-.16,fc=BOW,ec=INK,alpha=.8,lw=1.2))
+    save(f,'41_chessboard')
+def f_tromino():
+    f,a=plt.subplots(1,3,figsize=(14.5,5));col=[DEC,BOW,BOB,'#f3b0b0','#dfe7ee']
+    def lt(ax,cells,c):
+        from shapely.ops import unary_union as uu
+        from shapely.geometry import box
+        g=uu([box(x,y,x+1,y+1) for x,y in cells]);ax.add_patch(MP(list(g.exterior.coords),fc=c,ec=INK,lw=1.6,zorder=3))
+    def solve(x,y,n,h,out):
+        if n==1: return
+        m=n//2;mid=[(x+m-1,y+m-1),(x+m,y+m-1),(x+m-1,y+m),(x+m,y+m)];qs=[(x,y),(x+m,y),(x,y+m),(x+m,y+m)]
+        k=next(i for i,(u,v) in enumerate(qs) if u<=h[0]<u+m and v<=h[1]<v+m);out.append([c for i,c in enumerate(mid) if i!=k])
+        for i,(u,v) in enumerate(qs): solve(u,v,m,h if i==k else mid[i],out)
+    for ax,n,h,t in zip(a,(2,8,8),((1,1),(5,6),(5,6)),('Base case: 2 × 2','Step: one tile in the middle','The finished 8 × 8 board')):
+        o=[];solve(0,0,n,h,o);ax.add_patch(plt.Rectangle((0,0),n,n,fc='#f7fafc',ec=INK,lw=1.4))
+        for i in range(n+1): ax.plot([0,n],[i,i],color=PALE,lw=.8);ax.plot([i,i],[0,n],color=PALE,lw=.8)
+        for i,c in enumerate(o if t[0]!='S' else o[:1]): lt(ax,c,col[(c[0][0]*3+c[0][1]*5+i)%5] if n>2 else BOW)
+        if t[0]=='S': ax.plot([4,4],[0,8],color=RED,lw=2,ls='--');ax.plot([0,8],[4,4],color=RED,lw=2,ls='--')
+        ax.add_patch(plt.Rectangle(h,1,1,fc=INK,zorder=4));ax.set_xlim(-.1,n+.1);ax.set_ylim(-.1,n+.1);ax.set_aspect('equal');ax.axis('off');ax.set_title(t,fontsize=13)
+    save(f,'42_tromino')
+def f_queens():
+    n=4;nodes=[];
+    def go(q,x0,x1,dep,par):
+        i=len(nodes);nodes.append(((x0+x1)/2,-dep,q,par));k=[c for c in range(n) if all(c!=d and abs(c-d)!=len(q)-j for j,d in enumerate(q))]
+        if len(q)<n:
+            for j,c in enumerate(k): go(q+[c],x0+(x1-x0)*j/len(k),x0+(x1-x0)*(j+1)/len(k),dep+1,i)
+    go([],0,16,0,None);f,ax=plt.subplots(figsize=(14,8));leaf={i for i in range(len(nodes))}-{x[3] for x in nodes}
+    for i,(x,y,q,p) in enumerate(nodes):
+        if p is not None: ax.plot([nodes[p][0],x],[nodes[p][1]*1.75-.55,y*1.75+.55],color=MUT,lw=1.3,zorder=0)
+        ok=len(q)==n;e=GRN if ok else RED if i in leaf else INK
+        for r in range(n):
+            for c in range(n): ax.add_patch(plt.Rectangle((x-.55+c*.275,y*1.75+.275-r*.275),.275,.275,fc='#dbe7f0' if (r+c)%2 else 'white',ec=PALE,lw=.4))
+        ax.add_patch(plt.Rectangle((x-.55,y*1.75-.55),1.1,1.1,fc='none',ec=e,lw=2.4 if e!=INK else 1.2))
+        for r,c in enumerate(q): ax.plot(x-.55+(c+.5)*.275,y*1.75+.4125-r*.275,'o',color=e,ms=6.5)
+    ax.set_xlim(-.2,16.2);ax.set_ylim(-7.7,.7);ax.set_aspect('equal');ax.axis('off');save(f,'43_queens');return len(nodes)
+def f_penrose():
+    f,a=plt.subplots(1,2,figsize=(13.5,6));ax=a[0];tr=[(0,0j,cmath.rect(1,(2*i-1)*math.pi/10),cmath.rect(1,(2*i+1)*math.pi/10)) for i in range(10)];tr=[(c,A,C,B) if i%2 else (c,A,B,C) for i,(c,A,B,C) in enumerate(tr)]
+    for _ in range(5):
+        o=[]
+        for c,A,B,C in tr:
+            if c==0: q=A+(B-A)/T;o+=[(0,C,q,B),(1,q,C,A)]
+            else: q=B+(A-B)/T;r=B+(C-B)/T;o+=[(1,r,C,A),(1,q,r,B),(0,r,q,A)]
+        tr=o
+    for c,A,B,C in tr: poly(ax,[A,B,C],BOW if c==0 else '#9cc6ea',ec=BOW if c==0 else '#9cc6ea',lw=.3);ax.plot([C.real,A.real,B.real],[C.imag,A.imag,B.imag],color=INK,lw=.7)
+    fin(ax,-1,1,-1,1);ax.set_title('Penrose rhombs: five-fold, and never periodic',fontsize=13)
+    ax=a[1];sh=[('decagon',[0,1,2,3,4,5,6,7,8,9],DEC),('pentagon',[0,2,4,6,8],'#dfe7ee'),('rhombus',[0,2,5,7],'#f3b0b0'),('bobbin',BB,BOB),('bowtie',BT,BOW)];pos=[0j,3.9+.4j,6.0+.5j,.3-2.3j,4.1-2.6j]
+    for (nm,w,c),o in zip(sh,pos):
+        p=[o]
+        for d in w[:-1]:p.append(p[-1]+Z[d])
+        assert abs(p[-1]+Z[w[-1]]-p[0])<1e-9;poly(ax,p,c,lw=1.6);m=min(z.imag for z in p);txt(ax,cen(p).real+1j*(m-.25),nm,fontsize=13)
+    fin(ax,-1.4,7.6,-3.1,3.3);ax.set_title('The five girih tiles, all with side 1',fontsize=13);save(f,'44_penrose_girih')
+def f_orbit():
+    f,a=plt.subplots(1,3,figsize=(14.5,5));w=(1,1,2,1,1,2);R=ring('112112')
+    for ax,k,rv,t in zip(a,(0,1,0),(0,0,1),('start at A, counterclockwise: 112112','start at B, counterclockwise: 121121','start at A, clockwise: 121121')):
+        draw(ax,R,label=False)
+        g=gaps(R['j']);st=0 if k==0 else 1
+        for i,c in enumerate(R['C']): txt(ax,c,str(g[i]),fontsize=17,weight='bold' if i==st else 'normal',color=RED if i==st else INK)
+        m=sum(R['C'])/6;ax.set_title(t,fontsize=12.5);c=R['C'][st];d=(R['C'][(st+(-1 if rv else 1))%6]-c);n=(c-m)/abs(c-m);arrow(ax,c+n*1.95,c+n*1.95+d*.45,c=RED,lw=2.4);x=ax.get_xlim();y=ax.get_ylim();fin(ax,x[0]-.5,x[1]+.5,y[0]-.7,y[1]+.5)
+    save(f,'45_reading_codes')
 if __name__=='__main__':
     import sys
     from multiprocessing import Pool

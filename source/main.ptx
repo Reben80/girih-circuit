@@ -12,13 +12,19 @@
     <directories external="../assets"/>
   </docinfo>
   <book xml:id="girih-study-guide">
-    <title>Study Guide</title>
-    <subtitle>When short-span girih circuits fail to tile</subtitle>
+    <title>Girih Circuit</title>
+    <subtitle>A self-study textbook</subtitle>
     <xi:include href="frontmatter.ptx"/>
-    <xi:include href="prerequisites.ptx"/>
+    <xi:include href="polygons.ptx"/>
+    <xi:include href="golden.ptx"/>
+    <xi:include href="vectors.ptx"/>
+    <xi:include href="complex.ptx"/>
+    <xi:include href="groups.ptx"/>
+    <xi:include href="rings.ptx"/>
+    <xi:include href="tilings.ptx"/>
     <xi:include href="paper.ptx"/>
-    <xi:include href="practice.ptx"/>
-    <xi:include href="poster.ptx"/>
     <xi:include href="deeper.ptx"/>
+    <xi:include href="practice.ptx"/>
+    <xi:include href="backmatter.ptx"/>
   </book>
 </pretext>

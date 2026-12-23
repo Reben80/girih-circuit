@@ -216,7 +216,7 @@ Here <m>1^{k+1}</m> means the digit 1 repeated <m>k+1</m> times, not a power.</p
 </introduction>
 <subsection xml:id="paper-section-5-1"><title>Paper Section 5.1. The area does not reveal the problem</title>
 <p><alert>If the void's area had been wrong, the result would be boring.</alert> The paper shows the area is always right.</p>
-<p>Measure areas in units of the bowtie's area. A bobbin counts <m>\tau</m>. So <m>u</m> bowties and <m>v</m> bobbins have area <m>u+v\tau</m>. For the ring of 14 the void has area <m>12+17\tau</m>. By comparing coefficients (lesson<nbsp/><xref ref="les-golden" text="global"/>), the only possible counts are <m>u=12</m> and <m>v=17</m>.</p>
+<p>Measure areas in units of the bowtie's area. A bobbin counts <m>\tau</m>. So <m>u</m> bowties and <m>v</m> bobbins have area <m>u+v\tau</m>. For the ring of 14 the void has area <m>12+17\tau</m>. By comparing coefficients (Section<nbsp/><xref ref="les-golden" text="global"/>), the only possible counts are <m>u=12</m> and <m>v=17</m>.</p>
 <figure xml:id="fig-area"><caption>The polygon through the centers (red). Removing the decagon triangles and half of each connector leaves the void.</caption>
 <image source="figures/13_area" width="74%"><shortdescription>The ring of 14 with the polygon through its centers in red and the decagon triangles inside it.</shortdescription></image>
 </figure>
@@ -248,7 +248,7 @@ Here <m>1^{k+1}</m> means the digit 1 repeated <m>k+1</m> times, not a power.</p
 <p>To avoid trying all <m>5^{14}</m> codes, about 6 billion, the program builds the first half and the second half separately. Then it matches halves that fit together. This is called <em>meeting in the middle</em>. A second, different count confirms that nothing is missing.</p>
 </subsection>
 <subsection xml:id="paper-section-6-2"><title>Paper Section 6.2. Is each ring legal?</title>
-<p>A closed walk may still have pieces that overlap. The program rebuilds all the polygons and tests every pair with separating lines (lesson<nbsp/><xref ref="les-convex" text="global"/>).</p>
+<p>A closed walk may still have pieces that overlap. The program rebuilds all the polygons and tests every pair with separating lines (Section<nbsp/><xref ref="les-convex" text="global"/>).</p>
 <tabular top="medium" bottom="medium"><col halign="right"/><col halign="right"/><col halign="right"/><col halign="right"/><col halign="right"/><col halign="right"/><row header="yes" bottom="minor"><cell><m>n</m></cell>
 <cell>Closed rings</cell>
 <cell>Overlapping</cell>
@@ -327,8 +327,8 @@ Here <m>1^{k+1}</m> means the digit 1 repeated <m>k+1</m> times, not a power.</p
 <cell><alert>83</alert></cell>
 </row>
 </tabular>
-<p>Two observations are worth making on a poster. Failures are rare: 3 of 282 is about 1%, and 83 of 3,302 is about 2.5%. And the clean rings with fewer than 12 decagons number <m>1+1+1+5+8+32+69=117</m>, all of which fill.</p>
-<p><em>How sure are we?</em> A second program, sharing no code with the first, reproduced every number for <m>n=5</m> to 12. For <m>n=13</m> and 14 it reproduced the closed, overlapping and clean counts. A third program, written for this guide, then reproduced the filled and unfillable counts for 13 and 14. So every number in the table has been found at least twice. Figure<nbsp/><xref ref="fig-small" text="global"/> shows the smallest rings filled, and Section<nbsp/><xref ref="deeper-what-the-census-looks-like" text="global"/> looks at the failures.</p>
+<p>Two observations are worth remembering. Failures are rare: 3 of 282 is about 1%, and 83 of 3,302 is about 2.5%. And the clean rings with fewer than 12 decagons number <m>1+1+1+5+8+32+69=117</m>, all of which fill.</p>
+<p><em>How sure are we?</em> A second program, sharing no code with the first, reproduced every number for <m>n=5</m> to 12. For <m>n=13</m> and 14 it reproduced the closed, overlapping and clean counts. A third program, written for this book, then reproduced the filled and unfillable counts for 13 and 14. So every number in the table has been found at least twice. Figure<nbsp/><xref ref="fig-small" text="global"/> shows the smallest rings filled, and Section<nbsp/><xref ref="deeper-what-the-census-looks-like" text="global"/> looks at the failures.</p>
 </subsection>
 </section>
 <section xml:id="paper-section-7"><title>Paper Section 7. Proving that the three rings of 12 fail</title>

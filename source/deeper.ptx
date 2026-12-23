@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<chapter xml:id="deeper" xmlns:xi="http://www.w3.org/2001/XInclude"><title>Going deeper (optional for the poster)</title>
-<introduction><p>This part fills in the steps that the paper leaves to the reader, and says which claims have been checked independently. The poster does not need it.</p>
+<chapter xml:id="deeper" xmlns:xi="http://www.w3.org/2001/XInclude"><title>Going deeper into the proofs</title>
+<introduction><p>This part fills in the steps that the paper leaves to the reader, and says which claims have been checked independently.</p>
 </introduction>
 <section xml:id="deep-lemma1"><title>Lemma 1 with every number</title>
 <p><alert>All four comparisons reduce to <m>d^2=20-5\tau\approx11.910</m>.</alert></p>
 <p><em>The disk around a bowtie.</em> The midpoint of the step is <m>(1/2,\sin72\dg)</m>. The farthest corner is <m>V_0=(0,0)</m> or one of its mirror images. So
 <md>R^2=\tfrac14+\sin^272\dg=\tfrac14+\tfrac{\tau+2}{4}=\tfrac{3+\tau}{4}\approx1.1545,\qquad R\approx1.0745 .</md></p>
 <p><em>Two decagons.</em> <m>d^2\approx11.910>4\tau^2=4+4\tau\approx10.472</m>.</p>
-<p><em>Decagon centered at <m>X</m> and an unrelated connector with midpoint <m>M</m> of <m>UV</m>.</em> The median formula (exercise<nbsp/><xref ref="ex-median" text="local"/>) gives
+<p><em>Decagon centered at <m>X</m> and an unrelated connector with midpoint <m>M</m> of <m>UV</m>.</em> The median formula (Corollary<nbsp/><xref ref="cor-median" text="global"/>) gives
 <md>|XM|^2\ \ge\ d^2-\tfrac{L^2}{4}=\tfrac{75-25\tau}{4}\approx8.637\ >\ (\tau+R)^2\approx7.250 .</md></p>
 <p><em>Two connectors with no common decagon.</em> Let <m>M</m> and <m>N</m> be the midpoints of steps <m>UV</m> and <m>WZ</m>. Apply the median formula to <m>N</m> and <m>UV</m>, then to <m>U</m> and <m>WZ</m>, and to <m>V</m> and <m>WZ</m>. The result is
 <md><mrow>|MN|^2\amp =\tfrac14\left(|UW|^2+|UZ|^2+|VW|^2+|VZ|^2\right)-\tfrac{L^2}{2}</mrow><mrow>\amp \ge d^2-\tfrac{L^2}{2}=\tfrac{35-15\tau}{2}\approx5.365\ >\ 4R^2=3+\tau\approx4.618 .</mrow></md></p>
@@ -48,7 +48,7 @@ Every point strictly inside this interval is an interior point of all six tiles.
 <p><em>The general statement.</em> Suppose a decagon faces <m>AB</m> with a parallel side at height <m>a</m>, shifted sideways by <m>x</m>. That side covers <m>x-\frac12</m> to <m>x+\frac12</m>. It shares an open interval with the common slice whenever
 <md>|x|\lt \frac12+(2-\tau)=\frac52-\tau\approx0.882 .</md>
 Any point of that open interval can play the part of <m>Q</m>. So the passage of the paper, with <m>\delta\approx0.264</m>, is well inside the safe range.</p>
-<p><em>How often does this happen?</em> The table below counts, for every unfillable ring, the side with the fewest tiles that fit. It was computed for this guide and is not in the paper.</p>
+<p><em>How often does this happen?</em> The table below counts, for every unfillable ring, the side with the fewest tiles that fit. It was computed for this book and is not in the paper.</p>
 <tabular top="medium" bottom="medium"><col halign="left"/><col halign="right"/><col halign="right"/><col halign="right"/><row header="yes" bottom="minor"><cell>Fewest tiles that fit on some side</cell>
 <cell><m>n=12</m></cell>
 <cell><m>n=13</m></cell>
@@ -185,8 +185,8 @@ Any point of that open interval can play the part of <m>Q</m>. So the passage of
 <p><em>Meeting in the middle, on this example.</em> The headings <c>023578</c> split into halves <c>023</c> and <c>578</c>. The first half moves by <m>1+\z^2+\z^3</m> and the second by <m>\z^5+\z^7+\z^8</m>, its exact opposite. The program stores all second halves by their displacement, and looks up the opposite of each first half. For <m>n=14</m> it handles two lists of about <m>5^7=78{,}125</m> halves instead of <m>5^{14}</m> full codes.</p>
 <p><em>First count.</em> Build all prefixes and suffixes of half length. Store each suffix by its turn sum and displacement. A prefix with turn sum <m>10-t</m> needs a suffix with turn sum <m>t</m> and the opposite displacement. Each ring with a marked start has exactly one such split, so it is found once.</p>
 <p><em>Second count.</em> Let <m>F(m,h,z)</m> be the number of ways to finish with <m>m</m> steps left, total turn <m>h</m> so far, and position <m>z</m>. Each step moves by <m>\z^h</m> and then turns by <m>-2</m> to 2:
-<md>F(m,h,z)=\sum_{t=-2}^{2}F(m-1,\ h+t,\ z+\z^h),\qquad
-F(0,h,z)=\begin{cases}1\amp \text{if }h=10,\ z=0,\\0\amp \text{otherwise.}\end{cases}</md></p>
+<md>F(m,h,z)=\sum_{t=-2}^{2}F(m-1,\ h+t,\ z+\z^h).</md>
+At the end, <m>F(0,h,z)</m> is 1 if <m>h=10</m> and <m>z=0</m>, and 0 otherwise.</p>
 <p><m>F(n,0,0)</m> must equal the number of marked rings in the list. If a ring with symmetry has fewer than <m>2n</m> different codes, only its different codes are counted. For <m>n=12</m> the total is 5,994 codes in 303 classes.</p>
 <p><em>Where 5,994 comes from.</em> A ring of 12 with no symmetry has <m>2\cdot12=24</m> different codes: 12 starting points and 2 reading directions. There are 204 such rings. Another 84 have 12 codes, and 15 have only 6. The sum is <m>204\cdot24+84\cdot12+15\cdot6=5{,}994</m>, and <m>204+84+15=303</m>.</p>
 </section>
@@ -201,7 +201,7 @@ F(0,h,z)=\begin{cases}1\amp \text{if }h=10,\ z=0,\\0\amp \text{otherwise.}\end{c
 <image source="figures/24_tile_counts" width="82%"><shortdescription>A scatter plot of bowties against bobbins. The three unfillable rings lie in the middle of the cloud; two of them share their position with 35 and 7 fillable rings.</shortdescription></image>
 </figure>
 <p>The ring <c>121252122143</c> needs 10 bowties and 18 bobbins. So do 35 rings that can be filled. The ring <c>122125122125</c> shares its counts with 7 fillable rings. Only <c>121243121243</c> has counts that no fillable ring has, and nothing about the pair <m>(11,16)</m> itself explains why. No test that uses only the area could separate the failures.</p>
-<p><alert>The eleven failures at 13.</alert> The paper names one of them. Figure<nbsp/><xref ref="fig-unf13" text="global"/> shows all eleven, found again by the program written for this guide.</p>
+<p><alert>The eleven failures at 13.</alert> The paper names one of them. Figure<nbsp/><xref ref="fig-unf13" text="global"/> shows all eleven, found again by the program written for this book.</p>
 <figure xml:id="fig-unf13"><caption>The 11 unfillable rings with 13 decagons, each with its smallest gap code.</caption>
 <image source="figures/22_unfillable13" width="100%"><shortdescription>Eleven rings of 13 decagons with irregular voids, most of them bent or narrowed near the middle.</shortdescription></image>
 </figure>
@@ -210,12 +210,12 @@ F(0,h,z)=\begin{cases}1\amp \text{if }h=10,\ z=0,\\0\amp \text{otherwise.}\end{c
 <p><alert>A row lists one side and six replies.</alert> Options 0, 1, 2 are the bowtie positions and 3, 4, 5 the bobbin positions. For option <m>a</m>, let <m>r</m> be the remainder of <m>a</m> divided by 3, and let <m>w</m> be the tile's word. The tile's outline starts at the start of the chosen side, whose direction is <m>d</m>, and has directions
 <md>d+w_{(i+r)\bmod6}-w_r\pmod{10},\qquad 0\le i\lt 6 .</md>
 (Here <m>a</m> and <m>d</m> are the paper's letters for this table; they are not the passage height and the safe distance.) The subtraction makes the first direction equal to <m>d</m>, so the tile's first side is the chosen side. After a tile is placed, matched sides leave the list. Unmatched sides join it with their direction reversed.</p>
-<p><em>Replayed for this guide.</em> A separate program followed the paper's rules for Table 3. All nine rows were confirmed: each numbered reply names a piece with positive overlap, and each star has its row. The list lengths along path 12 are 38, 40 and 44, as the caption of Figure 7 in the paper says.</p>
+<p><em>Replayed for this book.</em> A separate program followed the paper's rules for Table 3. All nine rows were confirmed: each numbered reply names a piece with positive overlap, and each star has its row. The list lengths along path 12 are 38, 40 and 44, as the caption of Figure 7 in the paper says.</p>
 <figure xml:id="fig-cert9"><caption>All nine nodes of the certificate for <c>121243121243</c>. The red side is the one being examined. Placed tiles are numbered in order. A red title means that all six tiles overlap something.</caption>
 <image source="figures/20_certificate" width="92%"><shortdescription>Nine close-ups of the passage between decagons 4, 10 and 11, with zero, one or two tiles placed and one side marked in red.</shortdescription></image>
 </figure>
 <p>Figure<nbsp/><xref ref="fig-cert9" text="global"/> is the whole proof in pictures. Only three pieces of the wall do any blocking: decagons 4 and 10, and the connector joining 10 to 11. Every other rejection comes from a tile placed earlier. The rest of the ring plays no part.</p>
-<p><alert>A shorter certificate, for a ring of 13.</alert> A certificate depends on which side is examined at each step, so its size can change. For <c>1113431212415</c> the paper's rule gives seven nodes. A search for the smallest tree, made for this guide, finds one with six. In each row, a number is the first piece that the tile overlaps:</p>
+<p><alert>A shorter certificate, for a ring of 13.</alert> A certificate depends on which side is examined at each step, so its size can change. For <c>1113431212415</c> the paper's rule gives seven nodes. A search for the smallest tree, made for this book, finds one with six. In each row, a number is the first piece that the tile overlaps:</p>
 <tabular top="medium" bottom="medium"><col halign="left"/><col halign="right"/><col halign="right"/><col halign="right"/><col halign="right"/><col halign="right"/><col halign="right"/><col halign="right"/><row header="yes" bottom="minor"><cell>Path</cell>
 <cell>Side</cell>
 <cell>Option 0</cell>
@@ -392,7 +392,7 @@ For the ring of five, <m>N=4</m> gives <m>I=7</m>. Count them in the picture.</p
 </cell>
 </row>
 </tabular>
-<p>The third program was written for this guide. It stores corners exactly and tests overlaps in ordinary decimal arithmetic, as the other independent searches do. The paper's own checks are exact.</p>
+<p>The third program was written for this book. It stores corners exactly and tests overlaps in ordinary decimal arithmetic, as the other independent searches do. The paper's own checks are exact.</p>
 </section>
 <section xml:id="deeper-hard-questions"><title>Hard questions</title>
 <p><alert>Why should we accept your version of Dewar's joint?</alert> The paper does not claim it is the only version. It states the joint exactly, derives the distance <m>\tau+2</m>, and limits every result to it.</p>

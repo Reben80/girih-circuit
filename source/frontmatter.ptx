@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <frontmatter xml:id="frontmatter"><bibinfo><author><personname>Dr. Rebin Muhammad</personname><institution>Montgomery College</institution></author><date>December 23, 2026</date></bibinfo><titlepage><titlepage-items/></titlepage>
-<preface xml:id="the-paper-in-one-page"><title>The paper in one page</title>
+<preface xml:id="the-paper-in-one-page"><title>What this book is about</title>
 <p><alert>The answer:</alert> a ring of tiles can leave a hole with exactly the right area for whole tiles, and the hole can still be impossible to tile.</p>
 <p>Imagine regular ten-sided tiles (<term>decagons</term>) placed in a closed ring. Between each pair of neighbors sits a <term>bowtie</term> that locks them together. The ring surrounds an empty region, called the <term>void</term>. We are allowed to fill the void with two shapes only, the <term>bowtie</term> and the <term>bobbin</term>, as many of each as we like. No gaps, no overlaps, no cutting.</p>
 <p><alert>The question:</alert> can every such ring be filled?</p>
@@ -20,90 +20,43 @@
 <p>The right area is necessary, but it is not enough; the shape of the hole matters.</p>
 </assemblage>
 </preface>
-<preface xml:id="how-to-use-this-guide"><title>How to use this guide</title>
-<p>Everything is in one document so that everyone studying the paper shares the same words, symbols and pictures. The parts are meant to be read in order.</p>
-<tabular top="medium" bottom="medium"><col halign="left" width="22%"/><col halign="left" width="40%"/><col halign="left" width="20%"/><col halign="left" width="18%"/><row header="yes" bottom="minor"><cell><p>Chapter</p>
-</cell>
-<cell><p>What it gives you</p>
-</cell>
-<cell><p>Poster student</p>
-</cell>
-<cell><p>Instructor</p>
-</cell>
-</row>
-<row><cell><p>1. Prerequisites</p>
-</cell>
-<cell><p>Angles, golden ratio, vectors, complex numbers, clock arithmetic, area, proof ideas</p>
-</cell>
-<cell><p>Read it all, slowly</p>
-</cell>
-<cell><p>Skim</p>
-</cell>
-</row>
-<row><cell><p>2. The paper</p>
-</cell>
-<cell><p>Each section of the paper in plain words, with worked arithmetic</p>
-</cell>
-<cell><p>Read it all</p>
-</cell>
-<cell><p>Read it all</p>
-</cell>
-</row>
-<row><cell><p>3. Practice</p>
-</cell>
-<cell><p>30 exercises with full solutions</p>
-</cell>
-<cell><p>Do 1 to 14</p>
-</cell>
-<cell><p>Do 9 to 30</p>
-</cell>
-</row>
-<row><cell><p>4. Poster plan</p>
-</cell>
-<cell><p>Message, layout, captions, a spoken pitch, likely questions</p>
-</cell>
-<cell><p>Build the poster</p>
-</cell>
-<cell><p>Review it</p>
-</cell>
-</row>
-<row><cell><p>5. Going deeper</p>
-</cell>
-<cell><p>Complete proofs, pictures of the certificates, the census in detail, what has been checked, hard questions</p>
-</cell>
-<cell><p>Optional</p>
-</cell>
-<cell><p>Read it all</p>
-</cell>
-</row>
+<preface xml:id="how-to-use-this-guide"><title>How to use this book</title>
+<p>This is a textbook for self-study. It has one goal: to take you from high-school algebra and geometry to a complete understanding of a research paper, <em>When short-span girih circuits fail to tile</em>. You need no earlier course in abstract algebra. If you have met vectors and matrices before, some parts will go faster.</p>
+<p><alert>The foundations</alert> are Chapters 1 to 7. Each one is a small course of its own, with definitions, theorems, proofs, famous examples and problems. They go somewhat beyond what the paper needs, because groups, rings and complex numbers are worth knowing for their own sake.</p>
+<p><alert>The paper</alert> is explained in Chapter 8, section by section, and its proofs are completed in Chapter 9. Chapter 10 has the problems for both.</p>
+<tabular top="medium" bottom="medium"><col halign="left"/><col halign="left"/><col halign="left"/><row header="yes" bottom="minor"><cell>Chapter</cell><cell>What you learn</cell><cell>Where the paper uses it</cell></row>
+<row><cell><xref ref="polygons" text="global"/></cell><cell>Angle sums, turning, convexity, corners around a point</cell><cell>The tiles, and Lemma 2</cell></row>
+<row><cell><xref ref="golden" text="global"/></cell><cell>The golden ratio, irrationality, exact sines and cosines</cell><cell>Every length and area</cell></row>
+<row><cell><xref ref="vectors" text="global"/></cell><cell>Closed walks, dot and cross product, area, medians</cell><cell>Lemma 1 and the area counts</cell></row>
+<row><cell><xref ref="complex" text="global"/></cell><cell>Rotation, roots of unity, sums that vanish</cell><cell>Directions, and why rings close</cell></row>
+<row><cell><xref ref="groups" text="global"/></cell><cell>Modular arithmetic, groups, symmetry, counting orbits</cell><cell>Gap codes and headings</cell></row>
+<row><cell><xref ref="rings" text="global"/></cell><cell>Rings, fields, golden integers, exact signs</cell><cell>The computer checks</cell></row>
+<row><cell><xref ref="tilings" text="global"/></cell><cell>Tilings, kinds of proof, backtracking</cell><cell>Theorem 3 and the certificates</cell></row>
+<row><cell><xref ref="paper" text="global"/></cell><cell>The paper, step by step</cell><cell>All of it</cell></row>
+<row><cell><xref ref="deeper" text="global"/></cell><cell>Complete proofs, certificates in pictures, the census</cell><cell>All of it</cell></row>
+<row><cell><xref ref="practice" text="global"/></cell><cell>Problems on the paper</cell><cell>All of it</cell></row>
 </tabular>
-<p>The last part, <alert>Going deeper</alert>, can be skipped on a first reading. The poster does not depend on it.</p>
-<p>A printable <dataurl source="downloads/study-guide.pdf">PDF</dataurl> and its <dataurl source="downloads/study-guide-latex.zip">LaTeX source</dataurl> are available. The PDF has the same content, with all solutions collected at the end of the Practice chapter.</p>
-<paragraphs><title>A study plan of eight sessions</title>
-<p>Each session is about an hour. Keep pencil, paper and a printout of the paper beside you.</p>
-<p><ol><li><p>The one-page summary above, then lessons <xref ref="les-angles" text="global"/> to <xref ref="les-trig" text="global"/>. Do exercises 1 to 4.</p>
-</li>
-<li><p>Lessons <xref ref="les-vectors" text="global"/> to <xref ref="les-clock" text="global"/>. Do exercises 5 to 8 (lesson <xref ref="les-area" text="global"/> helps with exercise 8).</p>
-</li>
-<li><p>Lessons <xref ref="les-area" text="global"/> to <xref ref="les-proofs" text="global"/>. Cut out paper tiles and build the ring of five.</p>
-</li>
-<li><p>The paper, Sections 1 and 2. Do exercises 9 to 11.</p>
-</li>
-<li><p>The paper, Sections 3 and 4. This is the heart. Do exercises 12 and 13.</p>
-</li>
-<li><p>The paper, Section 5. Do exercise 14.</p>
-</li>
-<li><p>The paper, Sections 6 to 8.</p>
-</li>
-<li><p>The poster plan. Give the two-minute talk out loud, without notes.</p>
-</li>
+<paragraphs><title>How to study a section</title><p><ol><li><p>Read with pencil and paper. When an example asks a question, try it before you read the solution.</p></li>
+<li><p>Learn the definitions word for word. In mathematics a definition is exact: everything in it counts, and nothing outside it does.</p></li>
+<li><p>After reading a proof, close the book and write it down in your own words.</p></li>
+<li><p>Stop at each checkpoint and answer it. It takes a minute, and it tells you whether to go on.</p></li>
+<li><p>Do the problems at the end of the chapter. Most have a hint, and all have a full solution. Open the hint only after a real attempt, and the solution only after using the hint.</p></li>
+</ol></p></paragraphs>
+<paragraphs><title>The boxes</title><p><ul><li><p>A <em>definition</em> fixes the exact meaning of a word.</p></li>
+<li><p>A <em>theorem</em>, <em>proposition</em>, <em>lemma</em> or <em>corollary</em> is a statement with a proof.</p></li>
+<li><p>An <em>example</em> shows an idea at work. A <em>checkpoint</em> asks you to do so.</p></li>
+<li><p>A <em>historical note</em>, <em>remark</em> or <em>warning</em> gives background, or points out a trap.</p></li>
+</ul></p></paragraphs>
+<paragraphs><title>A plan for twelve weeks</title><p>At three or four hours a week:</p>
+<p><ol><li><p>Weeks 1 to 7: one foundation chapter each week, with its problems.</p></li>
+<li><p>Weeks 8 and 9: Chapter <xref ref="paper" text="global"/>. Section <xref ref="paper-section-4" text="global"/> is the heart of the book, so give it a full week.</p></li>
+<li><p>Weeks 10 and 11: Chapter <xref ref="deeper" text="global"/>, with the problems of Chapter <xref ref="practice" text="global"/>.</p></li>
+<li><p>Week 12: explain the main proof to someone else, without notes.</p></li>
 </ol></p>
-</paragraphs>
-<paragraphs><title>What you do not need</title>
-<p>No calculus is used anywhere in the paper. From linear algebra you need only vectors, adding them, and coordinates. The rest is high-school geometry, used carefully.</p>
-</paragraphs>
+<p>If you are in a hurry, this shorter path is enough for the main proof: Sections <xref ref="les-angles" text="global"/>, <xref ref="sec-corners" text="global"/>, <xref ref="les-golden" text="global"/>, <xref ref="les-trig" text="global"/>, <xref ref="les-vectors" text="global"/>, <xref ref="les-complex" text="global"/>, <xref ref="sec-ten" text="global"/>, <xref ref="les-clock" text="global"/> and <xref ref="sec-impossible" text="global"/>, and then Chapter <xref ref="paper" text="global"/>.</p></paragraphs>
+<p>A printable <dataurl source="downloads/study-guide.pdf">PDF</dataurl> and its <dataurl source="downloads/study-guide-latex.zip">LaTeX source</dataurl> are available. In the PDF, all solutions are collected at the end.</p>
 </preface>
-<preface xml:id="symbols-and-words-to-look-up"><title>Symbols and words to look up</title>
+<preface xml:id="symbols-and-words-to-look-up"><title>Symbols and words</title>
 <p>Come back here whenever a symbol is unfamiliar. All side lengths are 1.</p>
 <tabular top="medium" bottom="medium"><col halign="left" width="16%"/><col halign="left" width="70%"/><col halign="left" width="14%"/><row header="yes" bottom="minor"><cell><p>Symbol</p>
 </cell>

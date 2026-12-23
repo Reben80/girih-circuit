@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter xml:id="golden"><title>The golden ratio</title>
+<introduction><p>The number <m>\tau</m> controls every length and every area in the paper. This chapter defines it, shows how to calculate with it exactly, and explains why it appears whenever angles of <m>36\dg</m> do.</p>
+<p>In this chapter you will learn to</p>
+<p><ul><li><p>reduce any expression in <m>\tau</m> to the form <m>p+q\tau</m>;</p></li>
+<li><p>prove that <m>\tau</m> is irrational, and use that to compare coefficients;</p></li>
+<li><p>find the exact sines and cosines of <m>36\dg</m> and <m>72\dg</m>;</p></li>
+<li><p>see <m>\tau</m> in the pentagon and the decagon.</p></li>
+</ul></p></introduction>
+<section xml:id="les-golden"><title>Definition and arithmetic</title>
+<definition xml:id="def-tau"><title>The golden ratio</title><statement><p>The <term>golden ratio</term> <m>\tau</m> is the positive solution of <m>x^2=x+1</m>:
+<md>\tau=\frac{1+\sqrt5}{2}\approx1.618 .</md></p></statement></definition>
+<p>The original problem is geometric. Cut a segment into a longer part <m>a</m> and a shorter part <m>b</m> so that the whole is to the longer part as the longer part is to the shorter: <m>(a+b)/a=a/b</m>. With <m>x=a/b</m> this says <m>1+1/x=x</m>, which is <m>x+1=x^2</m>. Many books write <m>\varphi</m> instead of <m>\tau</m>.</p>
+<assemblage><title>Two rules</title><p><md>\tau^2=\tau+1,\qquad\qquad\frac1\tau=\tau-1 .</md>
+The second rule is the first one divided by <m>\tau</m>.</p></assemblage>
+<p>Whenever <m>\tau^2</m> appears, replace it by <m>\tau+1</m>. Every polynomial in <m>\tau</m> then shrinks to the form <m>p+q\tau</m>.</p>
+<example xml:id="ex-L2"><title>A square the paper needs</title><statement><p>Let <m>L=\tau+2</m>. Write <m>L^2</m> in the form <m>p+q\tau</m>.</p></statement>
+<solution><p><md>(\tau+2)^2=\tau^2+4\tau+4=(\tau+1)+4\tau+4=5+5\tau .</md></p></solution>
+</example>
+<example xml:id="ex-inverse"><title>Dividing</title><statement><p>Write <m>\dfrac{1}{2+\tau}</m> in the form <m>p+q\tau</m>.</p></statement>
+<solution><p>The other solution of <m>x^2=x+1</m> is <m>1-\tau</m>. Multiply top and bottom by <m>2+(1-\tau)=3-\tau</m>. The bottom becomes <m>(2+\tau)(3-\tau)=6+\tau-\tau^2=5</m>. So
+<md>\frac1{2+\tau}=\frac{3-\tau}{5}\approx0.276 .</md>
+This is the same trick as rationalizing a denominator with <m>\sqrt5</m>.</p></solution>
+</example>
+<definition xml:id="def-fib"><title>Fibonacci numbers</title><statement><p>The <term>Fibonacci numbers</term> are <m>F_1=1</m>, <m>F_2=1</m>, and <m>F_{k+1}=F_k+F_{k-1}</m>: <m>1,1,2,3,5,8,13,21,34,\dots</m> We also set <m>F_0=0</m>.</p></statement></definition>
+<theorem xml:id="thm-fib"><title>Powers of the golden ratio</title><statement><p>For every <m>k\ge1</m>, <m>\tau^k=F_{k-1}+F_k\,\tau</m>.</p></statement>
+<proof><p>For <m>k=1</m> the formula says <m>\tau=0+1\cdot\tau</m>. Suppose it holds for <m>k</m>. Then
+<md>\begin{aligned}\tau^{k+1}\amp =F_{k-1}\tau+F_k\tau^2=F_{k-1}\tau+F_k(\tau+1)\\\amp =F_k+(F_{k-1}+F_k)\tau=F_k+F_{k+1}\tau .\end{aligned}</md>
+So it holds for <m>k+1</m>, and by induction for all <m>k</m>.</p></proof>
+</theorem>
+<figure xml:id="fig-fib"><caption>Left: a rectangle built from squares with Fibonacci sides. Right: the ratios <m>F_{k+1}/F_k</m> approach <m>\tau</m> from both sides.</caption><image source="figures/30_fibonacci" width="92%"><shortdescription>A rectangle of squares with sides 8, 5, 3, 2, 1, 1; a graph of ratios 1, 2, 1.5, 1.667, 1.6 settling at 1.618.</shortdescription></image></figure>
+<exercise xml:id="chk-tau4"><statement><p>Find <m>\tau^4</m> in two ways: by squaring <m>\tau^2</m>, and from Theorem<nbsp/><xref ref="thm-fib" text="global"/>.</p></statement>
+<hint><p><m>\tau^4=(\tau+1)^2</m>.</p></hint>
+<solution><p><m>(\tau+1)^2=\tau^2+2\tau+1=2+3\tau</m>. From the theorem, <m>F_3+F_4\tau=2+3\tau</m>.</p></solution>
+</exercise>
+</section>
+<section xml:id="sec-irrational"><title>Irrationality and comparing coefficients</title>
+<definition xml:id="def-rational"><title>Rational and irrational</title><statement><p>A real number is <term>rational</term> if it is a fraction <m>a/b</m> of whole numbers with <m>b\ne0</m>. Otherwise it is <term>irrational</term>.</p></statement></definition>
+<theorem xml:id="thm-irrational"><title>Irrationality</title><statement><p><m>\sqrt5</m> is irrational, and so is <m>\tau</m>.</p></statement>
+<proof><p>Suppose <m>\sqrt5=a/b</m> in lowest terms. Then <m>a^2=5b^2</m>, so 5 divides <m>a^2</m>. Since 5 is prime, 5 divides <m>a</m>, say <m>a=5c</m>. Then <m>25c^2=5b^2</m>, so <m>b^2=5c^2</m> and 5 divides <m>b</m> too. That contradicts lowest terms. If <m>\tau</m> were rational, so would be <m>2\tau-1=\sqrt5</m>.</p></proof>
+</theorem>
+<theorem xml:id="thm-coeff"><title>Comparing coefficients</title><statement><p>Let <m>p,q,p',q'</m> be rational. If <m>p+q\tau=p'+q'\tau</m>, then <m>p=p'</m> and <m>q=q'</m>.</p></statement>
+<proof><p>If <m>q\ne q'</m>, then <m>\tau=(p'-p)/(q-q')</m> would be rational. So <m>q=q'</m>, and then <m>p=p'</m>.</p></proof>
+</theorem>
+<p>In the language of linear algebra, <m>1</m> and <m>\tau</m> are <term>linearly independent</term> over the rational numbers. The numbers <m>p+q\tau</m> form a two-dimensional vector space with basis <m>\{1,\tau\}</m>, and <m>(p,q)</m> are the coordinates. One real equation then carries the information of two rational ones.</p>
+<example xml:id="ex-count"><title>How the paper counts tiles</title><statement><p>A bowtie has area 1 in some unit, and a bobbin has area <m>\tau</m>. A region has area <m>12+17\tau</m>. How many of each tile can fill it?</p></statement>
+<solution><p>With <m>u</m> bowties and <m>v</m> bobbins the area is <m>u+v\tau</m>. So <m>u+v\tau=12+17\tau</m>, and by Theorem<nbsp/><xref ref="thm-coeff" text="global"/> <m>u=12</m> and <m>v=17</m>. No other pair is possible. With tiles of area 1 and 2 there would be many answers.</p></solution>
+</example>
+</section>
+<section xml:id="les-trig"><title>Thirty-six and seventy-two degrees</title>
+<p>The unit arrow at angle <m>\theta</m> ends at the point <m>(\cos\theta,\sin\theta)</m>. Cosine is how far across, sine is how far up. If a side of length 1 leaves the ground at angle <m>\theta</m>, its far end is <m>\sin\theta</m> high.</p>
+<definition xml:id="def-golden-triangle"><title>Golden triangle</title><statement><p>A <term>golden triangle</term> has angles <m>36\dg,72\dg,72\dg</m>.</p></statement></definition>
+<theorem xml:id="thm-golden-triangle"><title>Sides of the golden triangle</title><statement><p>A golden triangle with base 1 has long sides <m>\tau</m>.</p></statement>
+<proof><p>Let the triangle be <m>ABC</m> with <m>36\dg</m> at <m>C</m>, base <m>AB=1</m> and <m>AC=BC=x</m>. Bisect the angle at <m>A</m>, and let the bisector meet <m>BC</m> in <m>D</m> (left side of Figure<nbsp/><xref ref="fig-golden" text="global"/>). Triangle <m>ABD</m> has angles <m>36\dg</m> at <m>A</m> and <m>72\dg</m> at <m>B</m>, so <m>72\dg</m> at <m>D</m>. It is again golden, and <m>AD=AB=1</m>. Triangle <m>ADC</m> has <m>36\dg</m> at <m>A</m> and at <m>C</m>, so <m>DC=AD=1</m>, and <m>BD=x-1</m>. The triangles <m>ABC</m> and <m>ABD</m> are similar, so
+<md>\frac x1=\frac1{x-1}\quad\Longrightarrow\quad x^2=x+1\quad\Longrightarrow\quad x=\tau .</md></p></proof>
+</theorem>
+<figure xml:id="fig-golden"><caption>Left: a golden triangle split by an angle bisector. Right: ten golden triangles make a decagon.</caption><image source="figures/03_golden" width="92%"><shortdescription>A triangle ABC with angles 36, 72 and 72 degrees and a bisector AD of length 1; a regular decagon divided into ten such triangles with radius tau and apothem rho.</shortdescription></image></figure>
+<corollary xml:id="cor-trig"><title>Exact values</title><statement><p>Write <m>s=\sin36\dg\approx0.588</m>. Then
+<md>\begin{aligned}\cos36\dg\amp =\frac\tau2,\amp \qquad\cos72\dg\amp =\frac{\tau-1}2,\\\sin72\dg\amp =\tau s,\amp s^2\amp =\frac{3-\tau}4 .\end{aligned}</md></p></statement>
+<proof><p>The height of <m>ABC</m> from <m>C</m> halves the base, so <m>\cos72\dg=\frac{1/2}\tau=\frac{\tau-1}2</m>. The height of <m>ADC</m> from <m>D</m> halves <m>AC</m>, so <m>\cos36\dg=\frac{\tau/2}1</m>. The double-angle formula gives <m>\sin72\dg=2\sin36\dg\cos36\dg=\tau s</m>. Finally <m>s^2=1-\cos^236\dg=1-\frac{\tau+1}4=\frac{3-\tau}4</m>.</p></proof>
+</corollary>
+<proposition xml:id="prop-decagon"><title>The decagon</title><statement><p>A regular decagon with side 1 has distance <m>\tau</m> from its center to each corner. The distance from its center to the middle of a side, the <term>apothem</term>, is
+<md>\rho=\tau^2s\approx1.539 .</md></p></statement>
+<proof><p>Join the center to the corners. The ten triangles have angle <m>36\dg</m> at the center and equal long sides, so they are golden with base 1. The long side is <m>\tau</m>. The apothem is the height of a golden triangle, <m>\tau\sin72\dg=\tau\cdot\tau s</m>.</p></proof>
+</proposition>
+<proposition xml:id="prop-pentagon"><title>The pentagon</title><statement><p>In a regular pentagon with side 1, every diagonal has length <m>\tau</m>.</p></statement>
+<proof><p>Two diagonals from one corner and the opposite side form a triangle. The angle of <m>108\dg</m> at the corner is cut into three angles of <m>36\dg</m>: the outer two belong to isosceles triangles with angles <m>108\dg,36\dg,36\dg</m>, and <m>108-36-36=36</m>. So the middle triangle has angle <m>36\dg</m> and equal long sides. It is golden with base 1.</p></proof>
+</proposition>
+<figure xml:id="fig-pentagon"><caption>The golden ratio in the pentagon.</caption><image source="figures/31_pentagon" width="82%"><shortdescription>A regular pentagon with its diagonals; nested pentagons formed by the diagonals.</shortdescription></image></figure>
+<historical><title>A surprise from antiquity</title><p>The nested pentagons give a proof, without algebra, that side and diagonal have no common measure. If both were whole multiples of some unit, so would be the side and diagonal of the next smaller pentagon, and the next, forever. Whole numbers cannot shrink forever. Some historians think that irrational numbers were first met in this way.</p></historical>
+</section>
+<exercises xml:id="exercises-golden"><title>Exercises</title><introduction></introduction>
+<exercisegroup><title>Warm-up</title>
+<exercise><statement><p>Write each number in the form <m>p+q\tau</m>: (a) <m>\tau^3</m>, (b) <m>(2-\tau)\tau</m>, (c) <m>1/\tau^2</m>.</p></statement>
+<hint><p>For (c), square <m>1/\tau=\tau-1</m>.</p></hint>
+<solution><p>(a) <m>\tau^3=\tau(\tau+1)=\tau^2+\tau=1+2\tau</m>. (b) <m>2\tau-\tau^2=-1+\tau</m>. (c) <m>(\tau-1)^2=\tau^2-2\tau+1=2-\tau</m>. That is the waist of the bowtie.</p></solution>
+</exercise>
+<exercise><statement><p>Whole numbers <m>u</m> and <m>v</m> satisfy <m>3+2\tau=(u+1)+(v-1)\tau</m>. Find <m>u</m> and <m>v</m>, and say why there is only one answer.</p></statement>
+<hint><p>Compare coefficients.</p></hint>
+<solution><p><m>3=u+1</m> and <m>2=v-1</m>, so <m>u=2</m> and <m>v=3</m>. It is the only answer by Theorem<nbsp/><xref ref="thm-coeff" text="global"/>.</p></solution>
+</exercise>
+<exercise><statement><p>Start from <m>\cos36\dg=\tau/2</m>. Show that <m>\sin^272\dg=(\tau+2)/4</m>.</p></statement>
+<hint><p><m>\sin^272\dg=\tau^2s^2</m> and <m>s^2=(3-\tau)/4</m>.</p></hint>
+<solution><p><md>\begin{aligned}\sin^272\dg\amp =\frac{\tau^2(3-\tau)}{4}=\frac{(\tau+1)(3-\tau)}{4}\\\amp =\frac{3+2\tau-\tau^2}{4}=\frac{\tau+2}{4}.\end{aligned}</md></p></solution>
+</exercise>
+</exercisegroup>
+<exercisegroup><title>Problems</title>
+<exercise><statement><p>Show that <m>\tau-\frac12=\frac{\sqrt5}2</m> and use it to write <m>\sqrt{5}</m>, <m>\sqrt{45}</m> and <m>\sqrt{5+5\tau}</m> using <m>\tau</m> only.</p></statement>
+<hint><p>For the last one, see Example<nbsp/><xref ref="ex-L2" text="global"/>.</p></hint>
+<solution><p><m>\tau=\frac12+\frac{\sqrt5}2</m> gives the first claim and <m>\sqrt5=2\tau-1</m>. Then <m>\sqrt{45}=3\sqrt5=6\tau-3</m>. Since <m>(\tau+2)^2=5+5\tau</m>, the last one is <m>\tau+2</m>.</p></solution>
+</exercise>
+<exercise><statement><p>Show that <m>F_{k+1}/F_k-\tau</m> changes sign at every step. (So the ratios approach <m>\tau</m> from both sides.)</p></statement>
+<hint><p>Let <m>\tau'=1-\tau\approx-0.618</m>. It also satisfies <m>x^2=x+1</m>, so the proof of Theorem<nbsp/><xref ref="thm-fib" text="global"/> gives <m>\tau'^k=F_{k-1}+F_k\tau'</m>. Now use <m>\tau+\tau'=1</m>.</p></hint>
+<solution><p>From <m>\tau'^{k}=F_{k-1}+F_k(1-\tau)=F_{k+1}-F_k\tau</m> we get <m>F_{k+1}/F_k-\tau=\tau'^k/F_k</m>. Since <m>\tau'</m> is negative, <m>\tau'^k</m> alternates in sign. Its size also shrinks to 0, so the ratios converge to <m>\tau</m>.</p></solution>
+</exercise>
+<exercise><statement><p>A golden rectangle has sides <m>\tau</m> and 1. Cut off a unit square. Show that the remaining rectangle has the same shape as the first.</p></statement>
+<hint><p>The remaining rectangle has sides 1 and <m>\tau-1</m>.</p></hint>
+<solution><p>The ratio of its sides is <m>1/(\tau-1)=\tau</m>, because <m>\tau-1=1/\tau</m>.</p></solution>
+</exercise>
+<exercise><statement><p>Find <m>\cos36\dg-\cos72\dg</m> and <m>\cos36\dg\cdot\cos72\dg</m> exactly. The answers are rational. Why is that a surprise?</p></statement>
+<hint><p>Use Corollary<nbsp/><xref ref="cor-trig" text="global"/>.</p></hint>
+<solution><p>The difference is <m>\frac\tau2-\frac{\tau-1}2=\frac12</m>. The product is <m>\frac{\tau(\tau-1)}4=\frac{\tau^2-\tau}4=\frac14</m>. Each cosine is irrational, but the <m>\tau</m> parts cancel.</p></solution>
+</exercise>
+<exercise><statement><p>Twice the area of a region is <m>(44+82\tau)s</m>. A bowtie has area <m>(2\tau-1)s</m> and a bobbin has area <m>(\tau+2)s</m>. How many of each tile give this area?</p></statement>
+<hint><p>Set <m>2u(2\tau-1)+2v(\tau+2)=44+82\tau</m> and compare coefficients. You get two equations in <m>u</m> and <m>v</m>.</p></hint>
+<solution><p>The coefficients give <m>-2u+4v=44</m> and <m>4u+2v=82</m>. Twice the first plus the second gives <m>10v=170</m>, so <m>v=17</m>, and then <m>u=12</m>. These are the counts for the ring of 14 in the paper.</p></solution>
+</exercise>
+</exercisegroup>
+</exercises>
+</chapter>

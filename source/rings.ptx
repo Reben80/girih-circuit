@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter xml:id="rings"><title>Rings, fields and exact arithmetic</title>
+<introduction><p>In a group there is one operation. Numbers have two, addition and multiplication. A <em>ring</em> is a set with both. The numbers <m>p+q\tau</m> form one, and so do the corner points of all tiles. That is what lets a computer check the paper without rounding.</p>
+<p>In this chapter you will learn to</p>
+<p><ul><li><p>recognize rings and fields, with many examples;</p></li>
+<li><p>find the elements that can be inverted;</p></li>
+<li><p>calculate in the golden integers <m>\mathbb Z[\tau]</m> and decide signs exactly;</p></li>
+<li><p>store any corner of a tiling as four whole numbers.</p></li>
+</ul></p></introduction>
+<section xml:id="sec-rings"><title>What is a ring?</title>
+<warning><title>Two meanings of <q>ring</q></title><p>In algebra a <term>ring</term> is a set of numbers or similar objects with two operations. In the paper a <term>ring</term> of decagons is a closed chain of tiles, also called a circuit. The two have nothing to do with each other. In this chapter <q>ring</q> always has the algebraic meaning. In the later chapters it always means a chain of decagons.</p></warning>
+<definition xml:id="def-ring"><title>Ring</title><statement><p>A <term>ring</term> is a set <m>R</m> with two operations, addition and multiplication, such that</p>
+<p><ol><li><p><m>(R,+)</m> is a commutative group, whose identity is called 0;</p></li>
+<li><p>multiplication is associative and has an identity, called 1;</p></li>
+<li><p>(distributive law) <m>a(b+c)=ab+ac</m> and <m>(b+c)a=ba+ca</m> for all <m>a,b,c</m> in <m>R</m>.</p></li>
+</ol></p>
+<p>The ring is <term>commutative</term> if <m>ab=ba</m> for all <m>a,b</m>.</p></statement></definition>
+<p>In short: you can add, subtract and multiply, and the usual rules hold. You may not be able to divide.</p>
+<example xml:id="ex-rings"><title>Famous rings</title><p><ul><li><p>The integers <m>\mathbb Z</m>. This is the model for all the others.</p></li>
+<li><p><m>\mathbb Z_n</m>, the integers modulo <m>n</m>.</p></li>
+<li><p>The rational numbers <m>\mathbb Q</m>, the real numbers <m>\mathbb R</m> and the complex numbers <m>\mathbb C</m>.</p></li>
+<li><p>Polynomials with real coefficients, <m>\mathbb R[x]</m>.</p></li>
+<li><p>The <m>2\times2</m> matrices with real entries. This ring is not commutative.</p></li>
+<li><p>The <term>Gaussian integers</term> <m>\mathbb Z[i]=\{a+bi: a,b\in\mathbb Z\}</m>.</p></li>
+<li><p>The <term>golden integers</term> <m>\mathbb Z[\tau]=\{p+q\tau: p,q\in\mathbb Z\}</m>. We study them below.</p></li>
+</ul></p></example>
+<example xml:id="ex-nonrings"><title>Not rings</title><p><ul><li><p>The whole numbers <m>0,1,2,\dots</m>: there is no subtraction.</p></li>
+<li><p>The even integers, with the definition used here: there is no 1.</p></li>
+<li><p>The numbers <m>\{a+b\sqrt[3]2:a,b\in\mathbb Z\}</m>: the product <m>\sqrt[3]2\cdot\sqrt[3]2=\sqrt[3]4</m> is not of this form.</p></li>
+</ul></p></example>
+<proposition xml:id="prop-zero"><title>Zero and signs</title><statement><p>In every ring, <m>0\cdot a=0</m> and <m>(-1)(-1)=1</m>.</p></statement>
+<proof><p><m>0\cdot a=(0+0)\cdot a=0\cdot a+0\cdot a</m>. Subtract <m>0\cdot a</m> from both sides to get <m>0=0\cdot a</m>. Next, <m>0=(-1)\cdot0=(-1)(1+(-1))=-1+(-1)(-1)</m>. Add 1 to both sides.</p></proof>
+</proposition>
+<p>So <q>minus times minus is plus</q> is not a convention. It is forced by the distributive law.</p>
+</section>
+<section xml:id="sec-fields"><title>Units, zero divisors and fields</title>
+<definition xml:id="def-unit"><title>Unit, zero divisor, field</title><statement><p>Let <m>R</m> be a commutative ring in which <m>0\ne1</m>. An element <m>a</m> is a <term>unit</term> if some <m>b</m> in <m>R</m> satisfies <m>ab=1</m>. An element <m>a\ne0</m> is a <term>zero divisor</term> if <m>ab=0</m> for some <m>b\ne0</m>. The ring is a <term>field</term> if every element except 0 is a unit.</p></statement></definition>
+<p>In a field you can divide by anything except zero. <m>\mathbb Q</m>, <m>\mathbb R</m> and <m>\mathbb C</m> are fields. In <m>\mathbb Z</m> the only units are <m>1</m> and <m>-1</m>.</p>
+<theorem xml:id="thm-units"><title>Units modulo n</title><statement><p>An element <m>a</m> of <m>\mathbb Z_n</m> is a unit if and only if <m>\gcd(a,n)=1</m>. So <m>\mathbb Z_n</m> is a field if and only if <m>n</m> is prime.</p></statement>
+<proof><p>If <m>\gcd(a,n)=1</m>, then <m>a</m> has order <m>n</m> in <m>(\mathbb Z_n,+)</m> by Proposition<nbsp/><xref ref="prop-order" text="global"/>. So the multiples <m>0,a,2a,\dots,(n-1)a</m> are all different, and one of them is 1. If instead <m>g=\gcd(a,n)\gt 1</m> and <m>ab\equiv1</m>, then <m>g</m> divides <m>n</m> and <m>ab</m>, so it would divide 1, which is impossible. For the second claim: all of <m>1,\dots,n-1</m> are units exactly when none of them shares a factor with <m>n</m>, that is, when <m>n</m> is prime.</p></proof>
+</theorem>
+<example xml:id="ex-z10"><title>The clock as a ring</title><p>In <m>\mathbb Z_{10}</m> the units are 1, 3, 7, 9, with <m>3\cdot7=21\equiv1</m>. The zero divisors are 2, 4, 5, 6, 8, for example <m>2\cdot5\equiv0</m>. These are the red zeros in the right table of Figure<nbsp/><xref ref="fig-cayley" text="global"/>. In <m>\mathbb Z_7</m> every non-zero element is a unit: <m>1\cdot1</m>, <m>2\cdot4</m>, <m>3\cdot5</m> and <m>6\cdot6</m> are all <m>\equiv1</m>.</p></example>
+<p>For directions we only add, so we use <m>\mathbb Z_{10}</m> as a group. Multiplying a direction word by the unit 3 has a meaning too: it turns the arrow <m>\z</m> into <m>\z^3</m>. You will meet this below as conjugation.</p>
+<exercise xml:id="chk-units"><statement><p>Find the inverse of 5 in <m>\mathbb Z_{12}</m> and in <m>\mathbb Z_{13}</m>. Does 3 have an inverse in <m>\mathbb Z_{12}</m>?</p></statement>
+<hint><p>Try small multiples of 5.</p></hint>
+<solution><p><m>5\cdot5=25\equiv1\pmod{12}</m>, so the inverse is 5. <m>5\cdot8=40\equiv1\pmod{13}</m>, so it is 8. Since <m>\gcd(3,12)=3</m>, 3 has no inverse in <m>\mathbb Z_{12}</m>.</p></solution>
+</exercise>
+<example xml:id="ex-qsqrt5"><title>A field between the rational and the real numbers</title><p>The numbers <m>p+q\tau</m> with <em>rational</em> <m>p,q</m> form a field, written <m>\mathbb Q(\sqrt5)</m>. To divide by <m>p+q\tau</m>, multiply top and bottom by its conjugate, as in Example<nbsp/><xref ref="ex-inverse" text="global"/>.</p></example>
+</section>
+<section xml:id="sec-ztau"><title>The golden integers</title>
+<proposition xml:id="prop-ztau"><title>A ring</title><statement><p><m>\mathbb Z[\tau]=\{p+q\tau:p,q\in\mathbb Z\}</m> is a commutative ring, and each of its elements has only one such form.</p></statement>
+<proof><p>Sums and differences clearly stay in the set. For products,
+<md>\begin{aligned}(p+q\tau)(m+k\tau)\amp =pm+(pk+qm)\tau+qk\tau^2\\\amp =(pm+qk)+(pk+qm+qk)\tau .\end{aligned}</md>
+The other rules hold because they hold for real numbers. The form is unique by Theorem<nbsp/><xref ref="thm-coeff" text="global"/>.</p></proof>
+</proposition>
+<p>A computer stores <m>p+q\tau</m> as the pair <m>(p,q)</m> and uses the formula above. No decimals appear.</p>
+<definition xml:id="def-norm"><title>Conjugate and norm</title><statement><p>The <term>conjugate</term> of <m>x=p+q\tau</m> is <m>x'=p+q(1-\tau)</m>. It replaces <m>\sqrt5</m> by <m>-\sqrt5</m>. The <term>norm</term> of <m>x</m> is
+<md>N(x)=xx'=p^2+pq-q^2 .</md></p></statement></definition>
+<p>As with complex numbers, <m>(x+y)'=x'+y'</m> and <m>(xy)'=x'y'</m>. So <m>N(xy)=N(x)N(y)</m>. The norm of a golden integer is an ordinary integer.</p>
+<theorem xml:id="thm-golden-units"><title>Units of the golden integers</title><statement><p>An element <m>x</m> of <m>\mathbb Z[\tau]</m> is a unit if and only if <m>N(x)=\pm1</m>. The units are exactly the numbers <m>\pm\tau^k</m> with <m>k</m> any integer.</p></statement>
+<proof><p>If <m>xy=1</m>, then <m>N(x)N(y)=N(1)=1</m>, and two integers with product 1 are both <m>1</m> or both <m>-1</m>. If <m>N(x)=xx'=\pm1</m>, then <m>\pm x'</m> is the inverse of <m>x</m>.</p>
+<p>Since <m>N(\tau)=-1</m>, every <m>\pm\tau^k</m> is a unit. To see that there are no others, let <m>x</m> be a unit. We may suppose <m>x\gt 0</m>. For a suitable <m>k</m> the unit <m>u=x\tau^{-k}</m> satisfies <m>1\le u\lt\tau</m>. Suppose <m>u\ne1</m>. Write <m>u=p+q\tau</m>. Then <m>|u'|=1/u\lt1</m>. So <m>u-u'=q\sqrt5</m> lies between <m>0</m> and <m>\tau+1\approx2.618</m>, which forces <m>q=1</m>. And <m>u+u'=2p+q</m> lies between <m>0</m> and <m>2.618</m> too, so <m>2p+1</m> is 1, and <m>p=0</m>. Then <m>u=\tau</m>, a contradiction. So <m>u=1</m> and <m>x=\tau^k</m>.</p></proof>
+</theorem>
+<figure xml:id="fig-ztau"><caption>Each golden integer placed at (number, conjugate). In this picture the points form a neat lattice. The ticks at the bottom show the numbers themselves, which crowd together.</caption><image source="figures/40_golden_integers" width="70%"><shortdescription>A tilted lattice of points with 0, 1, tau and other golden integers labelled in red.</shortdescription></image></figure>
+<p>The figure shows why the pair <m>(x,x')</m> is so useful. On the line, golden integers come as close to each other as you like. For example <m>(\tau-1)^k</m> shrinks to 0. In the plane they stay apart: if <m>x</m> is very small and not zero, then <m>x'</m> must be large, because <m>|xx'|\ge1</m>.</p>
+<proposition xml:id="prop-sign"><title>Deciding the sign</title><statement><p>Let <m>x=p+q\tau</m> with integers <m>p,q</m>, not both 0. Then <m>2x=A+q\sqrt5</m> with <m>A=2p+q</m>. If <m>A</m> and <m>q</m> do not have opposite signs, <m>x</m> has their common sign. If they have opposite signs, <m>x</m> has the sign of <m>A</m> when <m>A^2\gt 5q^2</m>, and the sign of <m>q</m> when <m>A^2\lt5q^2</m>.</p></statement>
+<proof><p><m>2\tau=1+\sqrt5</m> gives <m>2x=2p+q+q\sqrt5</m>. With opposite signs, the term with the larger size decides, and we compare sizes by comparing squares. Equality <m>A^2=5q^2</m> is impossible, because <m>\sqrt5</m> is irrational.</p></proof>
+</proposition>
+<example xml:id="ex-sign"><title>A close call</title><statement><p>Is <m>5-3\tau</m> positive?</p></statement>
+<solution><p><m>A=10-3=7</m> and <m>q=-3</m>. Since <m>49\gt 45</m>, the sign is that of <m>A</m>. So <m>5-3\tau\gt 0</m>. Its value is about <m>0.146</m>.</p></solution>
+</example>
+</section>
+<section xml:id="sec-zzeta"><title>Rings of points in the plane</title>
+<definition xml:id="def-zz"><title>The ring of the ten directions</title><statement><p><m>\mathbb Z[\z]</m> is the set of all sums <m>a_0+a_1\z+a_2\z^2+a_3\z^3</m> with integers <m>a_0,\dots,a_3</m>.</p></statement></definition>
+<theorem xml:id="thm-zz"><title>Four whole numbers for every corner</title><statement><p><m>\mathbb Z[\z]</m> is a ring. It is exactly the set of points that can be reached from 0 by unit steps in the ten directions. Each of its points has only one form <m>a_0+a_1\z+a_2\z^2+a_3\z^3</m>.</p></statement>
+<proof><p>From <m>\z^4=\z^3-\z^2+\z-1</m> and <m>\z^5=-1</m> (see the proof of Theorem<nbsp/><xref ref="thm-vanish" text="global"/>), every power of <m>\z</m> is an integer combination of <m>1,\z,\z^2,\z^3</m>. So sums and products of elements stay in the set, and every walk ends in it. In the other direction, <m>a_0+a_1\z+a_2\z^2+a_3\z^3</m> describes a walk: <m>|a_k|</m> steps in direction <m>k</m>, or in the opposite direction if <m>a_k</m> is negative. The form is unique because the same proof shows that <m>p+q\z+r\z^2+t\z^3=0</m> only if all four coefficients are 0.</p></proof>
+</theorem>
+<figure xml:id="fig-lattices"><caption>Three rings in the complex plane. The red points are the roots of unity in each ring.</caption><image source="figures/39_lattices" width="96%"><shortdescription>A square grid, a triangular grid, and a dense cloud of points with ten red points on a circle.</shortdescription></image></figure>
+<p>The Gaussian integers form a square grid, and the <term>Eisenstein integers</term> <m>\mathbb Z[\omega]</m>, with <m>\omega=e^{2\pi i/3}</m>, a triangular one. The ring <m>\mathbb Z[\z]</m> looks very different: its points come arbitrarily close to each other. That is why rounding is dangerous here. Two different corners could be so near that a decimal computation confuses them. As lists of four integers they are simply different.</p>
+<example xml:id="ex-corner"><title>Storing a corner</title><p>After the first three steps <m>0,3,2</m> of the bowtie we reach <m>1+\z^3+\z^2</m>, stored as <m>(1,0,1,1)</m>. The next step, direction 5, subtracts 1, which gives <m>(0,0,1,1)</m>. Direction 8 subtracts <m>\z^3</m>, and direction 7 subtracts <m>\z^2</m>. We are back at <m>(0,0,0,0)</m>.</p></example>
+<proposition xml:id="prop-cross-golden"><title>Cross products are golden</title><statement><p>If <m>z</m> and <m>w</m> are in <m>\mathbb Z[\z]</m>, their cross product is <m>s\cdot(p+q\tau)</m> with integers <m>p,q</m>.</p></statement>
+<proof><p>The cross product can be multiplied out, so it is an integer combination of the numbers <m>\z^a\times\z^b=\sin(36\dg(b-a))</m>. The sine of a multiple of <m>36\dg</m> is <m>0</m>, <m>\pm s</m> or <m>\pm\tau s</m>.</p></proof>
+</proposition>
+<p>Now everything fits together. To decide on which side of a line a corner lies, a computer needs the sign of a cross product. That is <m>s\gt 0</m> times a golden integer, and Proposition<nbsp/><xref ref="prop-sign" text="global"/> decides its sign with whole numbers only.</p>
+</section>
+<exercises xml:id="exercises-rings"><title>Exercises</title><introduction></introduction>
+<exercisegroup><title>Warm-up</title>
+<exercise><statement><p>Which of these are rings? (a) all fractions with odd denominators; (b) all polynomials of degree at most 2; (c) <m>\{a+b\sqrt2:a,b\in\mathbb Z\}</m>.</p></statement>
+<hint><p>Check whether products stay in the set.</p></hint>
+<solution><p>(a) Yes: sums and products of fractions with odd denominators again have odd denominators. (b) No: <m>x^2\cdot x^2=x^4</m>. (c) Yes: <m>(a+b\sqrt2)(c+d\sqrt2)=(ac+2bd)+(ad+bc)\sqrt2</m>.</p></solution>
+</exercise>
+<exercise><statement><p>List the units and zero divisors of <m>\mathbb Z_{12}</m>.</p></statement>
+<hint><p>Use Theorem<nbsp/><xref ref="thm-units" text="global"/>.</p></hint>
+<solution><p>Units: 1, 5, 7, 11. Zero divisors: 2, 3, 4, 6, 8, 9, 10. For example <m>3\cdot4\equiv0</m>.</p></solution>
+</exercise>
+<exercise><statement><p>Compute the norms of <m>2</m>, <m>\tau</m>, <m>2+\tau</m> and <m>2\tau-1</m>.</p></statement>
+<hint><p><m>N(p+q\tau)=p^2+pq-q^2</m>.</p></hint>
+<solution><p><m>4</m>, <m>-1</m>, <m>4+2-1=5</m>, and <m>1-2-4=-5</m>. The last one is <m>\sqrt5</m>, whose norm is <m>\sqrt5\cdot(-\sqrt5)</m>.</p></solution>
+</exercise>
+<exercise><statement><p>Decide the signs of <m>13-8\tau</m> and <m>21-13\tau</m> without decimals.</p></statement>
+<hint><p><m>A=2p+q</m>. Compare <m>A^2</m> and <m>5q^2</m>.</p></hint>
+<solution><p><m>A=18</m>: <m>324\gt 320</m>, so <m>13-8\tau</m> is positive. <m>A=29</m>: <m>841\lt845</m>, so <m>21-13\tau</m> is negative. The numbers are neighbors in the Fibonacci sequence, which makes these the closest calls.</p></solution>
+</exercise>
+</exercisegroup>
+<exercisegroup><title>Problems</title>
+<exercise><statement><p>Show that a unit is never a zero divisor. Conclude that a field has no zero divisors.</p></statement>
+<hint><p>Suppose <m>ab=1</m> and <m>ac=0</m>. Multiply the second equation by <m>b</m>.</p></hint>
+<solution><p><m>c=1\cdot c=(ba)c=b(ac)=0</m>. So <m>ac=0</m> forces <m>c=0</m>. In a field every non-zero element is a unit.</p></solution>
+</exercise>
+<exercise><statement><p>Find all units of the Gaussian integers.</p></statement>
+<hint><p>If <m>zw=1</m>, then <m>|z|^2|w|^2=1</m>, and <m>|a+bi|^2=a^2+b^2</m> is an integer.</p></hint>
+<solution><p><m>a^2+b^2=1</m> gives <m>\pm1</m> and <m>\pm i</m>. All four are units. They are the red points in the first picture of Figure<nbsp/><xref ref="fig-lattices" text="global"/>.</p></solution>
+</exercise>
+<exercise><statement><p>In <m>\mathbb Z</m> the number 5 is prime. Show that 5 splits into factors in <m>\mathbb Z[i]</m> and in <m>\mathbb Z[\tau]</m>.</p></statement>
+<hint><p>Sum of two squares; <m>\sqrt5=2\tau-1</m>.</p></hint>
+<solution><p><m>5=(2+i)(2-i)</m> and <m>5=(2\tau-1)^2</m>. Also <m>5=(2+\tau)(3-\tau)</m>, as we saw in Example<nbsp/><xref ref="ex-inverse" text="global"/>.</p></solution>
+</exercise>
+<exercise><statement><p>Write the point <m>\z^9</m> as <m>a_0+a_1\z+a_2\z^2+a_3\z^3</m>, and find <m>\tau</m> in this form.</p></statement>
+<hint><p><m>\z^9=-\z^4</m> and <m>\tau=\z+\z^{-1}</m>.</p></hint>
+<solution><p><m>\z^9=-\z^4=1-\z+\z^2-\z^3</m>. So <m>\tau=\z+\z^9=1+\z^2-\z^3</m>. The golden integers lie inside <m>\mathbb Z[\z]</m>.</p></solution>
+</exercise>
+<exercise><statement><p>Show that there are golden integers between any two different real numbers.</p></statement>
+<hint><p>The powers of <m>\tau-1\approx0.618</m> are golden integers and shrink to 0. Use multiples of a very small one.</p></hint>
+<solution><p>Let <m>a\lt b</m>. Choose <m>k</m> with <m>e=(\tau-1)^k\lt b-a</m>. The multiples of <m>e</m> are golden integers with spacing <m>e</m>, less than <m>b-a</m>. So one of them lies strictly between <m>a</m> and <m>b</m>.</p></solution>
+</exercise>
+<exercise><statement><p>Replacing <m>\z</m> by <m>\z^3</m> sends the direction <m>k</m> to <m>3k</m> modulo 10. Apply this to the bowtie's word <m>0,3,2,5,8,7</m>. Does the new walk close? What happens to <m>\tau=\z+\z^{-1}</m>?</p></statement>
+<hint><p>Multiply each digit by 3 modulo 10. Use <m>2\cos108\dg</m>.</p></hint>
+<solution><p>The new word is <m>0,9,6,5,4,1</m>. The opposite pairs 0 and 5, 9 and 4, 6 and 1 cancel, so it closes. (It must, because multiplying by 3 sends opposite digits to opposite digits.) And <m>\tau</m> becomes <m>\z^3+\z^{-3}=2\cos108\dg=1-\tau</m>, its conjugate. This is the conjugation of Definition<nbsp/><xref ref="def-norm" text="global"/>, seen in the plane.</p></solution>
+</exercise>
+</exercisegroup>
+</exercises>
+</chapter>

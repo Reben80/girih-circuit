@@ -15,6 +15,9 @@
     <figures level="1"/>
     <equations level="1"/>
   </numbering>
-  <html/>
+  <html>
+    <css theme="denver"/>
+    <knowl theorem="no" proof="no" definition="no" example="no" example-solution="yes" remark="no" figure="no" exercise-inline="no" exercise-divisional="no"/>
+  </html>
   <latex print="no" sides="one"/>
 </publication>

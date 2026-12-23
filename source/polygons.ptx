@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter xml:id="polygons"><title>Angles, polygons and tiles</title>
+<introduction><p>This chapter builds the geometry of the three tiles from nothing. The main fact is small and powerful: every corner of the filling tiles is a multiple of <m>72\dg</m>.</p>
+<p>In this chapter you will learn to</p>
+<p><ul><li><p>find the angle sum of any polygon, convex or not;</p></li>
+<li><p>describe a polygon by the turns you make when you walk around it;</p></li>
+<li><p>tell convex from non-convex shapes, and touching from overlapping;</p></li>
+<li><p>decide which corners can meet around a point.</p></li>
+</ul></p></introduction>
+<section xml:id="les-angles"><title>The angles of a polygon</title>
+<definition xml:id="def-polygon"><title>Polygon</title><statement><p>A <term>polygon</term> is a region of the plane bounded by finitely many straight segments, its <term>sides</term>, joined end to end in one closed loop that does not cross itself. The points where sides meet are its <term>corners</term> or <term>vertices</term>. The angle inside the region at a corner is an <term>interior angle</term>. A polygon is <term>regular</term> if all its sides are equal and all its interior angles are equal.</p></statement></definition>
+<p>A triangle has angle sum <m>180\dg</m>. Everything else in this section follows from that.</p>
+<theorem xml:id="thm-angle-sum"><title>Angle sum</title><statement><p>The interior angles of a polygon with <m>n</m> sides add up to <m>(n-2)\cdot180\dg</m>.</p></statement>
+<proof><p>We use induction on <m>n</m>. For <m>n=3</m> this is the angle sum of a triangle.</p>
+<p>Let <m>n\ge4</m>. Every polygon with at least four sides has a <term>diagonal</term>: a segment joining two corners that stays inside the polygon. (For a convex polygon any two non-neighboring corners will do. For the general case see Problem<nbsp/><xref ref="prob-diagonal" text="global"/>.) The diagonal cuts the polygon into two smaller polygons, with <m>p</m> and <m>q</m> sides. The diagonal is a side of both, so <m>p+q=n+2</m>. The interior angles of the two parts together make up the interior angles of the whole. By induction the sum is
+<md>(p-2)\cdot180\dg+(q-2)\cdot180\dg=(p+q-4)\cdot180\dg=(n-2)\cdot180\dg .</md></p></proof>
+</theorem>
+<example xml:id="ex-decagon"><title>The regular decagon</title><statement><p>How large is each interior angle of a regular decagon?</p></statement>
+<solution><p>The sum is <m>8\cdot180\dg=1440\dg</m>. The ten angles are equal, so each is <m>144\dg</m>.</p></solution>
+</example>
+<p>There is a second way to see the same theorem. Walk around the polygon with the inside on your left. At each corner you turn by some angle, counted positive to the left and negative to the right.</p>
+<definition xml:id="def-turn"><title>Turning angle</title><statement><p>At a corner with interior angle <m>\alpha</m>, the <term>turning angle</term> is <m>180\dg-\alpha</m>. It is negative when <m>\alpha\gt 180\dg</m>.</p></statement></definition>
+<theorem xml:id="thm-turning"><title>Total turning</title><statement><p>The turning angles of a polygon add up to <m>360\dg</m>.</p></statement>
+<proof><p>There are <m>n</m> turns, so they add up to <m>n\cdot180\dg</m> minus the sum of the interior angles. By Theorem<nbsp/><xref ref="thm-angle-sum" text="global"/> this is <m>n\cdot180\dg-(n-2)\cdot180\dg=360\dg</m>.</p></proof>
+</theorem>
+<figure xml:id="fig-turning"><caption>Two ways to count angles: cut into triangles, or add up the turns.</caption><image source="figures/27_turning" width="92%"><shortdescription>A pentagon cut into three triangles, and the same pentagon with its five turning angles marked in red.</shortdescription></image></figure>
+<p>The second form is the one the paper uses. A ring of decagons is a closed walk, so its turns must also add up to one full turn.</p>
+<exercise xml:id="chk-turn"><statement><p>A closed walk makes left turns of <m>72\dg</m>, <m>72\dg</m>, <m>72\dg</m>, <m>72\dg</m> and one more turn. How large is the last turn? What shape is this if all steps have length 1?</p></statement>
+<hint><p>The turns add up to <m>360\dg</m>.</p></hint>
+<solution><p>The last turn is <m>360\dg-288\dg=72\dg</m>. All steps and all turns are equal, so the shape is a regular pentagon.</p></solution>
+</exercise>
+</section>
+<section xml:id="sec-three-tiles"><title>The three tiles</title>
+<figure xml:id="fig-shapes"><caption>The three shapes and their corner angles. All sides have length 1.</caption><image source="figures/01_shapes" width="90%"><shortdescription>A bowtie with corners of 72 and 216 degrees, a bobbin with corners of 72 and 144 degrees, and a regular decagon with corners of 144 degrees.</shortdescription></image></figure>
+<definition xml:id="def-tiles"><title>Bowtie, bobbin, decagon</title><statement><p>All sides have length 1.</p>
+<p><ul><li><p>The <term>bowtie</term> has six sides. Going around, its interior angles are <m>72\dg,72\dg,216\dg,72\dg,72\dg,216\dg</m>.</p></li>
+<li><p>The <term>bobbin</term> has six sides. Going around, its interior angles are <m>72\dg,144\dg,144\dg,72\dg,144\dg,144\dg</m>.</p></li>
+<li><p>The <term>decagon</term> is the regular polygon with ten sides, with interior angles <m>144\dg</m>.</p></li>
+</ul></p></statement></definition>
+<example xml:id="ex-tile-angles"><title>Checking the hexagons</title><statement><p>Check that the angles of the bowtie and the bobbin have the right sum.</p></statement>
+<solution><p>A polygon with six sides has angle sum <m>4\cdot180\dg=720\dg</m>. For the bowtie, <m>4\cdot72\dg+2\cdot216\dg=288\dg+432\dg=720\dg</m>. For the bobbin, <m>2\cdot72\dg+4\cdot144\dg=144\dg+576\dg=720\dg</m>.</p></solution>
+</example>
+<p>In turning angles, the bowtie turns by <m>108\dg,108\dg,-36\dg,108\dg,108\dg,-36\dg</m>, and the bobbin by <m>108\dg,36\dg,36\dg,108\dg,36\dg,36\dg</m>. Every turn is a multiple of <m>36\dg</m>. So if one side of a tile points in a direction that is a multiple of <m>36\dg</m>, then all its sides do. This is why ten directions are enough for the whole paper.</p>
+<historical><title>The girih tiles</title><p><em>Girih</em> is a Persian word for <q>knot</q>. It names the interlaced star-and-polygon patterns of medieval Islamic architecture. In 2007 Peter Lu and Paul Steinhardt described a set of five equal-sided tiles that can produce many of these patterns: the decagon, the pentagon, a rhombus, the bobbin and the bowtie. You will see all five in Figure<nbsp/><xref ref="fig-penrose" text="global"/>.</p></historical>
+</section>
+<section xml:id="les-convex"><title>Convex shapes, interiors and disks</title>
+<definition xml:id="def-convex"><title>Convex</title><statement><p>A set in the plane is <term>convex</term> if, for any two of its points, the whole segment between them lies in the set.</p></statement></definition>
+<p>The bobbin and the decagon are convex. The bowtie is not, because of its two corners of <m>216\dg</m>. A polygon is convex exactly when all its interior angles are at most <m>180\dg</m>.</p>
+<figure xml:id="fig-convex"><caption>Left and middle: convex and not convex. Right: two convex pieces separated by a line along a side.</caption><image source="figures/28_convex" width="95%"><shortdescription>A bobbin containing a segment, a bowtie with a segment that leaves it at the waist, and a decagon and a bobbin with a dashed line between them.</shortdescription></image></figure>
+<definition xml:id="def-interior"><title>Interior and boundary</title><statement><p>A point is in the <term>interior</term> of a region if some small disk around it lies in the region. A point of the region that is not in the interior is on its <term>boundary</term>. Two regions <term>overlap</term> if their interiors have a common point. They <term>touch</term> if they have a common point but do not overlap.</p></statement></definition>
+<p>The difference matters. Tiles that lie next to each other share boundary points, which is allowed. They may not share interior points.</p>
+<theorem xml:id="thm-separation"><title>Separating line</title><statement><p>If two convex polygons do not overlap, then there is a line with one polygon on each side of it. The line can be chosen along a side of one of the two polygons.</p></statement>
+</theorem>
+<p>We use this theorem without proof. Its value is practical: to decide whether two convex polygons overlap, a computer tries the finitely many lines along their sides.</p>
+<proposition xml:id="prop-disks"><title>Disk test</title><statement><p>Suppose one piece lies in a disk of radius <m>r_1</m> and another in a disk of radius <m>r_2</m>. If the centers are more than <m>r_1+r_2</m> apart, the pieces have no common point.</p></statement>
+<proof><p>Suppose <m>P</m> were a common point. The distance from <m>P</m> to the first center is at most <m>r_1</m>, and to the second at most <m>r_2</m>. By the triangle inequality the centers would be at most <m>r_1+r_2</m> apart.</p></proof>
+</proposition>
+<exercise xml:id="chk-disk"><statement><p>A decagon with side 1 fits in a disk of radius about 1.618. Two decagon centers are 3.3 apart. Can the decagons touch? What if the centers are 3.2 apart?</p></statement>
+<hint><p>Compare with <m>2\cdot1.618</m>.</p></hint>
+<solution><p><m>2\cdot1.618=3.236</m>. At distance 3.3 they cannot touch. At distance 3.2 the test says nothing: the disks overlap, but the decagons may or may not. The test is sufficient, not necessary.</p></solution>
+</exercise>
+</section>
+<section xml:id="sec-corners"><title>Corners around a point</title>
+<p>Where tiles meet around a point, their angles must add up to <m>360\dg</m>. This simple bookkeeping already proves a famous theorem.</p>
+<theorem xml:id="thm-regular-tilings"><title>The three regular tilings</title><statement><p>Suppose the plane is covered by equal regular polygons that meet corner to corner, without overlaps. Then the polygons are triangles, squares or hexagons.</p></statement>
+<proof><p>Let the polygons have <m>n</m> sides, and let <m>m</m> of them meet at a corner. Then <m>m</m> interior angles make <m>360\dg</m>:
+<md>m\cdot\frac{(n-2)\cdot180\dg}{n}=360\dg ,\qquad\text{so}\qquad m(n-2)=2n .</md>
+This can be rewritten as <m>(m-2)(n-2)=4</m>: multiply out to check.
+Here <m>n\ge3</m>, so <m>n-2</m> is a positive divisor of 4: it is 1, 2 or 4. So <m>n</m> is 3, 4 or 6.</p></proof>
+</theorem>
+<figure xml:id="fig-regular"><caption>The three regular tilings. The red corner shows the sum <m>360\dg</m>.</caption><image source="figures/29_regular_tilings" width="92%"><shortdescription>Tilings by triangles, squares and hexagons with one corner marked in each.</shortdescription></image></figure>
+<p>Regular pentagons are missing: <m>360/108</m> is not a whole number. Shapes with five-fold symmetry are awkward in the plane, and that is the source of all the interest in this book.</p>
+<proposition xml:id="prop-72"><title>Corners of the filling tiles</title><statement><p>Every corner of a bowtie or a bobbin is a multiple of <m>72\dg</m>. Such corners can fill an angle of <m>360\dg</m>, but never an angle of <m>180\dg</m>.</p></statement>
+<proof><p>The corners are <m>72\dg</m>, <m>144\dg=2\cdot72\dg</m> and <m>216\dg=3\cdot72\dg</m>. Any sum of them is a multiple of <m>72\dg</m>. Now <m>360=5\cdot72</m>, while <m>180/72=2.5</m> is not a whole number.</p></proof>
+</proposition>
+<p>Remember this proposition. It is the reason why, in the paper, tiles must meet side to side with corners matched. It becomes Lemma 2.</p>
+</section>
+<exercises xml:id="exercises-polygons"><title>Exercises</title><introduction></introduction>
+<exercisegroup><title>Warm-up</title>
+<exercise><statement><p>Find the sum of the interior angles of a hexagon and of a pentagon. How big is each angle of a regular pentagon?</p></statement>
+<hint><p>Use <m>(n-2)\cdot180\dg</m> with <m>n=6</m> and <m>n=5</m>.</p></hint>
+<solution><p>Hexagon: <m>4\cdot180\dg=720\dg</m>. Pentagon: <m>3\cdot180\dg=540\dg</m>. A regular pentagon has angles <m>540\dg/5=108\dg</m>.</p></solution>
+</exercise>
+<exercise><statement><p>Each interior angle of a regular polygon is <m>162\dg</m>. How many sides does it have?</p></statement>
+<hint><p>Look at the turning angles instead.</p></hint>
+<solution><p>Each turn is <m>180\dg-162\dg=18\dg</m>. The turns add up to <m>360\dg</m>, so there are <m>360/18=20</m> sides.</p></solution>
+</exercise>
+<exercise><statement><p>List all ways to fill <m>360\dg</m> around a point with corners of <m>72\dg</m>, <m>144\dg</m> and <m>216\dg</m>, ignoring the order.</p></statement>
+<hint><p>Divide by 72. You need the ways to write 5 as a sum of 1s, 2s and 3s.</p></hint>
+<solution><p><m>1+1+1+1+1</m>, <m>1+1+1+2</m>, <m>1+2+2</m>, <m>1+1+3</m> and <m>2+3</m>. There are five.</p></solution>
+</exercise>
+</exercisegroup>
+<exercisegroup><title>Problems</title>
+<exercise><statement><p>Can decagons alone surround a point? Can two decagons and one other tile corner do it?</p></statement>
+<hint><p>The decagon's corner is <m>144\dg</m>.</p></hint>
+<solution><p>No: <m>360/144=2.5</m> is not whole. Two decagons use <m>288\dg</m> and leave <m>72\dg</m>, which is a corner of a bowtie or a bobbin. So yes.</p></solution>
+</exercise>
+<exercise><statement><p>Show that a polygon has at most three interior angles smaller than <m>90\dg</m> if it is convex. Is this true for the bowtie?</p></statement>
+<hint><p>What is the turn at a corner with an acute angle? In a convex polygon no turn is negative.</p></hint>
+<solution><p>An acute corner has a turn of more than <m>90\dg</m>. Four of them would turn more than <m>360\dg</m> in total, and in a convex polygon no negative turns can make up for it. The bowtie has four angles of <m>72\dg</m>. It is not convex: its two turns of <m>-36\dg</m> balance the sum.</p></solution>
+</exercise>
+<exercise xml:id="prob-diagonal"><statement><p>Show that every polygon with at least four sides, convex or not, has a diagonal that stays inside.</p></statement>
+<hint><p>Take the leftmost corner <m>V</m> (the lowest one if there are several), with neighbors <m>U</m> and <m>W</m>. If the segment <m>UW</m> does not work, some corner lies in the triangle <m>UVW</m>. Which of these corners should you join to <m>V</m>?</p></hint>
+<solution><p>The interior angle at <m>V</m> is less than <m>180\dg</m>, because nothing lies to the left of <m>V</m>. If the triangle <m>UVW</m> contains no other corner of the polygon, inside or on <m>UW</m>, then <m>UW</m> is a diagonal. Otherwise, among the corners in the triangle, choose the one farthest from the line <m>UW</m> and call it <m>X</m>. If a side of the polygon crossed <m>VX</m>, one end of that side would lie in the triangle, farther from <m>UW</m> than <m>X</m>. That contradicts the choice of <m>X</m>. So <m>VX</m> is a diagonal.</p></solution>
+</exercise>
+<exercise><statement><p>Two tiles meet along the middle of a side, not at its ends. A student says: <q>The remaining angles can still be filled if we use enough small tiles.</q> What is wrong?</p></statement>
+<hint><p>Which angle must be filled on the open side of a straight line?</p></hint>
+<solution><p>On the open side of the line an angle of exactly <m>180\dg</m> must be filled. All corners are multiples of <m>72\dg</m>, so no number of them gives <m>180\dg</m>. The size of the tiles does not matter, only their angles.</p></solution>
+</exercise>
+</exercisegroup>
+</exercises>
+</chapter>

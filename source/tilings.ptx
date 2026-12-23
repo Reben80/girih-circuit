@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter xml:id="tilings"><title>Tilings, proofs and searches</title>
+<introduction><p>The paper asks whether certain regions can be tiled. This chapter collects the tools for such questions: what a tiling is, how to prove that one is impossible, and how a computer can search in a way that others can check.</p>
+<p>In this chapter you will learn to</p>
+<p><ul><li><p>state a tiling problem exactly;</p></li>
+<li><p>prove impossibility by area, by coloring and by looking at one place;</p></li>
+<li><p>recognize the common kinds of proof;</p></li>
+<li><p>follow a backtracking search and read its record.</p></li>
+</ul></p></introduction>
+<section xml:id="sec-tilings"><title>What is a tiling?</title>
+<definition xml:id="def-tiling"><title>Tiling and filling</title><statement><p>Let <m>R</m> be a region of the plane and let <m>S</m> be a set of allowed shapes, the <term>prototiles</term>. A <term>tiling</term> of <m>R</m> is a collection of copies of the prototiles, turned, shifted or flipped, such that the tiles together cover exactly <m>R</m> and no two of them overlap. When <m>R</m> is the hole inside a ring of decagons, we call the tiling a <term>filling</term>.</p></statement></definition>
+<definition xml:id="def-edge"><title>Side to side</title><statement><p>A tiling is <term>side to side</term> (or edge to edge) if any two tiles that touch share exactly one corner or exactly one whole side.</p></statement></definition>
+<p>A brick wall is a tiling that is not side to side. For bowties and bobbins the angles leave no choice: Proposition<nbsp/><xref ref="prop-72" text="global"/> says that a corner can never sit in the middle of a side. So their tilings are always side to side.</p>
+<example xml:id="ex-famous-tilings"><title>Famous tilings</title><p><ul><li><p>The three regular tilings in Figure<nbsp/><xref ref="fig-regular" text="global"/>.</p></li>
+<li><p>The honeycomb. Among all ways to cut the plane into cells of equal area, it uses the least wall. Thomas Hales proved this in 1999.</p></li>
+<li><p>The Penrose tilings, found by Roger Penrose in the 1970s. Their two rhombs have angles that are multiples of <m>36\dg</m>. With suitable matching rules they tile the plane, but never periodically.</p></li>
+<li><p>The <q>hat</q>, a single shape with 13 sides, found in 2023 by David Smith and coauthors. It tiles the plane, and only in ways that never repeat.</p></li>
+</ul></p></example>
+<figure xml:id="fig-penrose"><caption>Left: a patch of a Penrose tiling. Right: the five girih tiles.</caption><image source="figures/44_penrose_girih" width="92%"><shortdescription>A decagonal patch of orange and blue rhombs; a decagon, a pentagon, a rhombus, a bobbin and a bowtie with equal sides.</shortdescription></image></figure>
+<p>Why can five-fold patterns not repeat? A tiling is <term>periodic</term> if it can be shifted onto itself in two independent directions. Its shifts form a lattice, and lattices allow few rotations.</p>
+<theorem xml:id="thm-crystal"><title>Crystallographic restriction</title><statement><p>Suppose a lattice in the plane (all points <m>ma+kb</m> with integers <m>m,k</m> and independent vectors <m>a,b</m>) is mapped to itself by a rotation about 0 by the angle <m>\theta</m>. Then the rotation has order 1, 2, 3, 4 or 6.</p></statement>
+<proof><p>In the basis <m>a,b</m> the rotation has a matrix with integer entries, because <m>a</m> and <m>b</m> go to lattice points. The sum of its diagonal entries, the trace, is an integer. In the usual basis the matrix is that of Remark<nbsp/><xref ref="sec-complex-remark" text="global"/>, with trace <m>2\cos\theta</m>. The trace does not depend on the basis, so <m>2\cos\theta</m> is an integer between <m>-2</m> and 2. The possibilities <m>2,1,0,-1,-2</m> give angles <m>0\dg,60\dg,90\dg,120\dg,180\dg</m>, up to sign and full turns.</p></proof>
+</theorem>
+<p>For <m>72\dg</m> we would need <m>2\cos72\dg=\tau-1</m> to be an integer, and it is not. The golden ratio is what stands in the way.</p>
+<historical><title>Crystals that should not exist</title><p>In 1982 Dan Shechtman saw a metal alloy whose diffraction pattern had ten-fold symmetry. By the theorem above it could not be an ordinary crystal. Such materials are now called quasicrystals, and Penrose tilings became a model for them. Shechtman received the Nobel Prize in Chemistry in 2011.</p></historical>
+</section>
+<section xml:id="sec-impossible"><title>Proving that a tiling is impossible</title>
+<p>To show that a tiling exists, show it. To show that none exists, you need an argument that covers every attempt. Here are the three most common ones, from global to local.</p>
+<p><alert>Area.</alert> The areas of the tiles must add up to the area of the region. This is a <term>necessary</term> condition: without it there is no tiling. It is not <term>sufficient</term>: having it does not give a tiling. The next theorem is the most famous example.</p>
+<theorem xml:id="thm-chess"><title>The mutilated chessboard</title><statement><p>Remove two opposite corner squares from a chessboard. The remaining 62 squares cannot be covered by 31 dominoes, each covering two neighboring squares.</p></statement>
+<proof><p>Opposite corners have the same color, say dark. So 30 dark and 32 light squares remain. Every domino covers one dark and one light square, so 31 dominoes would cover 31 of each.</p></proof>
+</theorem>
+<figure xml:id="fig-chess"><caption>The mutilated chessboard. Each domino covers one square of each color.</caption><image source="figures/41_chessboard" width="82%"><shortdescription>A chessboard without two opposite corners, and the same board partly covered by dominoes.</shortdescription></image></figure>
+<p><alert>Coloring.</alert> The proof found a second quantity, besides area, that every tile must respect. The area was right: <m>62=31\cdot2</m>. The colors were wrong.</p>
+<p><alert>One bad place.</alert> Sometimes no count helps, but one can point to a spot that no tile can cover without hitting something. This is a <term>local obstruction</term>. The main theorem of the paper is of this kind: the area of the hole is exactly right, and yet one side of the hole admits no tile at all.</p>
+<exercise xml:id="chk-local"><statement><p>A <m>3\times3</m> board loses the middle square of its top row. Can the other 8 squares be covered by dominoes? Give a reason by coloring.</p></statement>
+<hint><p>Color the board like a chessboard, corners dark.</p></hint>
+<solution><p>There are 5 dark squares (corners and center) and 4 light ones. The removed square is light. So 5 dark and 3 light squares remain, and dominoes cannot cover them. The area was right.</p></solution>
+</exercise>
+</section>
+<section xml:id="les-proofs"><title>Kinds of proof</title>
+<p>A <term>theorem</term> is a statement that has been proved. A <term>lemma</term> is a helper on the way to a theorem, a <term>proposition</term> a smaller result, and a <term>corollary</term> an easy consequence. The small square at the end marks the end of a proof. Here are the kinds of proof used in this book.
+| l l l
+Kind || Idea || Example
+Direct || Calculate, or combine known facts || Theorem<nbsp/><xref ref="thm-products" text="global"/>
+Contradiction || Assume the opposite and find something impossible || Theorem<nbsp/><xref ref="thm-irrational" text="global"/>
+Cases || Split into finitely many cases and settle each || Theorem<nbsp/><xref ref="thm-regular-tilings" text="global"/>
+Counterexample || One example is enough to refute <q>always</q> || the ring of 14
+Induction || Prove the first case, and that each case gives the next || Theorem<nbsp/><xref ref="thm-fib" text="global"/>
+Invariant || Find a quantity that never changes || Theorem<nbsp/><xref ref="thm-chess" text="global"/></p>
+<definition xml:id="def-iff"><title>If, only if</title><statement><p><q><m>P</m> if <m>Q</m></q> means that <m>Q</m> implies <m>P</m>. <q><m>P</m> only if <m>Q</m></q> means that <m>P</m> implies <m>Q</m>. <m>P</m> <term>if and only if</term> <m>Q</m> means both. The <term>converse</term> of <q><m>P</m> implies <m>Q</m></q> is <q><m>Q</m> implies <m>P</m></q>. It may be false when the first is true. The <term>contrapositive</term>, <q>not <m>Q</m> implies not <m>P</m></q>, is always equivalent to the first.</p></statement></definition>
+<example xml:id="ex-iff"><title>From the paper</title><p><q>If a filling exists, then the area is <m>u+v\tau</m> bowties for whole numbers <m>u,v\ge0</m></q> is true. Its converse is false, and that is the point of the paper. Its contrapositive is true and useful: if the area is not of this form, there is no filling.</p></example>
+<p>Induction deserves an example about tilings. An <term>L-tromino</term> is a <m>2\times2</m> square with one small square missing.</p>
+<theorem xml:id="thm-tromino"><title>Trominoes</title><statement><p>Take a board of <m>2^k\times2^k</m> squares, <m>k\ge1</m>, and remove any one square. The rest can be tiled by L-trominoes.</p></statement>
+<proof><p>For <m>k=1</m> the rest is one L-tromino. Suppose the claim holds for <m>k</m>, and take a board of size <m>2^{k+1}</m>. Cut it into four boards of size <m>2^k</m>. One of them contains the removed square. Place one L-tromino in the middle so that it covers one corner square of each of the other three. Now each of the four boards is missing exactly one square, and each can be tiled by the assumption.</p></proof>
+</theorem>
+<figure xml:id="fig-tromino"><caption>The induction step. The proof is also a recipe for building the tiling.</caption><image source="figures/42_tromino" width="90%"><shortdescription>A 2 by 2 board with one tromino, an 8 by 8 board with one tromino in the middle, and a complete tiling of the 8 by 8 board.</shortdescription></image></figure>
+</section>
+<section xml:id="sec-search"><title>Searching, and proving that a search is complete</title>
+<p>Some questions have finitely many cases, but too many to write out by hand. <term>Backtracking</term> is an organized way to go through them: make a choice, follow its consequences, and return to the last choice when stuck.</p>
+<example xml:id="ex-queens"><title>Four queens</title><statement><p>Place four queens on a <m>4\times4</m> board so that no two share a row, a column or a diagonal. Work row by row, from the top.</p></statement>
+<solution><p>Figure<nbsp/><xref ref="fig-queens" text="global"/> shows the whole search. There are <m>4^4=256</m> ways to put one queen in each row, but the search visits only 17 positions. It finds the two solutions, and it proves that there are no others.</p></solution>
+</example>
+<figure xml:id="fig-queens"><caption>The search tree for four queens. Red boards are dead ends: the next row has no safe square. Green boards are solutions.</caption><image source="figures/43_queens" width="92%"><shortdescription>A tree of small chessboards with four dead ends in red and two solutions in green.</shortdescription></image></figure>
+<p>Two ideas make such a search a proof.</p>
+<p><ul><li><p><term>Completeness.</term> At each step <em>every</em> possible choice is tried. For tilings: some tile must cover a chosen side, and all positions on that side are tried.</p></li>
+<li><p><term>A record.</term> If all branches end in dead ends, the tree itself is a proof that there is no solution. Written down, it is called a <term>certificate</term>. Anyone can check it, line by line, without repeating the search.</p></li>
+</ul></p>
+<p>It is wise to choose the place with the <em>fewest</em> possibilities first. Sudoku players do the same. The answer does not depend on this choice, but the size of the tree does.</p>
+<remark><title>Finite and infinite questions</title><p>For a region of finite size and finitely many shapes meeting side to side, a search always ends. For the whole plane this is different. Robert Berger proved in 1966 that no computer program can decide, for every set of prototiles, whether it tiles the plane.</p></remark>
+<exercise xml:id="chk-queens"><statement><p>In Figure<nbsp/><xref ref="fig-queens" text="global"/>, what do the two halves of the tree have in common? How could one use this to save half of the work?</p></statement>
+<hint><p>Compare a first queen in column 1 with a first queen in column 4.</p></hint>
+<solution><p>The right half is the mirror image of the left half. The board has a reflection symmetry, so it is enough to search with the first queen in column 1 or 2, and to reflect the results.</p></solution>
+</exercise>
+</section>
+<exercises xml:id="exercises-tilings"><title>Exercises</title><introduction></introduction>
+<exercisegroup><title>Warm-up</title>
+<exercise><statement><p>State the converse and the contrapositive of: <q>If a shape is a square, then it is a rectangle.</q> Which are true?</p></statement>
+<hint><p>Converse: swap. Contrapositive: swap and negate.</p></hint>
+<solution><p>Converse: <q>If it is a rectangle, then it is a square.</q> False. Contrapositive: <q>If it is not a rectangle, then it is not a square.</q> True.</p></solution>
+</exercise>
+<exercise><statement><p>Can a <m>5\times5</m> board be covered by dominoes? Can it be, after one corner square is removed?</p></statement>
+<hint><p>Count squares first.</p></hint>
+<solution><p>No, 25 is odd. After removing a corner, 24 squares remain. With the corners dark there were 13 dark and 12 light squares, and now there are 12 of each. A covering exists: tile the first row's remaining four squares with two dominoes, and the <m>4\times5</m> rectangle below with vertical dominoes.</p></solution>
+</exercise>
+<exercise><statement><p>Tile the <m>4\times4</m> board with one corner removed by L-trominoes, following the proof of Theorem<nbsp/><xref ref="thm-tromino" text="global"/>.</p></statement>
+<hint><p>Start with the tromino in the middle.</p></hint>
+<solution><p>Put one tromino on the three middle squares that are not in the quarter with the missing corner. Each quarter is now a <m>2\times2</m> board with one square missing or covered, which is one tromino. That makes 5 trominoes, covering 15 squares.</p></solution>
+</exercise>
+</exercisegroup>
+<exercisegroup><title>Problems</title>
+<exercise><statement><p>Show that a <m>10\times10</m> board cannot be covered by straight tiles of size <m>1\times4</m>.</p></statement>
+<hint><p>Color the square in row <m>r</m> and column <m>c</m> with the remainder of <m>r+c</m> modulo 4. How many squares of each color does a tile cover?</p></hint>
+<solution><p>Each tile covers one square of each of the four colors. So the colors would have to occur equally often, 25 times each. Rows and columns are numbered 0 to 9. The <m>8\times10</m> and <m>2\times8</m> parts of the board split into whole tiles, so they contain the colors equally often. The remaining <m>2\times2</m> part has remainders <m>a,a+1,a+1,a+2</m>, which is not balanced. So no covering exists.</p></solution>
+</exercise>
+<exercise><statement><p>Prove by induction that <m>1+3+5+\dots+(2n-1)=n^2</m>. Then find a proof by a picture.</p></statement>
+<hint><p>Adding <m>2n+1</m> to <m>n^2</m> gives <m>(n+1)^2</m>.</p></hint>
+<solution><p>For <m>n=1</m> both sides are 1. If the claim holds for <m>n</m>, then the next sum is <m>n^2+(2n+1)=(n+1)^2</m>. In a picture, an <m>n\times n</m> square grows to an <m>(n+1)\times(n+1)</m> square by an L-shaped border of <m>2n+1</m> small squares.</p></solution>
+</exercise>
+<exercise><statement><p>Use Theorem<nbsp/><xref ref="thm-crystal" text="global"/> to explain why a wallpaper pattern can have a six-fold center but not a five-fold or an eight-fold one.</p></statement>
+<hint><p>Compute <m>2\cos\theta</m> for <m>60\dg</m>, <m>72\dg</m> and <m>45\dg</m>.</p></hint>
+<solution><p><m>2\cos60\dg=1</m> is an integer. <m>2\cos72\dg=\tau-1\approx0.618</m> and <m>2\cos45\dg=\sqrt2</m> are not.</p></solution>
+</exercise>
+<exercise><statement><p>A search tree has a root, and every node that is not a dead end has one child for each choice that survives. Explain why <q>all leaves are dead ends</q> proves that there is no solution. Where does the argument use that every choice was tried?</p></statement>
+<hint><p>Suppose there is a solution. Follow it down the tree.</p></hint>
+<solution><p>Suppose there is a solution. At the root it makes one of the possible choices. That choice conflicts with nothing in the solution, so it survives and has a child. Go to that child and repeat. The solution leads us down the tree and never into a conflict, so we never stop at a dead end. But the tree is finite and all its leaves are dead ends, a contradiction. If some choice had not been tried, the solution might have made that choice, and we could not follow it.</p></solution>
+</exercise>
+</exercisegroup>
+<exercisegroup><title>Are you ready for the paper?</title>
+<exercise><statement><p>Answer these without looking back. (a) Why can corners of <m>72\dg</m>, <m>144\dg</m> and <m>216\dg</m> never add up to <m>180\dg</m>? (b) What is <m>\tau^2</m> in the form <m>p+q\tau</m>? (c) Which direction does the digit 7 mean, and which digit is opposite to it? (d) When does a walk return to its start? (e) What is the difference between touching and overlapping? (f) Why does the right area not guarantee a tiling?</p></statement>
+<hint><p>Look up Proposition<nbsp/><xref ref="prop-72" text="global"/>, Definition<nbsp/><xref ref="def-tau" text="global"/>, Definition<nbsp/><xref ref="def-zeta" text="global"/>, Proposition<nbsp/><xref ref="prop-closed" text="global"/>, Definition<nbsp/><xref ref="def-interior" text="global"/> and Theorem<nbsp/><xref ref="thm-chess" text="global"/> for the ones you missed.</p></hint>
+<solution><p>(a) They are multiples of <m>72\dg</m> and <m>180\dg</m> is not. (b) <m>1+\tau</m>. (c) <m>252\dg</m>; the opposite digit is 2. (d) When its steps add up to zero. (e) Overlapping regions share interior points, touching ones only boundary points. (f) Area is necessary but not sufficient, as the mutilated chessboard shows.</p></solution>
+</exercise>
+</exercisegroup>
+</exercises>
+</chapter>

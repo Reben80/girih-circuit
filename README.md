@@ -4,7 +4,7 @@ A study guide for the paper *When short-span girih circuits fail to tile* by Dr.
 
 **Read it online:** https://reben80.github.io/girih-study-guide/
 
-It covers the prerequisites from scratch, the paper section by section, 20 exercises with solutions, a poster plan, and the full proofs.
+It covers the prerequisites from scratch, the paper section by section, 30 exercises with solutions, a poster plan, and the full proofs.
 
 ## What is here
 

@@ -196,6 +196,7 @@ That is less than 0.4 of a side length. A narrow slot!</p>
 </ul></p>
 <p>So at height <m>a</m> the tile still covers the spot above the middle of <m>AB</m>. That spot is <m>Q</m>, and since the tile continues higher on at least one side, <m>Q</m> is in the tile's interior.</p>
 <p><alert>Step 6. Contradiction.</alert> A small disk around <m>Q</m> lies in the tile. The upper half of that disk lies in decagon 7. So the tile overlaps decagon 7, in all six cases. No tile fits on <m>AB</m>, and the void cannot be filled. <m>\square</m></p>
+<p>The six cases of Step 5 are drawn side by side, with their heights, in Figure<nbsp/><xref ref="fig-anatomy" text="global"/>.</p>
 <p>The ring of 15 has the same first half <m>H</m>, so decagons 0 and 7 are in the same position, and the same proof works.</p>
 <assemblage><title>The coincidence behind the theorem</title>
 <p>The waist, if it is the side next to <m>AB</m>, climbs exactly <m>s/\tau</m>. The passage is exactly <m>s/\tau</m> high. The tile reaches the ceiling with nothing to spare, and its other side then carries it past.</p>
@@ -210,7 +211,7 @@ Here <m>1^{k+1}</m> means the digit 1 repeated <m>k+1</m> times, not a power.</p
 <image source="figures/10_family" width="66%"><shortdescription>Rings of 14, 16 and 20 decagons that share the same narrow passage and differ in the length of the right-hand arm.</shortdescription></image>
 </figure>
 <p><em>Why it still cannot be filled.</em> Decagon 0 and the facing decagon stay in the same position, so the argument of Theorem 3 applies word for word.</p>
-<p><em>Why it is still clean.</em> The new decagons go into two parallel rows far enough apart, and the tip at the right moves away from everything else. The distances never drop below <m>d</m>. The coordinates are in Section<nbsp/><xref ref="deep-thm4" text="global"/>.</p>
+<p><em>Why it is still clean.</em> The new decagons go into two parallel rows far enough apart, and the tip at the right moves away from everything else. The distances never drop below <m>d</m>. The coordinates and a picture are in Section<nbsp/><xref ref="deep-thm4" text="global"/>.</p>
 <p><em>The sizes.</em> <m>H_kE</m> has <m>14+2k</m> decagons: 14, 16, 18, <ellipsis/> and <m>H_kO</m> has <m>15+2k</m>: 15, 17, 19, <ellipsis/> Together they give every size from 14 on.</p>
 </introduction>
 <subsection xml:id="paper-section-5-1"><title>Paper Section 5.1. The area does not reveal the problem</title>
@@ -327,7 +328,7 @@ Here <m>1^{k+1}</m> means the digit 1 repeated <m>k+1</m> times, not a power.</p
 </row>
 </tabular>
 <p>Two observations are worth making on a poster. Failures are rare: 3 of 282 is about 1%, and 83 of 3,302 is about 2.5%. And the clean rings with fewer than 12 decagons number <m>1+1+1+5+8+32+69=117</m>, all of which fill.</p>
-<p><em>How sure are we?</em> A second program, sharing no code with the first, reproduced every number for <m>n=5</m> to 12. For <m>n=13</m> and 14 it reproduced the closed, overlapping and clean counts. It has not re-run the filled and unfillable counts there, so those four numbers rest on the paper's own computation.</p>
+<p><em>How sure are we?</em> A second program, sharing no code with the first, reproduced every number for <m>n=5</m> to 12. For <m>n=13</m> and 14 it reproduced the closed, overlapping and clean counts. A third program, written for this guide, then reproduced the filled and unfillable counts for 13 and 14. So every number in the table has been found at least twice. Figure<nbsp/><xref ref="fig-small" text="global"/> shows the smallest rings filled, and Section<nbsp/><xref ref="deeper-what-the-census-looks-like" text="global"/> looks at the failures.</p>
 </subsection>
 </section>
 <section xml:id="paper-section-7"><title>Paper Section 7. Proving that the three rings of 12 fail</title>
@@ -344,7 +345,7 @@ Here <m>1^{k+1}</m> means the digit 1 repeated <m>k+1</m> times, not a power.</p
 <figure xml:id="fig-path"><caption>Following path 12 of the certificate. The red circle marks the side being examined.</caption>
 <image source="figures/15_path12" width="100%"><shortdescription>The ring 121243121243 shown three times: empty, with one bowtie placed, and with two bowties placed; the next side is circled each time.</shortdescription></image>
 </figure>
-<p>Figure<nbsp/><xref ref="fig-path" text="global"/> follows path 12. Place a bowtie by option 1 on side 11. Then place a second bowtie by option 2 on side 38. Now side 40, in the red circle, is stuck: all six tiles overlap decagon 10.</p>
+<p>Figure<nbsp/><xref ref="fig-path" text="global"/> follows path 12. Place a bowtie by option 1 on side 11. Then place a second bowtie by option 2 on side 38. Now side 40, in the red circle, is stuck: all six tiles overlap decagon 10. All nine positions are drawn in Figure<nbsp/><xref ref="fig-cert9" text="global"/>.</p>
 <p><alert>Why a certificate is better than <q>the computer says no</q>.</alert> Anyone can check these nine entries with a short program, or even by hand with paper tiles. They do not need to trust the search that found them.</p>
 </section>
 <section xml:id="paper-section-8"><title>Paper Section 8. How the computer results were checked</title>

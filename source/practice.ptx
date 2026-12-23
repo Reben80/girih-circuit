@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <chapter xml:id="practice" xmlns:xi="http://www.w3.org/2001/XInclude"><title>Practice and solutions</title>
-<introduction><p>Try each exercise on paper before opening its solution. Exercises 1 to 14 are for everyone. Exercises 15 to 20 go with Chapter 5.</p>
+<introduction><p>Try each exercise on paper before opening its solution. Exercises 1 to 14 are for everyone. Exercises 15 to 20 go with Chapter 5. Exercises 21 to 30 are harder, and also belong to Chapter 5.</p>
 </introduction>
 <exercises xml:id="exercises"><title>Exercises</title>
 <exercisegroup><title>Warm-up: angles and the golden ratio</title>
@@ -115,6 +115,58 @@ because <m>1+\tau=\tau^2</m> and <m>1/\tau^2=2-\tau</m>. The proof measures dist
 <exercise xml:id="exercise-20"><statement><p>Show that <m>\z^4=\z^3-\z^2+\z-1</m>. Explain how this lets a computer store every point of the ring as four whole numbers.</p>
 </statement>
 <solution><p>Start from <m>1+\z^2+\z^4+\z^6+\z^8=0</m>. Replace <m>\z^6</m> by <m>-\z</m> and <m>\z^8</m> by <m>-\z^3</m>. This gives <m>\z^4=\z^3-\z^2+\z-1</m>. So every power of <m>\z</m> is a whole-number combination of <m>1,\z,\z^2,\z^3</m>. Each corner is reached by adding unit steps, so it can be stored as four whole numbers. No rounding ever happens.</p>
+</solution>
+</exercise>
+</exercisegroup>
+<exercisegroup><title>Harder problems</title>
+<exercise xml:id="exercise-21"><statement><p>Find the exact distance between decagons 0 and 8 of the ring <m>\HE</m>. The step from decagon 7 has heading 5.</p>
+</statement>
+<solution><p>A step with heading 5 is <m>(-L,0)</m>. So <m>C_8=\left(\frac{7-4\tau}{2}-\tau-2,\ (1+3\tau)s\right)=\left(\frac{3-6\tau}{2},\ (1+3\tau)s\right)</m>. The first square is <m>\frac{9-36\tau+36\tau^2}{4}=\frac{45}{4}</m>. The second is <m>\frac{(10+15\tau)(3-\tau)}{4}=\frac{15+20\tau}{4}</m>. The sum is <m>15+5\tau\approx23.09</m>, and the distance is about 4.805. This is the second smallest distance between non-neighbors.</p>
+</solution>
+</exercise>
+<exercise xml:id="exercise-22"><statement><p>Decide the sign of <m>13-8\tau</m> and of <m>21-13\tau</m> using whole numbers only.</p>
+</statement>
+<solution><p>For <m>13-8\tau</m>: <m>2p+q=18</m>, and <m>18^2=324</m> is larger than <m>5\cdot8^2=320</m>, so the number is positive. For <m>21-13\tau</m>: <m>2p+q=29</m>, and <m>29^2=841</m> is smaller than <m>5\cdot13^2=845</m>, so the number is negative. The digits are Fibonacci numbers, whose ratios approach <m>\tau</m> from both sides, so these are the closest calls.</p>
+</solution>
+</exercise>
+<exercise xml:id="exercise-23"><statement><p>Two arrows <m>p</m> and <m>q</m> are sums of unit steps in the ten directions. Show that their cross product is <m>s(m+k\tau)</m> with whole numbers <m>m</m> and <m>k</m>. What does this say about the area of any region whose sides are such steps?</p>
+</statement>
+<solution><p>The cross product is additive in each arrow, so it is a sum of terms <m>\z^a\times\z^b=\sin(36\dg(b-a))</m>. The sines of multiples of <m>36\dg</m> are <m>0,\pm s,\pm\tau s</m>, because <m>\sin72\dg=\tau s</m>. So the sum has the stated form. By the shoelace formula, twice the area is a sum of such cross products. So <m>2A/s</m> is always <m>m+k\tau</m> with whole <m>m</m> and <m>k</m>, which is what the area table uses.</p>
+</solution>
+</exercise>
+<exercise xml:id="exercise-24"><statement><p>A decagon faces side <m>AB</m> with a parallel side at height <m>a=s/\tau</m>, shifted sideways by <m>x=0.8</m>. Is <m>AB</m> still blocked? Can the point above the middle of <m>AB</m> still serve as <m>Q</m>?</p>
+</statement>
+<solution><p>Yes, it is blocked, because <m>0.8\lt\frac52-\tau\approx0.882</m>. But the facing side now covers 0.3 to 1.3, which does not contain 0. So the middle point no longer works. Take a point between 0.3 and 0.382 instead: it is on the facing side and inside the common slice of all six tiles.</p>
+</solution>
+</exercise>
+<exercise xml:id="exercise-25"><statement><p>In the area table, one stretch adds <m>20+40\tau</m> to <m>2A_c/s</m>, where <m>A_c</m> is the area of the center polygon. Derive this from Figure<nbsp/><xref ref="fig-stretch" text="global"/>.</p>
+</statement>
+<solution><p>Stretching by one step inserts a parallelogram between the two rows. Its base is one step, <m>L</m>, and its height is the distance between the rows, <m>2\tau s\cdot L</m>. The area is <m>2\tau s L^2=2\tau s(5+5\tau)=s(10\tau+10\tau^2)=s(10+20\tau)</m>. Doubling and dividing by <m>s</m> gives <m>20+40\tau</m>.</p>
+</solution>
+</exercise>
+<exercise xml:id="exercise-26"><statement><p>Find all gap codes of length 5, and explain why every one of them closes.</p>
+</statement>
+<solution><p>The gaps add to <m>3\cdot5-10=5</m> and each is at least 1, so all are 1. The only code is <c>11111</c>. The headings are 0, 2, 4, 6, 8, five evenly spaced arrows, and their sum is 0.</p>
+</solution>
+</exercise>
+<exercise xml:id="exercise-27"><statement><p>For <m>n=11</m> there are 1,463 closed codes in 72 classes. A class has either 22 codes, or 11 if the ring has a mirror symmetry. How many rings have a mirror symmetry?</p>
+</statement>
+<solution><p>Let <m>x</m> rings have a mirror symmetry. Then <m>11x+22(72-x)=1463</m>, so <m>1584-11x=1463</m> and <m>x=11</m>. A ring of 11 has no rotational symmetry, because 11 is prime and equal gaps would need <m>\sum g_i=23</m> to be a multiple of 11.</p>
+</solution>
+</exercise>
+<exercise xml:id="exercise-28"><statement><p>A filling of the ring of 12 with gap code <c>123133123133</c> uses 18 bowties and 27 bobbins. How many inner sides does it have?</p>
+</statement>
+<solution><p>Here <m>N=45</m> and <m>n=12</m>, so <m>I=3\cdot45-2\cdot12+5=116</m>. Check: <m>6\cdot45=270</m>, and <m>38+2\cdot116=270</m>.</p>
+</solution>
+</exercise>
+<exercise xml:id="exercise-29"><statement><p>Use Figure<nbsp/><xref ref="fig-cert9" text="global"/> to answer: why must the tile on side 11 be tried in every one of its positions, although any other side could have been chosen first? And why does the certificate not have to look at the other 37 sides of the void at the start?</p>
+</statement>
+<solution><p>In a filling, some tile covers side 11, and by Lemma 2 it is in one of the six positions. If each position leads to a contradiction, no filling exists. So all six must be handled, or a possibility is missed. The other sides need no attention because the argument has already covered every filling: each one has a tile on side 11. The choice of side affects the size of the tree, not its validity.</p>
+</solution>
+</exercise>
+<exercise xml:id="exercise-30"><statement><p>The ring <c>121252122143</c> cannot be filled, and 35 fillable rings of 12 need the same numbers of tiles. A friend proposes: <q>add up a different quantity over the void, such as the number of <m>72\dg</m> corners, and it will reveal the failure.</q> What would such a quantity need to satisfy, and what do the certificates suggest about finding one?</p>
+</statement>
+<solution><p>The quantity must be computable from the void alone, and must take a value for this ring that no filled void can have. Area is one such quantity, and it is not enough. The certificate shows that the obstruction is local: it sits in one narrow part of the void, a few tiles deep. A total over the whole void mixes that part with everything else, so it could easily miss the problem. This does not prove that no such quantity exists. None is given in the paper.</p>
 </solution>
 </exercise>
 </exercisegroup>

@@ -185,8 +185,142 @@ def f_vec():
     arrow(ax,0j,u);arrow(ax,u,u+v,c='#2c6fa8');arrow(ax,0j,u+v,c=RED);txt(ax,u/2-.2j,'u',fontsize=15);txt(ax,u+v/2+.2,'v',fontsize=15);txt(ax,(u+v)/2-.35+.05j,'u + v',fontsize=14,color=RED);fin(ax,-.3,3.4,-.4,2.4);ax.set_title('Add steps head to tail',fontsize=13)
     ax=a[1];z=1.7*cmath.exp(1j*.35);w=z*Z[1]
     arrow(ax,0j,z);arrow(ax,0j,w,c=RED);ax.add_patch(Arc((0,0),1.6,1.6,theta1=math.degrees(.35),theta2=math.degrees(.35)+36,color=RED));txt(ax,z*1.1,'z',fontsize=15);txt(ax,w*1.12,'ζz',fontsize=15,color=RED);txt(ax,1.02*cmath.exp(1j*(.35+math.pi/10)),'36°',color=RED);ax.axhline(0,color='#c5d0d8',lw=.8,zorder=0);ax.axvline(0,color='#c5d0d8',lw=.8,zorder=0);fin(ax,-.4,2.2,-.3,2.0);ax.set_title('Multiplying by ζ turns an arrow by 36°',fontsize=13);save(f,'16_vectors')
+# ---- figures for the harder sections ----
+SMALL=['11111', '112112', '1122113', '11141114', '11222114', '11231123', '12131213', '12221222', '111412115', '111421124', '112222115', '112231124', '112321133', '113131214', '113221223', '122221313']
+UNF13=['1113431212415', '1113521221415', '1131243121244', '1131252122144', '1131341221253', '1131342121343', '1132125212135', '1132143121253', '1132152122153', '1212522131243', '1221252131225']
+UV12={(4, 10): 2, (5, 8): 2, (6, 11): 19, (7, 14): 32, (8, 17): 22, (9, 15): 5, (9, 20): 7, (10, 18): 35, (10, 23): 4, (11, 21): 30, (11, 26): 2, (12, 19): 7, (12, 24): 15, (12, 29): 1, (13, 22): 30, (13, 27): 3, (14, 20): 1, (14, 25): 25, (14, 30): 1, (15, 23): 2, (15, 28): 16, (16, 26): 7, (16, 31): 4, (17, 29): 4, (17, 34): 1, (18, 27): 1, (18, 32): 1}
+
+SOFT='#e9eef2'
+def grid(f,ax): ax.axis('off')
+def opt(e,a): return walk(BT if a<3 else BB,e[1],e[0],a%3)
+def put(l,p):
+    """side list after placing tile p: matched sides leave, the others join reversed"""
+    l=list(l);un=[]
+    for i in range(6):
+        a,b=p[i],p[(i+1)%6];d=round(cmath.phase(b-a)/(math.pi/5))%10;m=[q for q in l if abs(q[0]-a)<1e-6 and q[1]==d]
+        if m:l.remove(m[0])
+        else:un.append((b,(d+5)%10))
+    return l+un
+def hits(R,tl,p):
+    """pieces overlapped by tile p"""
+    return [i for i,q in enumerate(R['D']+R['B']+[t for _,t in tl]) if P(p).intersection(P(q)).area>1e-6]
+def f_anatomy():
+    f,a=plt.subplots(2,3,figsize=(14,8.4));h=s/T
+    for r in range(2):
+        for k in range(3):
+            ax=a[r][k];p=walk((BT,BB)[r],0,-.5+0j,k);col=(BOW,BOB)[r]
+            keep=p
+            if r==0:
+                V=lambda i:p[(i-k)%6]
+                keep=[V(0),V(1),V(2),V(5)] if k in(0,1) else [V(5),V(0),V(1),V(2)]
+                if k==2: keep=[V(5),V(2),V(3),V(4)]
+                assert any(abs(z+.5)<1e-9 for z in keep) and any(abs(z-.5)<1e-9 for z in keep)
+            poly(ax,p,'#f4f4f4',ec='#9aa7b1',lw=1.1,ls='--');poly(ax,keep,col,lw=2,alpha=.85)
+            ax.axhline(h,color=RED,lw=1.3,ls=(0,(5,3)));sl=P(keep).intersection(Polygon([(-9,h-1e-7),(9,h-1e-7),(9,h+1e-7),(-9,h+1e-7)])).bounds
+            ax.plot([sl[0],sl[2]],[h,h],color=RED,lw=4.5,solid_capstyle='butt');ax.plot(0,h,'o',color='white',ms=10,mec=RED,mew=2.2)
+            ax.plot([-.5,.5],[0,0],color=INK,lw=5)
+            n=len(keep);i=next(i for i in range(n) if abs(keep[i]+.5)<1e-9 and abs(keep[(i+1)%n]-.5)<1e-9)
+            for v,w,sg in((keep[i],keep[i-1],-1),(keep[(i+1)%n],keep[(i+2)%n],1)):
+                hh=w.imag;nm='a' if abs(hh-h)<1e-9 else 's' if abs(hh-s)<1e-9 else 'τs' if abs(hh-T*s)<1e-9 else '?'
+                assert nm!='?';x=w.real+sg*.16
+                x=max(abs(x),.72)*sg
+                ax.annotate('',xy=(x,hh),xytext=(x,0),arrowprops=dict(arrowstyle='<->',color=MUT,lw=1.2));ax.text(x+sg*.07,hh/2 if hh>h else hh/2-.02,nm,ha='left' if sg>0 else 'right',va='center',fontsize=14,color=INK,bbox=dict(fc='white',ec='none',pad=1))
+            fin(ax,-1.75,1.75,-.75 if r==0 else -.15,2.05);ax.set_title(f"{('Bowtie','Bobbin')[r]}, position {k+1}\nslice from {sl[0]:.3f} to {sl[2]:.3f}".replace('-','−'),fontsize=11.5)
+    save(f,'17_anatomy')
+def f_heat():
+    f,a=plt.subplots(1,2,figsize=(14.5,6.4),gridspec_kw=dict(width_ratios=[1.25,1]));ax=a[0];C=Rm['C'];n=14
+    M=np.array([[abs(x-y) for y in C] for x in C]);d=(20-5*T)**.5
+    from matplotlib.colors import LinearSegmentedColormap as LS
+    im=ax.imshow(np.ma.masked_where(np.eye(n)>0,M),cmap=LS.from_list('b',['#1d5c91','#9cc6ea','#f3f8fc']),vmin=3.4,vmax=12)
+    for i in range(n):
+        for j in range(n):
+            if i!=j: ax.text(j,i,f'{M[i,j]:.1f}',ha='center',va='center',fontsize=8.5,color='white' if M[i,j]<6 else INK)
+    for i,j in((0,7),(7,0)): ax.add_patch(plt.Rectangle((j-.5,i-.5),1,1,fc='none',ec=RED,lw=3))
+    ax.set_xticks(range(n));ax.set_yticks(range(n));ax.set_xlabel('decagon');ax.set_ylabel('decagon');ax.tick_params(length=0)
+    for sp in ax.spines.values(): sp.set_visible(False)
+    ax.set_title('Distances between all 14 centers',fontsize=13)
+    ax=a[1];draw(ax,Rm,fs=10,hl=(0,7),vv=False)
+    for i in range(n):
+        for j in range(i):
+            if (i-j)%n not in(1,n-1) and M[i,j]<6: ax.plot([C[i].real,C[j].real],[C[i].imag,C[j].imag],color=RED if (j,i)==(0,7) else '#2c6fa8',lw=3 if (j,i)==(0,7) else 1.3)
+    ax.set_title('Non-neighbors closer than 6 units',fontsize=13);save(f,'18_distances')
+def f_stretch():
+    f,ax=plt.subplots(figsize=(14,5.6));k=2;j=[9,9]+[0]*(k+1)+[2,3]+[5]*(k+2);c=[0j]
+    for x in j: c.append(c[-1]+Z[x])
+    X=T+1+k
+    for y,t in((-2*s,'lower row: height −2s'),(2*(T-1)*s,'upper row: height 2(τ − 1)s')): ax.axhline(y,color='#c5d0d8',lw=1.2,zorder=0);ax.text(-2.35,y+.06,t,fontsize=11.5,color=MUT)
+    for x,y in zip(c,c[1:]): arrow(ax,x+.13*(y-x),y-.13*(y-x),c='#8397a8',lw=2)
+    new=[2+1+i for i in range(k)]+[2+k+1+2+1+i for i in range(k)]
+    for i,z in enumerate(c):
+        pin=i in(0,len(c)-1);nw=i in new
+        ax.add_patch(Circle((z.real,z.imag),.125,fc='#ffd9d9' if pin else BOW if nw else DEC,ec=RED if pin else INK,lw=1.4,zorder=3));txt(ax,z,str(i),fontsize=11,zorder=4)
+    tip=c[2+k+1+1];ax.annotate(f'tip: height (τ − 2)s',xy=(tip.real+.13,tip.imag),xytext=(tip.real+.45,tip.imag),va='center',fontsize=11.5,arrowprops=dict(arrowstyle='-',color=MUT))
+    ax.annotate('',xy=(c[2].real+.35,2*(T-1)*s-.05),xytext=(c[2].real+.35,-2*s+.05),arrowprops=dict(arrowstyle='<->',color=INK));ax.text(c[2].real+.42,-.45,'2τs ≈ 1.902',fontsize=12)
+    ax.plot([c[0].real,c[-1].real],[c[0].imag,c[-1].imag],color=RED,lw=2.5,zorder=1);ax.annotate('the passage:\nd/L ≈ 0.954',xy=((c[0]+c[-1]).real/2,(c[0]+c[-1]).imag/2),xytext=(-1.25,.33),ha='center',va='center',color=RED,fontsize=12,arrowprops=dict(arrowstyle='-',color=RED))
+    ax.annotate('',xy=(X,-1.42),xytext=(X-1,-1.42),arrowprops=dict(arrowstyle='<->',color=INK));ax.text(X-.5,-1.55,'one step = 1',ha='center',va='top',fontsize=11.5)
+    fin(ax,-2.4,7.1,-1.8,1.05);save(f,'19_stretch')
+def panel(ax,R,l,e,tl,name,dead,win):
+    draw(ax,R,tiles=[],fs=9);
+    for i,(nm,p) in enumerate(tl): poly(ax,p,BOW if nm=='T' else BOB,lw=1.4);txt(ax,cen(p),str(i+1),fontsize=11,weight='bold')
+    z,d=l[e];w=z+Z[d];ax.plot([z.real,w.real],[z.imag,w.imag],color=RED,lw=5,solid_capstyle='round',zorder=5)
+    for t in ax.texts: t.set_clip_on(True)
+    fin(ax,*win);ax.set_title(name,fontsize=11.5,color=RED if dead else INK)
+def run_cert(g,rows,shape,size,name,pad=2.6):
+    """draw every node of a certificate, {path: side}; asserts that it is a proof"""
+    R=ring(g);nodes=[]
+    def go(path,l,tl):
+        e=rows[path];r=[hits(R,tl,opt(l[e],a)) for a in range(6)];kids=[a for a in range(6) if not r[a]]
+        nodes.append((path,l,e,tl,not kids))
+        for a in kids: p=opt(l[e],a);go(path+str(a),put(l,p),tl+[('T' if a<3 else 'B',p)])
+    go('',vlist(R),[]);assert len(nodes)==len(rows),(len(nodes),len(rows))
+    pts=[z for nd in nodes for z in [nd[1][nd[2]][0]]+[q for _,t in nd[3] for q in t]]
+    win=(min(z.real for z in pts)-pad,max(z.real for z in pts)+pad,min(z.imag for z in pts)-pad,max(z.imag for z in pts)+pad)
+    f,a=plt.subplots(*shape,figsize=size)
+    for ax in a.flat: ax.axis('off')
+    for ax,(path,l,e,tl,dead) in zip(a.flat,nodes): panel(ax,R,l,e,tl,('Path '+path if path else 'Root')+f', side {e}'+(': all six blocked' if dead else ''),dead,win)
+    f.tight_layout();save(f,name)
+def f_cert9(): run_cert('121243121243',{'':11,'1':38,'2':37,'3':32,'4':39,'5':29,'12':40,'14':40,'23':31},(3,3),(13,13),'20_certificate')
+def f_cert13(): run_cert('1113431212415',{'':8,'4':8,'40':30,'41':40,'413':27,'44':28},(2,3),(13,9),'21_certificate13')
+def f_unf13():
+    f,a=plt.subplots(3,4,figsize=(15,12.5))
+    for ax in a.flat: ax.axis('off')
+    for ax,g in zip(a.flat,UNF13): draw(ax,ring(g),label=False);ax.set_title(g,fontsize=12)
+    f.tight_layout();save(f,'22_unfillable13')
+def f_small():
+    f,a=plt.subplots(4,4,figsize=(13,14))
+    for ax,g in zip(a.flat,SMALL):
+        R=ring(g);sol,_=fill(void(R),vlist(R));assert sol;u=sum(x[0]=='T' for x in sol);draw(ax,R,label=False,tiles=sol,vv=False);ax.set_title(f'{g}\n{u} + {len(sol)-u} tiles',fontsize=11.5)
+    f.tight_layout();save(f,'23_small_rings')
+def f_uv():
+    f,ax=plt.subplots(figsize=(10,6.4));bad={(11,16):'121243121243',(10,18):'121252122143',(9,20):'122125122125'}
+    for (u,v),m in UV12.items(): ax.scatter(u,v,s=26*m+40,color='#9cc6ea',ec='#2c6fa8',lw=1,zorder=2);ax.text(u,v,str(m),ha='center',va='center',fontsize=9,zorder=5)
+    for (u,v),g in bad.items():
+        ax.scatter(u,v,s=26*UV12.get((u,v),0)+170,fc='none',ec=RED,lw=2.4,zorder=4);ax.annotate(g,xy=(u,v),xytext=(u+4.3,v-4.4),color=RED,fontsize=11,va='center',arrowprops=dict(arrowstyle='-',color=RED,lw=1,shrinkB=9))
+    ax.set_xlabel('bowties needed, u');ax.set_ylabel('bobbins needed, v');ax.grid(color=SOFT,zorder=0);ax.set_axisbelow(True)
+    for k in('top','right'): ax.spines[k].set_visible(False)
+    ax.set_xlim(3,20);ax.set_ylim(6,36);save(f,'24_tile_counts')
+def f_cancel():
+    R=ring('11111');sol,_=fill(void(R),vlist(R));f,a=plt.subplots(1,3,figsize=(15,5.2));cs=[cen(p) for _,p in sol]
+    for ax,gap,t in zip(a,(.22,.09,0),('Each outline runs counterclockwise','Inner sides meet in opposite directions','They cancel; only the void\'s outline is left')):
+        if gap:
+            for (nm,p),c in zip(sol,cs):
+                q=[z*(1+gap)-0*c+0 if 0 else z+c*0 for z in p];m=sum(cs)/len(cs);sh=(c-m)*(gap*3 if gap>.1 else 0);q=[c+(z-c)*(1-(.06 if gap>.1 else .12))+sh for z in p]
+                poly(ax,q,BOW if nm=='T' else BOB,ec='none',alpha=.45)
+                for i in range(6): x,y=q[i],q[(i+1)%6];arrow(ax,x,y,lw=1.6,ms=12)
+        else:
+            for nm,p in sol: poly(ax,p,'#f3f8f3',ec='#c9d3da',lw=1,ls='--')
+            for z,d in vlist(R): arrow(ax,z,z+Z[d],c=RED,lw=2.4,ms=15)
+        m=sum(cs)/len(cs);fin(ax,m.real-2.5,m.real+2.5,m.imag-2.5,m.imag+2.5);ax.set_title(t,fontsize=12.5)
+    save(f,'25_cancel')
+def f_blocked14():
+    f,a=plt.subplots(1,3,figsize=(15.5,5.8))
+    for ax,g in zip(a,('12123431212343','12123521221343','12212531221253')):
+        R=ring(g);l=vlist(R);bl=[e for e in l if all(hits(R,[],opt(e,k)) for k in range(6))];assert len(bl)==2,len(bl);draw(ax,R,label=False)
+        for z,d in bl: w=z+Z[d];ax.plot([z.real,w.real],[z.imag,w.imag],color=RED,lw=5)
+        ax.set_title(g,fontsize=12.5)
+    save(f,'26_blocked14')
 if __name__=='__main__':
     import sys
     from multiprocessing import Pool
-    F=[k for k in globals() if k.startswith('f_')]
+    F=sys.argv[1:] or [k for k in globals() if k.startswith('f_')]
     with Pool(3) as p: [r.get() for r in [p.apply_async(globals()[k]) for k in F]]

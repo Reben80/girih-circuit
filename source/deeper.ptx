@@ -12,6 +12,13 @@
 <p><em>Two connectors with no common decagon.</em> Let <m>M</m> and <m>N</m> be the midpoints of steps <m>UV</m> and <m>WZ</m>. Apply the median formula to <m>N</m> and <m>UV</m>, then to <m>U</m> and <m>WZ</m>, and to <m>V</m> and <m>WZ</m>. The result is
 <md><mrow>|MN|^2\amp =\tfrac14\left(|UW|^2+|UZ|^2+|VW|^2+|VZ|^2\right)-\tfrac{L^2}{2}</mrow><mrow>\amp \ge d^2-\tfrac{L^2}{2}=\tfrac{35-15\tau}{2}\approx5.365\ >\ 4R^2=3+\tau\approx4.618 .</mrow></md></p>
 <p><em>Two connectors at the same decagon.</em> The turn is at most <m>2\cdot36\dg=72\dg</m>, so the angle between the steps is at least <m>108\dg</m>. The midpoints are <m>L/2</m> from the common center. So they are at least <m>2\cdot\frac L2\cdot\sin54\dg=L\cos36\dg\approx2.927</m> apart, more than <m>2R\approx2.149</m>.</p>
+<p><em>All the distances at once.</em> Figure<nbsp/><xref ref="fig-distances" text="global"/> shows every pair of centers in the ring of 14. The entries equal to 3.6 are neighbors, at distance <m>L</m>. The single smallest entry, 3.5, is the passage. The next smallest is 4.8, so nothing else comes close to the bound.</p>
+<figure xml:id="fig-distances"><caption>Left: distances between the centers of the ring <m>\HE</m>; the red cells are decagons 0 and 7. Right: the pairs of non-neighbors closer than 6 units.</caption>
+<image source="figures/18_distances" width="100%"><shortdescription>A 14 by 14 table of distances with cells 0,7 and 7,0 outlined in red, beside the ring with its close pairs joined by lines.</shortdescription></image>
+</figure>
+<p><em>The smallest entry by hand.</em> The next section finds <m>C_7=\left(\frac{7-4\tau}{2},(1+3\tau)s\right)</m>. Use <m>s^2=\frac{3-\tau}{4}</m> and replace <m>\tau^2</m> by <m>\tau+1</m> each time it appears:
+<md><mrow>|C_7|^2\amp =\frac{(7-4\tau)^2+(1+3\tau)^2(3-\tau)}{4}</mrow><mrow>\amp =\frac{(65-40\tau)+(10+15\tau)(3-\tau)}{4}</mrow><mrow>\amp =\frac{(65-40\tau)+(15+20\tau)}{4}=20-5\tau=d^2 .</mrow></md>
+Dividing by 5 gives <m>4-\tau</m>, the entry in Table 1 of the paper. The equality is exact, so a decimal computation could not settle it safely.</p>
 <p><em>Where the lemma is tight.</em> The rings <m>\HE</m> and <m>\HO</m> reach the bound exactly at decagons 0 and 7. The bound itself is generous: rings with somewhat smaller distances may still be clean. The lemma is sufficient, not necessary.</p>
 </section>
 <section xml:id="deep-thm3"><title>Theorem 3: the points a referee may press</title>
@@ -24,10 +31,65 @@
 </ul></p>
 <p><alert>The two kinds of piece.</alert> For a bobbin, keep the whole tile. The two sides next to <m>AB</m> climb <m>s</m> or <m>\tau s</m>, depending on whether the base angle is <m>144\dg</m> or <m>72\dg</m>. Both are more than <m>a=s/\tau</m>.</p>
 <p>For a bowtie, keep the trapezoid containing <m>AB</m>. If <m>AB</m> is its long base, both legs climb <m>\tau s</m>. If <m>AB</m> is a leg, then one neighbor is the long base, climbing <m>\tau s</m>. The other is the waist, of length <m>2-\tau</m>, climbing <m>(2-\tau)\tau s=(\tau-1)s=a</m> exactly.</p>
+<figure xml:id="fig-anatomy"><caption>The kept piece for each of the six positions, with the climbs of the two sides next to <m>AB</m>. The dashed line is the ceiling, at height <m>a</m>. The circle is <m>Q</m>.</caption>
+<image source="figures/17_anatomy" width="100%"><shortdescription>Three bowtie pieces and three bobbins standing on side AB. A red horizontal slice at height a crosses each one, and the climbs are marked a, s or tau s.</shortdescription></image>
+</figure>
+<p>Figure<nbsp/><xref ref="fig-anatomy" text="global"/> shows all six cases. In bowtie positions 2 and 3 one side stops exactly at the ceiling, and the other side goes on. In the other four positions both sides pass the ceiling.</p>
 <p><alert>Why <m>Q</m> is interior.</alert> At height <m>a</m> the piece's horizontal slice contains the points of <m>AB</m> moved in by at most
 <md>a\cot72\dg=\frac{s}{\tau}\cdot\frac{(\tau-1)/2}{\tau s}=\frac{1}{2\tau^3}\approx0.118\lt \frac12 .</md>
 So <m>Q</m> lies strictly between the two ends of the slice. One end belongs to a side that continues above height <m>a</m>, and <m>AB</m> lies below. So the convex piece contains points above and below the slice, and <m>Q</m> is interior.</p>
 <p><alert>A cross-check.</alert> The areas of overlap with decagon 7 for the six placements come to about 0.99, 0.29, 0.27 for the bowtie and 1.09, 1.61, 1.24 for the bobbin. None is close to zero.</p>
+</section>
+<section xml:id="deep-single-side"><title>When does one side settle the matter?</title>
+<p><alert>The proof of Theorem 3 works for a whole interval of positions, not only for the shift <m>\delta</m>.</alert></p>
+<p><em>The common slice.</em> At height <m>a</m>, measure across from the middle of <m>AB</m>. The six slices in Figure<nbsp/><xref ref="fig-anatomy" text="global"/> all contain the interval from <m>-(2-\tau)</m> to <m>2-\tau</m>, that is, from <m>-0.382</m> to <m>0.382</m>. This is the slice of bowtie position 1, because
+<md>\frac12-\frac{1}{2\tau^3}=\frac12-\frac{2\tau-3}{2}=2-\tau .</md>
+Every point strictly inside this interval is an interior point of all six tiles.</p>
+<p><em>The general statement.</em> Suppose a decagon faces <m>AB</m> with a parallel side at height <m>a</m>, shifted sideways by <m>x</m>. That side covers <m>x-\frac12</m> to <m>x+\frac12</m>. It shares an open interval with the common slice whenever
+<md>|x|\lt \frac12+(2-\tau)=\frac52-\tau\approx0.882 .</md>
+Any point of that open interval can play the part of <m>Q</m>. So the passage of the paper, with <m>\delta\approx0.264</m>, is well inside the safe range.</p>
+<p><em>How often does this happen?</em> The table below counts, for every unfillable ring, the side with the fewest tiles that fit. It was computed for this guide and is not in the paper.</p>
+<tabular top="medium" bottom="medium"><col halign="left"/><col halign="right"/><col halign="right"/><col halign="right"/><row header="yes" bottom="minor"><cell>Fewest tiles that fit on some side</cell>
+<cell><m>n=12</m></cell>
+<cell><m>n=13</m></cell>
+<cell><m>n=14</m></cell>
+</row>
+<row><cell>0 (one side settles it)</cell>
+<cell>0</cell>
+<cell>0</cell>
+<cell>3</cell>
+</row>
+<row><cell>1 (a forced tile)</cell>
+<cell>0</cell>
+<cell>2</cell>
+<cell>12</cell>
+</row>
+<row><cell>2</cell>
+<cell>0</cell>
+<cell>0</cell>
+<cell>0</cell>
+</row>
+<row><cell>3</cell>
+<cell>0</cell>
+<cell>0</cell>
+<cell>4</cell>
+</row>
+<row><cell>4</cell>
+<cell>3</cell>
+<cell>9</cell>
+<cell>64</cell>
+</row>
+<row><cell>Unfillable rings</cell>
+<cell>3</cell>
+<cell>11</cell>
+<cell>83</cell>
+</row>
+</tabular>
+<p>So a single blocked side first appears at <m>n=14</m>, and only in three rings.</p>
+<figure xml:id="fig-blocked14"><caption>The three rings of 14 with a side that no tile fits. Each has two such sides (red), facing each other. The first is the ring of Theorem 3, <m>\HE</m>, written with its smallest gap code.</caption>
+<image source="figures/26_blocked14" width="100%"><shortdescription>Three rings of 14 decagons, each pinched in the middle by two decagons whose facing sides are marked in red.</shortdescription></image>
+</figure>
+<p>In all three rings the two facing decagons are exactly <m>d\approx3.451</m> apart, the distance in the paper's passage. The other 80 rings of 14 fail for less visible reasons, and need a certificate.</p>
 </section>
 <section xml:id="deep-thm4"><title>Theorem 4: the coordinates</title>
 <p><alert>Rotate by <m>-36\dg</m> and measure in units of <m>L</m>, so that the repeated steps become horizontal.</alert> Direction 1 becomes 0, and direction 6 becomes 5.</p>
@@ -40,7 +102,11 @@ So <m>Q</m> lies strictly between the two ends of the slice. One end belongs to 
 <li><p>The <m>k+2</m> steps go left along the upper row, ending at <m>x=\tau-1</m>. That is the facing decagon, for every <m>k</m>.</p>
 </li>
 </ol></p>
+<figure xml:id="fig-stretch"><caption>The centers of <m>H_kE</m> along <m>H_k</m>, for <m>k=2</m>, turned by <m>-36^\circ</m> and scaled so that one step has length 1. Orange centers are the ones added by stretching. The red line is the passage.</caption>
+<image source="figures/19_stretch" width="100%"><shortdescription>Centers 0 to 11 joined by arrows: two steps down to a lower row, along it to the right, up over a tip, and back to the left along an upper row to center 11, near center 0.</shortdescription></image>
+</figure>
 <p>The rows are <m>2\tau s\approx1.902</m> apart. New columns are one unit from their neighbors. The tip is one unit from the ends of the two rows and at least <m>1+\cos72\dg</m> across from everything else. Old distances were already checked for <m>k=0</m>. The required distance is <m>d/L\approx0.954</m>, which is less than 1.</p>
+<p><em>What makes the stretch work.</em> Three things are used, and each can be seen in the figure. The added steps are opposite, so the end point does not move. They are parallel to the rows, so the rows stay the same distance apart. And they lie on the side away from the second half <m>E</m>, so they never approach it.</p>
 <p>Numerically, for <m>k=0</m> to 4 and both families, the smallest center distance is <m>3.4511=d</m> every time.</p>
 </section>
 <section xml:id="deep-area"><title>The area count in full</title>
@@ -82,21 +148,163 @@ So <m>Q</m> lies strictly between the two ends of the slice. One end belongs to 
 </tabular>
 </section>
 <section xml:id="deeper-how-the-enumeration-avoids-missing-a-ring"><title>How the enumeration avoids missing a ring</title>
-<p><alert>Two counts that work in different ways must agree.</alert></p>
+<p><alert>Two counts that work in different ways must agree.</alert> The case <m>n=6</m> is small enough to do by hand, and shows everything.</p>
+<p><em>All rings of six, by hand.</em> The gaps add to <m>3\cdot6-10=8</m>, and each is at least 1. So two extra units are shared among six gaps, which gives 21 digit lists. They fall into four kinds:</p>
+<tabular top="medium" bottom="medium"><col halign="left"/><col halign="right"/><col halign="left"/><col halign="left"/><col halign="left"/><row header="yes" bottom="minor"><cell>Kind</cell>
+<cell>Lists</cell>
+<cell>Example</cell>
+<cell>Headings</cell>
+<cell>What is left over</cell>
+</row>
+<row><cell>One gap of 3</cell>
+<cell>6</cell>
+<cell><c>113111</c></cell>
+<cell><c>022468</c></cell>
+<cell><m>\z^2</m></cell>
+</row>
+<row><cell>Two gaps of 2, side by side</cell>
+<cell>6</cell>
+<cell><c>122111</c></cell>
+<cell><c>012468</c></cell>
+<cell><m>\z</m></cell>
+</row>
+<row><cell>Two gaps of 2, one apart</cell>
+<cell>6</cell>
+<cell><c>121211</c></cell>
+<cell><c>013468</c></cell>
+<cell><m>1+\z^4</m></cell>
+</row>
+<row><cell>Two gaps of 2, opposite</cell>
+<cell>3</cell>
+<cell><c>112112</c></cell>
+<cell><c>023578</c></cell>
+<cell>0</cell>
+</row>
+</tabular>
+<p>Only the last kind closes. Its three lists are the same ring read from different starting decagons, so there is exactly one ring of six.</p>
+<p><em>Meeting in the middle, on this example.</em> The headings <c>023578</c> split into halves <c>023</c> and <c>578</c>. The first half moves by <m>1+\z^2+\z^3</m> and the second by <m>\z^5+\z^7+\z^8</m>, its exact opposite. The program stores all second halves by their displacement, and looks up the opposite of each first half. For <m>n=14</m> it handles two lists of about <m>5^7=78{,}125</m> halves instead of <m>5^{14}</m> full codes.</p>
 <p><em>First count.</em> Build all prefixes and suffixes of half length. Store each suffix by its turn sum and displacement. A prefix with turn sum <m>10-t</m> needs a suffix with turn sum <m>t</m> and the opposite displacement. Each ring with a marked start has exactly one such split, so it is found once.</p>
 <p><em>Second count.</em> Let <m>F(m,h,z)</m> be the number of ways to finish with <m>m</m> steps left, total turn <m>h</m> so far, and position <m>z</m>. Each step moves by <m>\z^h</m> and then turns by <m>-2</m> to 2:
 <md>F(m,h,z)=\sum_{t=-2}^{2}F(m-1,\ h+t,\ z+\z^h),\qquad
 F(0,h,z)=\begin{cases}1\amp \text{if }h=10,\ z=0,\\0\amp \text{otherwise.}\end{cases}</md></p>
 <p><m>F(n,0,0)</m> must equal the number of marked rings in the list. If a ring with symmetry has fewer than <m>2n</m> different codes, only its different codes are counted. For <m>n=12</m> the total is 5,994 codes in 303 classes.</p>
+<p><em>Where 5,994 comes from.</em> A ring of 12 with no symmetry has <m>2\cdot12=24</m> different codes: 12 starting points and 2 reading directions. There are 204 such rings. Another 84 have 12 codes, and 15 have only 6. The sum is <m>204\cdot24+84\cdot12+15\cdot6=5{,}994</m>, and <m>204+84+15=303</m>.</p>
+</section>
+<section xml:id="deeper-what-the-census-looks-like"><title>What the census looks like</title>
+<p><alert>The small rings are few enough to see all at once.</alert> Figure<nbsp/><xref ref="fig-small" text="global"/> shows a filling of every clean ring with 5 to 9 decagons.</p>
+<figure xml:id="fig-small"><caption>The 16 clean rings with 5 to 9 decagons, each with one filling. Below the gap code are the numbers of bowties and bobbins.</caption>
+<image source="figures/23_small_rings" width="100%"><shortdescription>A 4 by 4 grid of small rings of decagons, each with its void tiled by orange bowties and green bobbins.</shortdescription></image>
+</figure>
+<p>Notice how often a void contains a whole decagon made of one bowtie and three bobbins. That is the filled ring of five, reappearing inside larger ones.</p>
+<p><alert>Area does not single out the failures.</alert> For each of the 282 clean rings of 12, the area of the void fixes the numbers of tiles <m>(u,v)</m>. Figure<nbsp/><xref ref="fig-counts" text="global"/> plots them.</p>
+<figure xml:id="fig-counts"><caption>Tile counts required by the 282 clean rings of 12. The number in each blue dot is how many <em>fillable</em> rings need those counts. The three unfillable rings are marked in red.</caption>
+<image source="figures/24_tile_counts" width="82%"><shortdescription>A scatter plot of bowties against bobbins. The three unfillable rings lie in the middle of the cloud; two of them share their position with 35 and 7 fillable rings.</shortdescription></image>
+</figure>
+<p>The ring <c>121252122143</c> needs 10 bowties and 18 bobbins. So do 35 rings that can be filled. The ring <c>122125122125</c> shares its counts with 7 fillable rings. Only <c>121243121243</c> has counts that no fillable ring has, and nothing about the pair <m>(11,16)</m> itself explains why. No test that uses only the area could separate the failures.</p>
+<p><alert>The eleven failures at 13.</alert> The paper names one of them. Figure<nbsp/><xref ref="fig-unf13" text="global"/> shows all eleven, found again by the program written for this guide.</p>
+<figure xml:id="fig-unf13"><caption>The 11 unfillable rings with 13 decagons, each with its smallest gap code.</caption>
+<image source="figures/22_unfillable13" width="100%"><shortdescription>Eleven rings of 13 decagons with irregular voids, most of them bent or narrowed near the middle.</shortdescription></image>
+</figure>
 </section>
 <section xml:id="deeper-reading-and-replaying-a-certificate"><title>Reading and replaying a certificate</title>
 <p><alert>A row lists one side and six replies.</alert> Options 0, 1, 2 are the bowtie positions and 3, 4, 5 the bobbin positions. For option <m>a</m>, let <m>r</m> be the remainder of <m>a</m> divided by 3, and let <m>w</m> be the tile's word. The tile's outline starts at the start of the chosen side, whose direction is <m>d</m>, and has directions
 <md>d+w_{(i+r)\bmod6}-w_r\pmod{10},\qquad 0\le i\lt 6 .</md>
 (Here <m>a</m> and <m>d</m> are the paper's letters for this table; they are not the passage height and the safe distance.) The subtraction makes the first direction equal to <m>d</m>, so the tile's first side is the chosen side. After a tile is placed, matched sides leave the list. Unmatched sides join it with their direction reversed.</p>
 <p><em>Replayed for this guide.</em> A separate program followed the paper's rules for Table 3. All nine rows were confirmed: each numbered reply names a piece with positive overlap, and each star has its row. The list lengths along path 12 are 38, 40 and 44, as the caption of Figure 7 in the paper says.</p>
+<figure xml:id="fig-cert9"><caption>All nine nodes of the certificate for <c>121243121243</c>. The red side is the one being examined. Placed tiles are numbered in order. A red title means that all six tiles overlap something.</caption>
+<image source="figures/20_certificate" width="92%"><shortdescription>Nine close-ups of the passage between decagons 4, 10 and 11, with zero, one or two tiles placed and one side marked in red.</shortdescription></image>
+</figure>
+<p>Figure<nbsp/><xref ref="fig-cert9" text="global"/> is the whole proof in pictures. Only three pieces of the wall do any blocking: decagons 4 and 10, and the connector joining 10 to 11. Every other rejection comes from a tile placed earlier. The rest of the ring plays no part.</p>
+<p><alert>A shorter certificate, for a ring of 13.</alert> A certificate depends on which side is examined at each step, so its size can change. For <c>1113431212415</c> the paper's rule gives seven nodes. A search for the smallest tree, made for this guide, finds one with six. In each row, a number is the first piece that the tile overlaps:</p>
+<tabular top="medium" bottom="medium"><col halign="left"/><col halign="right"/><col halign="right"/><col halign="right"/><col halign="right"/><col halign="right"/><col halign="right"/><col halign="right"/><row header="yes" bottom="minor"><cell>Path</cell>
+<cell>Side</cell>
+<cell>Option 0</cell>
+<cell>1</cell>
+<cell>2</cell>
+<cell>3</cell>
+<cell>4</cell>
+<cell>5</cell>
+</row>
+<row><cell>Root</cell>
+<cell>8</cell>
+<cell>12</cell>
+<cell>4</cell>
+<cell>3</cell>
+<cell>12</cell>
+<cell><m>\ast</m></cell>
+<cell>12</cell>
+</row>
+<row><cell>4</cell>
+<cell>8</cell>
+<cell><m>\ast</m></cell>
+<cell><m>\ast</m></cell>
+<cell>26</cell>
+<cell>12</cell>
+<cell><m>\ast</m></cell>
+<cell>26</cell>
+</row>
+<row><cell>40</cell>
+<cell>30</cell>
+<cell>27</cell>
+<cell>12</cell>
+<cell>10</cell>
+<cell>27</cell>
+<cell>27</cell>
+<cell>27</cell>
+</row>
+<row><cell>41</cell>
+<cell>40</cell>
+<cell>23</cell>
+<cell>10</cell>
+<cell>4</cell>
+<cell><m>\ast</m></cell>
+<cell>10</cell>
+<cell>10</cell>
+</row>
+<row><cell>413</cell>
+<cell>27</cell>
+<cell>27</cell>
+<cell>11</cell>
+<cell>28</cell>
+<cell>4</cell>
+<cell>28</cell>
+<cell>27</cell>
+</row>
+<row><cell>44</cell>
+<cell>28</cell>
+<cell>27</cell>
+<cell>11</cell>
+<cell>27</cell>
+<cell>4</cell>
+<cell>27</cell>
+<cell>27</cell>
+</row>
+</tabular>
+<p>Numbers 0 to 12 are decagons, 13 to 25 are connectors (23 is the one after decagon 10), and 26, 27 and 28 are the first, second and third tiles placed. A star is a tile that fits and gets its own row. At the root only one tile fits, so the first move is forced.</p>
+<figure xml:id="fig-cert13"><caption>The six nodes of the certificate for <c>1113431212415</c>.</caption>
+<image source="figures/21_certificate13" width="92%"><shortdescription>Six close-ups of the region between decagons 3, 4, 10, 11 and 12, with up to three tiles placed.</shortdescription></image>
+</figure>
+<p>The same search finds trees of 9 nodes for <c>121243121243</c> and <c>121252122143</c>, and 10 for <c>122125122125</c>. These match the sizes given in the paper.</p>
+</section>
+<section xml:id="deeper-exact-arithmetic"><title>How a computer decides without rounding</title>
+<p><alert>Every test in the paper comes down to the sign of a number <m>p+q\tau</m> with whole <m>p</m> and <m>q</m>.</alert></p>
+<p><em>Points.</em> Every corner is reached by unit steps in the ten directions, so it is a whole-number combination of <m>1,\z,\z^2,\z^3</m>. The other powers reduce to these, for example <m>\z^4=\z^3-\z^2+\z-1</m>. A corner is stored as four whole numbers. Two corners are equal exactly when the four numbers agree.</p>
+<p><em>Which side of a line?</em> A point <m>X</m> lies to the left of the line from <m>U</m> to <m>V</m> when the cross product of <m>V-U</m> and <m>X-U</m> is positive. For two unit steps,
+<md>\z^a\times\z^b=\sin\big(36\dg\,(b-a)\big)\in\{0,\ \pm s,\ \pm\tau s\}.</md>
+Adding up over all steps, any cross product is <m>s\,(p+q\tau)</m> with whole <m>p,q</m>. Since <m>s>0</m>, only the sign of <m>p+q\tau</m> matters.</p>
+<p><em>The sign.</em> Write <m>2(p+q\tau)=(2p+q)+q\sqrt5</m>. If both parts have the same sign, we are done. If not, compare their squares, <m>(2p+q)^2</m> and <m>5q^2</m>; the part with the larger square wins. These are whole numbers, so there is no rounding.</p>
+<p><em>Example.</em> Is <m>5-3\tau</m> positive? Here <m>2p+q=7</m> and <m>q=-3</m>. Since <m>7^2=49</m> is larger than <m>5\cdot3^2=45</m>, the positive part wins, and <m>5-3\tau>0</m>. Its size is about 0.146.</p>
+<p><em>Why it matters here.</em> The clearance in Lemma 1 is an exact equality, and in Theorem 3 the waist ends exactly at the ceiling. In both places a rounded computation sees a difference such as <m>10^{-16}</m>, with a sign that means nothing.</p>
+<p><em>Separating two convex pieces.</em> Take each side of each piece in turn. If all corners of the other piece are on the outer side of that line, or on it, the pieces do not overlap. If no side works, they do. A bowtie is first cut at the waist into two convex trapezoids. For a decagon and a bobbin that is at most <m>10+6=16</m> lines.</p>
 </section>
 <section xml:id="deeper-why-a-passed-filling-check-is-a-proof"><title>Why a passed filling check is a proof</title>
-<p><alert>The oriented outlines of the tiles add up to the outline of the void.</alert> Inner sides are used once in each direction and cancel. Around any point, count how many times the outlines wind counterclockwise. Each tile contributes 1 if it covers the point and 0 if not. The void's outline contributes 1 inside and 0 outside. So every point inside, away from the sides, is covered exactly once. No gaps and no overlaps can hide.</p>
+<p><alert>The oriented outlines of the tiles add up to the outline of the void</alert> (Figure<nbsp/><xref ref="fig-cancel" text="global"/>). Inner sides are used once in each direction and cancel. Around any point, count how many times the outlines wind counterclockwise. Each tile contributes 1 if it covers the point and 0 if not. The void's outline contributes 1 inside and 0 outside. So every point inside, away from the sides, is covered exactly once. No gaps and no overlaps can hide.</p>
+<figure xml:id="fig-cancel"><caption>The filling of the ring of five. Left: four separate outlines. Middle: each inner side is used once in each direction. Right: after canceling, only the outline of the void remains.</caption>
+<image source="figures/25_cancel" width="100%"><shortdescription>Four tiles with arrows around their outlines, first apart, then together, then with only the ten outer arrows left.</shortdescription></image>
+</figure>
+<p><em>A count that comes for free.</em> Suppose the filling has <m>N</m> tiles and <m>I</m> inner sides. The tiles have <m>6N</m> sides in all. Each inner side is used twice, and each of the <m>4n-10</m> void sides once:
+<md>6N=(4n-10)+2I,\qquad\text{so}\qquad I=3N-2n+5 .</md>
+For the ring of five, <m>N=4</m> gives <m>I=7</m>. Count them in the picture.</p>
 </section>
 <section xml:id="deeper-what-has-been-checked-and-how"><title>What has been checked, and how</title>
 <tabular top="medium" bottom="medium"><col halign="left" width="40%"/><col halign="left" width="16%"/><col halign="left" width="44%"/><row header="yes" bottom="minor"><cell><p>Claim</p>
@@ -159,7 +367,7 @@ F(0,h,z)=\begin{cases}1\amp \text{if }h=10,\ z=0,\\0\amp \text{otherwise.}\end{c
 </cell>
 <cell><p>Computer</p>
 </cell>
-<cell><p><alert>Not re-run</alert></p>
+<cell><p>All four counts reproduced by a third program</p>
 </cell>
 </row>
 <row><cell><p>Table 3, nine rows</p>
@@ -167,6 +375,13 @@ F(0,h,z)=\begin{cases}1\amp \text{if }h=10,\ z=0,\\0\amp \text{otherwise.}\end{c
 <cell><p>Certificate</p>
 </cell>
 <cell><p>Replayed, all rows confirmed</p>
+</cell>
+</row>
+<row><cell><p>Certificate sizes at <m>n=12</m></p>
+</cell>
+<cell><p>Computer</p>
+</cell>
+<cell><p>Smallest trees have 9, 9 and 10 nodes, as in the paper</p>
 </cell>
 </row>
 <row><cell><p>Certificate sizes at <m>n=13,14</m>; the 4,461 fillings</p>
@@ -177,15 +392,15 @@ F(0,h,z)=\begin{cases}1\amp \text{if }h=10,\ z=0,\\0\amp \text{otherwise.}\end{c
 </cell>
 </row>
 </tabular>
-<p>The independent searches use ordinary decimal arithmetic. The paper's own checks are exact.</p>
+<p>The third program was written for this guide. It stores corners exactly and tests overlaps in ordinary decimal arithmetic, as the other independent searches do. The paper's own checks are exact.</p>
 </section>
 <section xml:id="deeper-hard-questions"><title>Hard questions</title>
 <p><alert>Why should we accept your version of Dewar's joint?</alert> The paper does not claim it is the only version. It states the joint exactly, derives the distance <m>\tau+2</m>, and limits every result to it.</p>
 <p><alert>Could a filling use tiles that stick out under the wall?</alert> No. A filling covers the closed void with tiles that do not overlap the wall or each other.</p>
 <p><alert>Could Lemma 2 fail at the wall itself?</alert> The corners of the fixed pieces are also multiples of <m>72\dg</m>, so the same argument applies there.</p>
 <p><alert>Is 14 special?</alert> It is the smallest size in this family, not the smallest failure. At 12 the failures come from a longer chain of forced choices.</p>
-<p><alert>Is there an unfillable ring of 13 with a single blocked side?</alert> The paper does not say. Its families start at 14, and the example it names, <c>1113431212415</c>, has a certificate with seven nodes.</p>
+<p><alert>Is there an unfillable ring of 13 with a single blocked side?</alert> No, according to the computation in Section<nbsp/><xref ref="deep-single-side" text="global"/>. The paper does not discuss it. Two of the eleven rings have a side that admits only one tile, and the others admit at least four everywhere.</p>
 <p><alert>Does the failure rate tend to 1?</alert> Unknown. The observed rates are 1.1% at 12, 1.3% at 13 and 2.5% at 14. Three values are too few to support a trend.</p>
-<p><alert>What would a hand proof for the 12-decagon rings look like?</alert> The nine-row certificate is already short enough to redo by hand. A more elegant argument is not known.</p>
+<p><alert>What would a hand proof for the 12-decagon rings look like?</alert> The nine-row certificate is already short enough to redo by hand, following Figure<nbsp/><xref ref="fig-cert9" text="global"/>. A more elegant argument is not known.</p>
 </section>
 </chapter>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<frontmatter xml:id="frontmatter"><bibinfo><author><personname>Dr. Rebin Muhammad</personname><institution>Montgomery College</institution></author><credit><title>Written with the help of</title><author><personname>Claude</personname><institution>an AI model made by Anthropic</institution></author></credit><date>December 23, 2026</date></bibinfo><titlepage><titlepage-items/></titlepage>
+<frontmatter xml:id="frontmatter"><bibinfo><author><personname>Dr. Rebin Muhammad</personname><institution>Montgomery College</institution></author><date>December 23, 2026</date></bibinfo><titlepage><titlepage-items/></titlepage>
 <preface xml:id="the-paper-in-one-page"><title>What this book is about</title>
 <p><alert>The answer:</alert> a ring of tiles can leave a hole with exactly the right area for whole tiles, and the hole can still be impossible to tile.</p>
 <p>Imagine regular ten-sided tiles (<term>decagons</term>) placed in a closed ring. Between each pair of neighbors sits a <term>bowtie</term> that locks them together. The ring surrounds an empty region, called the <term>void</term>. We are allowed to fill the void with two shapes only, the <term>bowtie</term> and the <term>bobbin</term>, as many of each as we like. No gaps, no overlaps, no cutting.</p>
@@ -58,7 +58,8 @@
 <p>A printable <dataurl source="downloads/study-guide.pdf">PDF</dataurl> and its <dataurl source="downloads/study-guide-latex.zip">LaTeX source</dataurl> are available. In the PDF, all solutions are collected at the end.</p>
 </preface>
 <preface xml:id="about-this-book"><title>About this book</title>
-<p>This book is by Rebin Muhammad, written with the help of Claude, an AI model made by Anthropic. If you find a mistake, please contact the author.</p>
+<p>This book is by Rebin Muhammad, written with the help of Claude, an AI model made by Anthropic. If you find a mistake, please contact the author at <email>reben80@gmail.com</email>.</p>
+<p>The pattern on the cover was drawn for this book. Under the bands lies a tiling by the three tiles of this book: every dark blue star sits in a decagon, and bowties and bobbins fill the space between. Two bands cross at the middle of every side, one over and one under, in turn. The pattern looks the same after a turn of <m>36\dg</m> around the star in the middle.</p>
 <p>What this book and the paper say about the 2009 article by Robert Dewar has not yet been compared with the article itself. The proofs do not depend on it: every theorem here is about rings that are defined completely in this book.</p>
 </preface>
 <preface xml:id="symbols-and-words-to-look-up"><title>Symbols and words</title>

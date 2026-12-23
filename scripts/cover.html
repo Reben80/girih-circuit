@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Girih Circuit: cover</title>
+<!-- Print to PDF at 8.5 x 11 in, without margins and with backgrounds, as assets/cover/cover.pdf -->
+<style>
+@font-face { font-family: Cinzel; src: url(../assets/cover/cinzel.woff2); }
+@font-face { font-family: Garamond; src: url(../assets/cover/garamond.woff2); }
+@font-face { font-family: Garamond; font-style: italic; src: url(../assets/cover/garamond-italic.woff2); }
+@page { size: 8.5in 11in; margin: 0; }
+body { margin: 0; }
+.cover { position: relative; width: 8.5in; height: 11in; overflow: hidden; background: #0d1f3a; color: #f8eed6; text-align: center; }
+.cover img { position: absolute; left: 0; top: 0; width: 8.5in; }
+.panel { position: absolute; left: 0; right: 0; bottom: 0; height: 3.55in; background: #0f2a52; border-top: 0.07in solid #e3a93c; }
+.panel::before { content: ""; position: absolute; inset: 0.09in 0 auto; border-top: 0.02in solid #e3a93c; }
+h1 { font: 0.86in/1 Cinzel; letter-spacing: 0.02em; margin: 0.66in 0 0; }
+.sub { font: italic 0.31in/1 Garamond; color: #e3a93c; margin: 0.2in 0 0; }
+.author { font: 0.3in/1 Garamond; margin: 0.52in 0 0; }
+.place { font: 0.2in/1 Garamond; color: #b9d5dc; margin: 0.12in 0 0; }
+</style>
+</head>
+<body>
+<div class="cover">
+<img src="../assets/cover/pattern.svg" alt="">
+<div class="panel">
+<h1>Girih Circuit</h1>
+<p class="sub">A self-study textbook</p>
+<p class="author">Dr. Rebin Muhammad</p>
+<p class="place">Montgomery College</p>
+</div>
+</div>
+</body>
+</html>

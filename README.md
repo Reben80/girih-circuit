@@ -16,6 +16,7 @@ This book is by Rebin Muhammad, written with the help of Claude, an AI model mad
 | `assets/figures/` | Figures, SVG for the website and PDF for print |
 | `assets/interactive/` | The interactive figures: plain HTML and JavaScript, no build step |
 | `assets/tester/` | The ring tester, with a local copy of [polygon-clipping](https://github.com/mfogel/polygon-clipping) (MIT) |
+| `assets/cover/` | The cover: pattern (drawn by `scripts/cover.py`), page and fonts (Cinzel and EB Garamond, OFL) |
 | `assets/downloads/` | The PDF, and a zip with its LaTeX source and figures |
 | `scripts/` | Python that computes and draws every figure |
 | `publication/` | Settings for the website and the PDF |

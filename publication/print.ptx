@@ -21,6 +21,7 @@
     <baseurl href="https://reben80.github.io/girih-study-guide/"/>
   </html>
   <latex print="no" sides="one">
+    <cover front="cover/cover.pdf"/>
     <page>
       <geometry>letterpaper,margin=1in</geometry>
     </page>

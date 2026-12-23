@@ -27,3 +27,70 @@
 .ptx-content .runestone .exercise-statement {
   margin-bottom: 0.8em;
 }
+
+/* The front page looks like the cover of the book. */
+@font-face {
+  font-family: "Cover Cinzel";
+  src: url(../cover/cinzel.woff2);
+}
+@font-face {
+  font-family: "Cover Garamond";
+  src: url(../cover/garamond.woff2);
+}
+@font-face {
+  font-family: "Cover Garamond";
+  font-style: italic;
+  src: url(../cover/garamond-italic.woff2);
+}
+.ptx-content section.frontmatter {
+  container-type: inline-size;
+}
+.ptx-content section.frontmatter::before {
+  content: "";
+  display: block;
+  aspect-ratio: 740 / 640;
+  background: #0f2a52 url(../cover/pattern.svg) 50% 45% / cover;
+  border-bottom: 6px solid #e3a93c;
+}
+.ptx-content section.frontmatter > h1.heading,
+.ptx-content section.frontmatter > .author,
+.ptx-content section.frontmatter > .date {
+  margin: 0;
+  background: #0f2a52;
+  color: #f8eed6;
+  text-align: center;
+}
+.ptx-content section.frontmatter > h1.heading {
+  padding: 9cqw 4cqw 0;
+  font: 600 10.4cqw/1 "Cover Cinzel", serif;
+}
+.ptx-content section.frontmatter > h1.heading .title {
+  color: #f8eed6;
+  font: inherit;
+  white-space: nowrap;
+}
+.ptx-content section.frontmatter > h1.heading .subtitle {
+  display: block;
+  margin-top: 2.6cqw;
+  color: #e3a93c;
+  font: italic 5cqw/1.2 "Cover Garamond", serif;
+}
+.ptx-content section.frontmatter > .author {
+  padding: 7cqw 4cqw 0;
+  font: 4.6cqw/1.2 "Cover Garamond", serif;
+}
+.ptx-content section.frontmatter > .author .author-name {
+  font: inherit;
+}
+.ptx-content section.frontmatter > .author .author-info {
+  color: #b9d5dc;
+  font: 3.4cqw/1.4 "Cover Garamond", serif;
+}
+.ptx-content section.frontmatter > .date {
+  padding: 2cqw 4cqw 6cqw;
+  color: #b9d5dc;
+  font: max(13px, 2.6cqw)/1.4 "Cover Garamond", serif;
+}
+.ptx-content section.frontmatter > .summary-links {
+  margin-top: 2em;
+}

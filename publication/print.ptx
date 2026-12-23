@@ -9,6 +9,7 @@
     <tableofcontents level="2"/>
     <exercise-inline statement="yes" hint="yes" answer="yes" solution="no"/>
     <exercise-divisional statement="yes" hint="yes" answer="yes" solution="no"/>
+    <exercise-reading statement="yes" hint="no" answer="no" solution="no"/>
   </common>
   <numbering>
     <divisions level="2"/>
@@ -16,7 +17,9 @@
     <figures level="1"/>
     <equations level="1"/>
   </numbering>
-  <html/>
+  <html>
+    <baseurl href="https://reben80.github.io/girih-study-guide/"/>
+  </html>
   <latex print="no" sides="one">
     <page>
       <geometry>letterpaper,margin=1in</geometry>

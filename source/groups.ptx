@@ -27,6 +27,14 @@
 <hint><p>The opposite digit is 5 steps away.</p></hint>
 <solution><p>(a) 3. (b) 6. (c) 9. (d) 1.</p></solution>
 </exercise>
+<reading-questions xml:id="quiz-les-clock"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-les-clock-1"><statement><p>What is <m>4-7</m> on the ten-hour clock?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>3</p></statement><feedback><p>That is <m>7-4</m>.</p></feedback></choice>
+<choice correct="yes"><statement><p>7</p></statement><feedback><p>Right: <m>-3\equiv7</m>.</p></feedback></choice>
+<choice correct="no"><statement><p>13</p></statement><feedback><p>The answer must be between 0 and 9.</p></feedback></choice>
+</choices></exercise>
+<exercise xml:id="quiz-les-clock-2"><statement><p>What is the remainder of <m>2^{10}</m> modulo 7?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p>2</p></statement><feedback><p>Right: <m>2^3\equiv1</m>, so <m>2^{10}=(2^3)^3\cdot2\equiv2</m>.</p></feedback></choice>
+<choice correct="no"><statement><p>1</p></statement><feedback><p>That is <m>2^9</m>.</p></feedback></choice>
+<choice correct="no"><statement><p>4</p></statement><feedback><p>Use <m>2^3=8\equiv1</m>.</p></feedback></choice>
+</choices></exercise></reading-questions>
 </section>
 <section xml:id="sec-groups"><title>What is a group?</title>
 <definition xml:id="def-group"><title>Group</title><statement><p>A <term>group</term> is a set <m>G</m> with an operation <m>*</m> that combines any two elements <m>a,b</m> of <m>G</m> into an element <m>a*b</m> of <m>G</m>, such that</p>
@@ -54,6 +62,13 @@
 <proof><p>If <m>e</m> and <m>f</m> are identities, then <m>e=e*f=f</m>. If <m>a*b=a*c</m>, combine both sides on the left with an inverse <m>a'</m> of <m>a</m>: <m>a'*(a*b)=(a'*a)*b=b</m>, and in the same way the other side is <m>c</m>. So <m>b=c</m>. In particular, if <m>b</m> and <m>c</m> are both inverses of <m>a</m>, then <m>a*b=e=a*c</m>, so <m>b=c</m>.</p></proof>
 </proposition>
 <p>The last statement is why no element is repeated in a row of a group table. Such a table is a Latin square, like a finished sudoku without the boxes.</p>
+<reading-questions xml:id="quiz-sec-groups"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-groups-1"><statement><p>Which of these is a group?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>The odd integers with addition</p></statement><feedback><p>The sum of two odd numbers is even.</p></feedback></choice>
+<choice correct="yes"><statement><p>The even integers with addition</p></statement><feedback><p>Right. The identity is 0, and <m>-a</m> is even if <m>a</m> is.</p></feedback></choice>
+<choice correct="no"><statement><p>The integers with multiplication</p></statement><feedback><p>2 has no integer inverse.</p></feedback></choice>
+</choices></exercise>
+<exercise xml:id="quiz-sec-groups-2"><statement><p>In a group, <m>a*b=e</m>. What is <m>b*a</m>?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p><m>e</m></p></statement><feedback><p>Right: <m>b</m> is the inverse of <m>a</m>, and it works from both sides.</p></feedback></choice>
+<choice correct="no"><statement><p>It depends on whether the group is commutative</p></statement><feedback><p>Inverses always work from both sides.</p></feedback></choice>
+</choices></exercise></reading-questions>
 </section>
 <section xml:id="sec-subgroups"><title>Subgroups and order</title>
 <definition xml:id="def-subgroup"><title>Subgroup, order of an element, cyclic group</title><statement><p>A subset <m>H</m> of a group <m>G</m> is a <term>subgroup</term> if it is itself a group with the same operation. The <term>order</term> of an element <m>a</m> is the smallest <m>k\ge1</m> such that combining <m>k</m> copies of <m>a</m> gives the identity. The elements obtained from <m>a</m> alone, <m>e,a,a*a,\dots</m> and their inverses, form a subgroup, the one <term>generated</term> by <m>a</m>. A group is <term>cyclic</term> if one element generates it.</p></statement></definition>
@@ -65,6 +80,11 @@
 <proposition xml:id="prop-order"><title>Orders on a clock</title><statement><p>In <m>(\mathbb Z_n,+)</m> the order of <m>a</m> is <m>n/\gcd(a,n)</m>.</p></statement>
 <proof><p><m>ka\equiv0</m> means that <m>n</m> divides <m>ka</m>. Let <m>g=\gcd(a,n)</m>. Then <m>n</m> divides <m>ka</m> exactly when <m>n/g</m> divides <m>k\cdot(a/g)</m>. Since <m>n/g</m> and <m>a/g</m> have no common factor, this means that <m>n/g</m> divides <m>k</m>. The smallest such <m>k</m> is <m>n/g</m>.</p></proof>
 </proposition>
+<figure xml:id="fig-app-clock"><caption>Interactive: start at 0 and keep adding <m>a</m> on a clock with <m>n</m> hours.</caption><interactive xml:id="fig-app-clock-app" iframe="interactive/clock.html" width="100%" aspect="620:520"><static><image source="figures/app-clock.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
+<paragraphs><title>Try this</title><p><ol><li><p>With <m>n=10</m>, find all steps <m>a</m> that visit every hour.</p></li>
+<li><p>With <m>n=12</m>, find a step that visits exactly 4 hours.</p></li>
+<li><p>Choose <m>n=11</m> or <m>n=13</m>. What is special about prime numbers?</p></li>
+</ol></p></paragraphs>
 <theorem xml:id="thm-lagrange"><title>Lagrange</title><statement><p>If <m>H</m> is a subgroup of a finite group <m>G</m>, then the order of <m>H</m> divides the order of <m>G</m>.</p></statement>
 <proof><p>For <m>a</m> in <m>G</m>, let <m>a*H</m> be the set of all <m>a*h</m> with <m>h</m> in <m>H</m>. Such a set is called a <term>coset</term>. By Proposition<nbsp/><xref ref="prop-unique" text="global"/> different <m>h</m> give different <m>a*h</m>, so every coset has as many elements as <m>H</m>. Every <m>a</m> lies in the coset <m>a*H</m>. Two cosets that share an element are equal: if <m>a*h=b*k</m>, then <m>a=b*k*h^{-1}</m>, so every <m>a*h'</m> lies in <m>b*H</m>, and the other way around. So <m>G</m> is cut into cosets of equal size <m>|H|</m>, and <m>|H|</m> divides <m>|G|</m>.</p></proof>
 </theorem>
@@ -73,6 +93,14 @@
 <hint><p>Lagrange.</p></hint>
 <solution><p>No, 4 does not divide 10. No, the only divisors of 7 are 1 and 7.</p></solution>
 </exercise>
+<reading-questions xml:id="quiz-sec-subgroups"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-subgroups-1"><statement><p>What is the order of 6 in <m>(\mathbb Z_{10},+)</m>?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>2</p></statement><feedback><p><m>6+6\equiv2</m>, not 0.</p></feedback></choice>
+<choice correct="yes"><statement><p>5</p></statement><feedback><p>Right: <m>10/\gcd(6,10)=5</m>.</p></feedback></choice>
+<choice correct="no"><statement><p>10</p></statement><feedback><p>6 visits only even hours.</p></feedback></choice>
+</choices></exercise>
+<exercise xml:id="quiz-sec-subgroups-2"><statement><p>A group has 15 elements. Which of these can be the order of a subgroup?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>4</p></statement><feedback><p>4 does not divide 15.</p></feedback></choice>
+<choice correct="yes"><statement><p>5</p></statement><feedback><p>Right, by Lagrange's theorem it is not excluded, since 5 divides 15.</p></feedback></choice>
+<choice correct="no"><statement><p>10</p></statement><feedback><p>10 does not divide 15.</p></feedback></choice>
+</choices></exercise></reading-questions>
 </section>
 <section xml:id="sec-iso"><title>When two groups are the same</title>
 <definition xml:id="def-iso"><title>Homomorphism and isomorphism</title><statement><p>Let <m>G</m> and <m>K</m> be groups with operations <m>*</m> and <m>\circ</m>. A map <m>f</m> from <m>G</m> to <m>K</m> is a <term>homomorphism</term> if <m>f(a*b)=f(a)\circ f(b)</m> for all <m>a,b</m> in <m>G</m>. If <m>f</m> also matches the elements of <m>G</m> and <m>K</m> one to one, it is an <term>isomorphism</term>, and the groups are <term>isomorphic</term>.</p></statement></definition>
@@ -80,12 +108,28 @@
 <theorem xml:id="thm-iso10"><title>The clock and the compass</title><statement><p>The map <m>f(k)=\z^k</m> is an isomorphism from <m>(\mathbb Z_{10},+)</m> to the group of tenth roots of unity with multiplication.</p></statement>
 <proof><p>First, <m>f</m> makes sense: if <m>k\equiv l\pmod{10}</m>, then <m>k=l+10m</m> and <m>\z^k=\z^l(\z^{10})^m=\z^l</m>. Next, <m>f(k+l)=\z^{k+l}=\z^k\z^l=f(k)f(l)</m>. Finally, the ten powers <m>\z^0,\dots,\z^9</m> are different and are all the tenth roots of unity (Theorem<nbsp/><xref ref="thm-roots" text="global"/>).</p></proof>
 </theorem>
+<figure xml:id="fig-app-iso"><caption>Interactive: the same calculation twice, by adding hours and by multiplying arrows.</caption><interactive xml:id="fig-app-iso-app" iframe="interactive/iso.html" width="100%" aspect="620:520"><static><image source="figures/app-iso.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
+<paragraphs><title>Try this</title><p><ol><li><p>Set <m>b=5</m>. What does multiplying by <m>\z^5</m> do to every arrow?</p></li>
+<li><p>For <m>a=3</m>, find the <m>b</m> that brings you to 0 on the clock. Where are you on the compass?</p></li>
+</ol></p></paragraphs>
 <p>This is why the paper can write digits in place of arrows. Turning by <m>36\dg</m> is adding 1. All questions about headings become arithmetic modulo 10.</p>
 <example xml:id="ex-log"><title>A famous homomorphism</title><p>The logarithm satisfies <m>\log(ab)=\log a+\log b</m>. It is an isomorphism from the positive real numbers with multiplication to all real numbers with addition. Slide rules were built on this fact.</p></example>
+<reading-questions xml:id="quiz-sec-iso"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-iso-1"><statement><p>Under the map <m>k\mapsto\z^k</m>, what corresponds to adding 5?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>Multiplying by 5</p></statement><feedback><p>The image of 5 is <m>\z^5</m>.</p></feedback></choice>
+<choice correct="yes"><statement><p>Multiplying by <m>-1</m></p></statement><feedback><p>Right, because <m>\z^5=-1</m>.</p></feedback></choice>
+<choice correct="no"><statement><p>Conjugation</p></statement><feedback><p>That corresponds to <m>k\mapsto-k</m>.</p></feedback></choice>
+</choices></exercise>
+<exercise xml:id="quiz-sec-iso-2"><statement><p>Two finite groups are isomorphic. What must be equal?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p>Their orders</p></statement><feedback><p>Right. The elements match one to one.</p></feedback></choice>
+<choice correct="no"><statement><p>Their elements</p></statement><feedback><p>The names may be different. Clocks and arrows are an example.</p></feedback></choice>
+</choices></exercise></reading-questions>
 </section>
 <section xml:id="sec-symmetry"><title>Symmetry and counting</title>
 <definition xml:id="def-symmetry"><title>Symmetry group</title><statement><p>A <term>symmetry</term> of a plane figure is a motion of the plane (a turn, a shift, a reflection, or a combination of these) that puts the figure back onto itself. The symmetries of a figure form a group: do one motion after the other. The symmetry group of a regular <m>n</m>-gon is the <term>dihedral group</term> <m>D_n</m>. It has <m>2n</m> elements, <m>n</m> turns and <m>n</m> reflections.</p></statement></definition>
 <figure xml:id="fig-dihedral"><caption>The ten elements of <m>D_5</m>. Top: five turns. Bottom: five reflections, each with its axis.</caption><image source="figures/38_dihedral" width="90%"><shortdescription>Ten labelled pentagons showing where each corner goes under the five rotations and five reflections.</shortdescription></image></figure>
+<figure xml:id="fig-app-symmetry"><caption>Interactive: turn and flip a labelled polygon.</caption><interactive xml:id="fig-app-symmetry-app" iframe="interactive/symmetry.html" width="100%" aspect="620:520"><static><image source="figures/app-symmetry.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
+<paragraphs><title>Try this</title><p><ol><li><p>Press <q>Show r, then m</q> and <q>Show m, then r</q>. The results differ, so <m>D_5</m> is not commutative.</p></li>
+<li><p>What do you get from m, r, m, r? Does it depend on the number of corners?</p></li>
+<li><p>How many times must you press <q>Turn</q> to get back? And <q>Flip</q>?</p></li>
+</ol></p></paragraphs>
 <example xml:id="ex-tile-sym"><title>Symmetries of the tiles</title><p>The decagon has the group <m>D_{10}</m>, with 20 elements. The bowtie and the bobbin each have four symmetries: do nothing, a half turn, and two reflections. Each has six sides, and the half turn swaps opposite sides. So a bowtie can be put on a given side in <m>6/2=3</m> different positions, and so can a bobbin. This is the number six in the main proof of the paper.</p></example>
 <p>Now we use symmetry to count. A group <m>G</m> <term>acts</term> on a set when each element of <m>G</m> moves the members of the set, the identity moves nothing, and doing <m>h</m> and then <m>g</m> is the same as doing <m>g*h</m>. The <term>orbit</term> of <m>x</m> is the set of all places where <m>x</m> can be moved. The <term>stabilizer</term> of <m>x</m> is the subgroup of elements that leave <m>x</m> where it is.</p>
 <theorem xml:id="thm-orbit"><title>Orbit and stabilizer</title><statement><p>If a finite group <m>G</m> acts on a set, then for every <m>x</m>
@@ -103,6 +147,14 @@
 <example xml:id="ex-necklace"><title>Necklaces</title><statement><p>How many different bracelets can be made from 6 beads, each black or white, if turning and flipping do not count as different?</p></statement>
 <solution><p><m>D_6</m> has 12 elements. A turn by <m>k</m> beads fixes <m>2^{\gcd(k,6)}</m> colorings, so the six turns fix <m>64+2+4+8+4+2=84</m>. Three reflections have an axis through two beads and fix <m>2^4=16</m> each. The other three pass between beads and fix <m>2^3=8</m> each. The average is <m>(84+48+24)/12=13</m>.</p></solution>
 </example>
+<reading-questions xml:id="quiz-sec-symmetry"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-symmetry-1"><statement><p>How many symmetries does a square have?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>4</p></statement><feedback><p>Those are the turns. There are reflections too.</p></feedback></choice>
+<choice correct="yes"><statement><p>8</p></statement><feedback><p>Right: 4 turns and 4 reflections.</p></feedback></choice>
+<choice correct="no"><statement><p>16</p></statement><feedback><p><m>D_n</m> has <m>2n</m> elements.</p></feedback></choice>
+</choices></exercise>
+<exercise xml:id="quiz-sec-symmetry-2"><statement><p>A ring of 10 decagons has no symmetry at all. How many gap codes name it?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>10</p></statement><feedback><p>You can also read in the other direction.</p></feedback></choice>
+<choice correct="yes"><statement><p>20</p></statement><feedback><p>Right: the orbit has <m>2\cdot10/1</m> members.</p></feedback></choice>
+<choice correct="no"><statement><p>1</p></statement><feedback><p>Different starting points give different codes.</p></feedback></choice>
+</choices></exercise></reading-questions>
 </section>
 <exercises xml:id="exercises-groups"><title>Exercises</title><introduction></introduction>
 <exercisegroup><title>Warm-up</title>

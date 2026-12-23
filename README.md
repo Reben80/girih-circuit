@@ -4,7 +4,9 @@ A self-study textbook that leads from high-school geometry to the paper *When sh
 
 **Read it online:** https://reben80.github.io/girih-study-guide/
 
-Seven foundation chapters (polygons, the golden ratio, vectors, complex numbers, groups, rings, tilings) come first, with definitions, proofs, examples, and problems with hints and solutions. Then the paper is explained section by section.
+Seven foundation chapters (polygons, the golden ratio, vectors, complex numbers, groups, rings, tilings) come first, with definitions, proofs, examples, and problems with hints and solutions. Then the paper is explained section by section. More than twenty figures are interactive, every section ends with a quick self-check, and a ring tester lets you try to fill a ring by hand.
+
+This book was written with the help of Claude, an AI model made by Anthropic.
 
 ## What is here
 
@@ -12,6 +14,8 @@ Seven foundation chapters (polygons, the golden ratio, vectors, complex numbers,
 | --- | --- |
 | `source/` | The text, one PreTeXt file per chapter |
 | `assets/figures/` | Figures, SVG for the website and PDF for print |
+| `assets/interactive/` | The interactive figures: plain HTML and JavaScript, no build step |
+| `assets/tester/` | The ring tester, with a local copy of [polygon-clipping](https://github.com/mfogel/polygon-clipping) (MIT) |
 | `assets/downloads/` | The PDF, and a zip with its LaTeX source and figures |
 | `scripts/` | Python that computes and draws every figure |
 | `publication/` | Settings for the website and the PDF |

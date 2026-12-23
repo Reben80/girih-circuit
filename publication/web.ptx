@@ -8,6 +8,7 @@
     <chunking level="2"/>
     <tableofcontents level="2"/>
     <exercise-divisional statement="yes" hint="yes" answer="yes" solution="yes"/>
+    <exercise-reading statement="yes" hint="yes" answer="yes" solution="yes"/>
   </common>
   <numbering>
     <divisions level="2"/>
@@ -16,8 +17,9 @@
     <equations level="1"/>
   </numbering>
   <html>
+    <baseurl href="https://reben80.github.io/girih-study-guide/"/>
     <css theme="denver"/>
-    <knowl theorem="no" proof="no" definition="no" example="no" example-solution="yes" remark="no" figure="no" exercise-inline="no" exercise-divisional="no"/>
+    <knowl theorem="no" proof="no" definition="no" example="no" example-solution="yes" remark="no" figure="no" exercise-inline="no" exercise-divisional="no" exercise-reading="no"/>
   </html>
   <latex print="no" sides="one"/>
 </publication>

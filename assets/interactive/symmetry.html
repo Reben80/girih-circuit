@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Symmetries of a polygon</title>
+<link rel="stylesheet" href="style.css">
+<script src="girih.js"></script>
+</head>
+<body>
+<svg id="s" role="img" aria-label="A labelled regular polygon"></svg>
+<div class="row"><label>corners <input type="range" id="n" min="3" max="8" value="5"><output id="no"></output></label><button id="r">Turn (r)</button><button id="f">Flip (m)</button><button id="z">Start again</button></div>
+<div class="row"><button id="c1">Show r, then m</button><button id="c2">Show m, then r</button></div>
+<p class="msg out" id="m1"></p>
+<p class="msg out" id="m2"></p>
+<script>
+const st = new Stage($('s'), -2.2, 2.2, -1.4, 1.4);
+let pos, hist, n; // pos[i] = place where corner i is now
+function start() { n = +$('n').value; $('no').textContent = n; pos = [...Array(n).keys()]; hist = []; draw(); }
+function act(c) { pos = pos.map(p => c === 'r' ? mod(p + 1, n) : mod(-p, n)); hist.push(c); draw(); }
+function draw() {
+  st.clear();
+  const at = (k, r = 1) => [-r * Math.sin(2 * Math.PI * k / n), r * Math.cos(2 * Math.PI * k / n)];
+  const flipped = mod(pos[1] - pos[0], n) !== 1;
+  st.line([0, -1.35], [0, 1.35], 'var(--red)', 0.3, { 'stroke-dasharray': `${2 * st.unit}` });
+  st.poly([...Array(n).keys()].map(k => at(k)), flipped ? '#fdebcb' : 'var(--dec)');
+  pos.forEach((p, i) => { st.text(at(p, 0.78), 'ABCDEFGH'[i], 5, i === 0 ? 'var(--red)' : 'var(--ink)', { 'font-weight': 'bold' }); st.text(at(p, 1.13), i === 0 ? '●' : '', 2, 'var(--red)'); });
+  const k = pos[0], name = flipped ? (k ? `a reflection: m, then ${k} turn${k > 1 ? 's' : ''}` : 'the reflection m') : k ? `a turn by ${num(360 * k / n, 360 * k % n ? 1 : 0)}°` : 'the identity';
+  $('m1').innerHTML = `You did: <b>${hist.length ? hist.join(', then ') : 'nothing'}</b>`;
+  $('m2').innerHTML = `The result is <b>${name}</b>. The group has ${2 * n} elements.`;
+}
+$('r').onclick = () => act('r'); $('f').onclick = () => act('m'); $('z').onclick = start; $('n').oninput = start;
+$('c1').onclick = () => { start(); act('r'); act('m'); }; $('c2').onclick = () => { start(); act('m'); act('r'); };
+start();
+</script>
+</body>
+</html>

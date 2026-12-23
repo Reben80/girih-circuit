@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add and conjugate complex numbers</title>
+<link rel="stylesheet" href="style.css">
+<script src="girih.js"></script>
+</head>
+<body>
+<svg id="s" role="group" aria-label="Complex plane with z and w that can be dragged"></svg>
+<div class="row"><button id="b1">Sum</button><button id="b2">Conjugates</button><button id="b3">z times its conjugate</button></div>
+<p class="msg out" id="m1"></p>
+<p class="msg out" id="m2"></p>
+<script>
+const st = new Stage($('s'), -4.4, 4.4, -3.1, 3.1);
+let z = [1.8, 0.7], w = [-0.6, 1.4], mode = 1;
+const cx = a => num(a[0]) + (a[1] < -0.005 ? ' − ' : ' + ') + num(Math.abs(a[1])) + 'i', bar = t => `<span style="text-decoration:overline">${t}</span>`;
+const keep = (q, r) => { const l = Math.hypot(...q); return l > r ? [q[0] * r / l, q[1] * r / l] : q; };
+function draw() {
+  st.clear(); st.axes(6);
+  for (let k = -4; k <= 4; k++) if (k) { st.text([k, -0.24], k, 2.6, 'var(--mut)'); if (Math.abs(k) < 4 && k > -3 && k < 3) st.text([-0.24, k], (k === 1 ? '' : k === -1 ? '−' : k < 0 ? '−' + -k : k) + 'i', 2.6, 'var(--mut)'); }
+  const sum = add(z, w), c = q => [q[0], -q[1]], sq = z[0] ** 2 + z[1] ** 2;
+  if (mode === 1) {
+    st.poly([[0, 0], z, sum, w], '#f3f8fc', 'var(--line)', 0.3, { 'stroke-dasharray': st.unit });
+    st.arrow([0, 0], sum, 'var(--red)', 0.6); st.text(add(sum, [0.2, 0.25]), 'z + w', 4, 'var(--red)');
+    $('m1').innerHTML = `z = ${cx(z)}, &nbsp; w = ${cx(w)}`; $('m2').innerHTML = `z + w = <b>${cx(sum)}</b>. The arrows are placed head to tail.`;
+  } else if (mode === 2) {
+    [[z, 'var(--blue)', 'z'], [w, '#8a5a0b', 'w']].forEach(([q, col, n]) => { st.line(q, c(q), 'var(--mut)', 0.25, { 'stroke-dasharray': st.unit }); st.arrow([0, 0], c(q), col, 0.35); st.text(add(c(q), [0.35, -0.12]), n + '̅', 4.2, col); });
+    $('m1').innerHTML = `${bar('z')} = ${cx(c(z))}, &nbsp; ${bar('w')} = ${cx(c(w))}`; $('m2').innerHTML = `${bar('z + w')} = <b>${cx(c(sum))}</b> = ${bar('z')} + ${bar('w')}. The conjugate is the mirror image in the horizontal axis.`;
+  } else {
+    st.arrow([0, 0], c(z), 'var(--blue)', 0.35); st.text(add(c(z), [0.35, -0.12]), 'z̅', 4.2, 'var(--blue)');
+    st.line([0, 0], [Math.min(sq, 4.35), 0], 'var(--red)', 0.8); if (sq < 4.3) { st.dot([sq, 0], 'var(--red)', 1.4); st.text([sq, 0.28], 'z z̅', 4, 'var(--red)'); }
+    $('m1').innerHTML = `z ${bar('z')} = ${num(z[0])}² + ${num(z[1])}² = <b>${num(sq)}</b>`; $('m2').innerHTML = `It is always real and never negative, and |z| = √${num(sq)} = <b>${num(Math.sqrt(sq))}</b>.`;
+  }
+  st.arrow([0, 0], z, 'var(--blue)', 0.6); st.handle(z, 'var(--blue)', 'z', q => { z = keep(q, 2.1); draw(); }); st.text(add(z, [0.32, 0.1]), 'z', 4.2, 'var(--blue)');
+  if (mode < 3) { st.arrow([0, 0], w, '#b9770e', 0.6); st.handle(w, '#b9770e', 'w', q => { w = keep(q, 2.1); draw(); }); st.text(add(w, [-0.32, 0.1]), 'w', 4.2, '#8a5a0b'); }
+  [1, 2, 3].forEach(i => $('b' + i).setAttribute('aria-pressed', mode === i));
+}
+[1, 2, 3].forEach(i => $('b' + i).onclick = () => { mode = i; draw(); });
+draw();
+</script>
+</body>
+</html>

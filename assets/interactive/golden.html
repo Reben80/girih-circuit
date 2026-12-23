@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden integers</title>
+<link rel="stylesheet" href="style.css">
+<script src="girih.js"></script>
+</head>
+<body>
+<svg id="s" role="img" aria-label="The lattice of golden integers with one point selected"></svg>
+<div class="row"><label>p <input type="range" id="p" min="-13" max="13" value="5"><output id="po"></output></label><label>q <input type="range" id="q" min="-13" max="13" value="-3"><output id="qo"></output></label></div>
+<p class="msg out" id="m1"></p>
+<p class="msg out" id="m2"></p>
+<p class="msg out" id="m3"></p>
+<script>
+const st = new Stage($('s'), -13, 13, -7, 7);
+function draw() {
+  const p = +$('p').value, q = +$('q').value, x = p + q * TAU, y = p + q * (1 - TAU), N = p * p + p * q - q * q, A = 2 * p + q;
+  $('po').textContent = num(p, 0); $('qo').textContent = num(q, 0); st.clear(); st.axes(40);
+  for (let a = -30; a <= 30; a++) for (let b = -20; b <= 20; b++) { const u = a + b * TAU, v = a + b * (1 - TAU); if (Math.abs(u) < 13 && Math.abs(v) < 7) st.dot([u, v], 'var(--blue)', 0.5, { opacity: 0.6 }); }
+  st.text([11, 0.6], 'number x', 2.6, 'var(--mut)'); st.text([2.6, 6.4], "conjugate x′", 2.6, 'var(--mut)');
+  const cx = Math.max(-12.6, Math.min(12.6, x)), cy = Math.max(-6.7, Math.min(6.7, y)), inside = cx === x && cy === y;
+  st.line([cx, 0], [cx, cy], 'var(--red)', 0.25); st.line([0, cy], [cx, cy], 'var(--red)', 0.25, { 'stroke-dasharray': st.unit });
+  st.dot([cx, cy], 'var(--red)', 1.3); st.dot([cx, 0], 'var(--red)', 0.8);
+  $('m1').innerHTML = `x = <b>${golden(p, q)}</b> ≈ ${num(x, 3)}, &nbsp; conjugate x′ ≈ ${num(y, 3)}${inside ? '' : ' (outside the picture)'}`;
+  $('m2').innerHTML = `Norm: p² + pq − q² = <b>${num(N, 0)}</b>${Math.abs(N) === 1 ? ' <span class="ok">so x is a unit, a power of τ up to sign.</span>' : ''}`;
+  let t;
+  if (!p && !q) t = 'x is zero.';
+  else if (A * q >= 0) t = `2x = ${num(A, 0)} ${q < 0 ? '−' : '+'} ${Math.abs(q)}√5. Both parts have the same sign, so x is ${x > 0 ? 'positive' : 'negative'}.`;
+  else t = `2x = ${num(A, 0)} ${q < 0 ? '−' : '+'} ${Math.abs(q)}√5. Compare ${A * A} and ${5 * q * q}: ${A * A > 5 * q * q ? 'the first' : 'the second'} part wins, so x is ${x > 0 ? 'positive' : 'negative'}.`;
+  $('m3').textContent = t;
+}
+$('p').oninput = $('q').oninput = draw; draw();
+</script>
+</body>
+</html>

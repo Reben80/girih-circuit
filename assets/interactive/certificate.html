@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replay a certificate</title>
+<link rel="stylesheet" href="style.css">
+<script src="girih.js"></script>
+</head>
+<body>
+<div class="row"><label style="max-width:100%; min-width:0">ring <select id="r" style="min-width:0"><option value="0">121243121243 (12 decagons, 9 nodes)</option><option value="1">1113431212415 (13 decagons, 6 nodes)</option></select></label><button id="back">Back one step</button></div>
+<svg id="s" role="img" aria-label="Part of the ring with the tiles placed so far and the side being examined"></svg>
+<p class="msg" id="m1"></p>
+<div class="row" id="b"></div>
+<p class="msg out" id="m2"></p>
+<script>
+const CERTS = [
+  ['121243121243', { '': 11, 1: 38, 2: 37, 3: 32, 4: 39, 5: 29, 12: 40, 14: 40, 23: 31 }],
+  ['1113431212415', { '': 8, 4: 8, 40: 30, 41: 40, 413: 27, 44: 28 }]];
+const st = new Stage($('s'), -5, 5, -5, 5);
+let code, rows, R, n, base, path, seen, win;
+/* The list of void sides in the order of the paper: [start point, direction]. */
+function sides(g, j) {
+  const e = []; let z = R.connectors[0].pts[4];
+  j.forEach((d, i) => [d, ...[...Array(g[(i + 1) % n]).keys()].map(r => mod(d + 1 - r, 10))].forEach(k => { e.push([z, k]); z = add(z, dir(k)); }));
+  return e;
+}
+/* Place a tile: matched sides leave the list, the others join it reversed. */
+function place(list, t) {
+  const l = [...list], extra = [];
+  t.dirs.forEach((d, i) => {
+    const a = t.pts[i], b = t.pts[(i + 1) % 6], k = l.findIndex(e => e[1] === d && Math.hypot(e[0][0] - a[0], e[0][1] - a[1]) < 1e-6);
+    k >= 0 ? l.splice(k, 1) : extra.push([b, mod(d + 5, 10)]);
+  });
+  return l.concat(extra);
+}
+function state(p) {
+  let list = base; const tiles = [];
+  for (let i = 0; i < p.length; i++) { const e = list[rows[p.slice(0, i)]], t = tile(+p[i], e[1], e[0]); tiles.push(t); list = place(list, t); }
+  const e = list[rows[p]], pieces = [...R.decagons, ...R.connectors, ...tiles];
+  const hit = [0, 1, 2, 3, 4, 5].map(o => pieces.findIndex(q => overlap(tile(o, e[1], e[0]), q) > 1e-6));
+  return { tiles, e, hit };
+}
+const name = i => i < n ? 'decagon ' + i : i < 2 * n ? `the connector after decagon ${i - n}` : `placed tile ${i - 2 * n + 1}`;
+function done(p) { return seen.has(p) && state(p).hit.every((h, o) => h >= 0 || done(p + o)); }
+function load(i) {
+  [code, rows] = CERTS[i]; const g = [...code].map(Number), j = headings(g); n = g.length; R = ring(j); base = sides(g, j); path = ''; seen = new Set();
+  const pts = Object.keys(rows).map(p => { const s = state(p); return [s.e[0], ...s.tiles.flatMap(t => t.pts)]; }); win = bounds(pts, 2.2);
+  draw();
+}
+function draw() {
+  seen.add(path); st.clear(); st.view(...win);
+  const { tiles, e, hit } = state(path);
+  st.poly(base.map(e => e[0]), 'var(--void)', 'none');
+  R.decagons.forEach((t, i) => { st.piece(t); st.text(R.centers[i], i, 4); }); R.connectors.forEach(t => st.poly(t.pts, 'var(--con)', 'var(--ink)', 0.25));
+  tiles.forEach((t, i) => { st.piece(t); const c = t.pts.reduce((a, b) => add(a, b)).map(v => v / 6); st.text(c, i + 1, 3.6, 'var(--ink)', { 'font-weight': 'bold' }); });
+  st.line(e[0], add(e[0], dir(e[1])), 'var(--red)', 1.3);
+  $('b').replaceChildren(); const dead = hit.every(h => h >= 0);
+  hit.forEach((h, o) => {
+    const b = document.createElement('button'), kind = (o < 3 ? 'bowtie ' : 'bobbin ') + (o % 3 + 1);
+    b.className = h >= 0 ? 'bad' : done(path + o) ? '' : 'good'; b.textContent = h >= 0 ? kind + ': blocked' : done(path + o) ? kind + ': finished' : kind + ': fits';
+    b.onpointerenter = b.onfocus = () => { st.svg.querySelector('.ghost')?.remove(); const t = tile(o, e[1], e[0]); st.poly(t.pts, h >= 0 ? 'rgba(200,36,43,.35)' : 'rgba(28,122,58,.35)', h >= 0 ? 'var(--red)' : 'var(--green)', 0.5, { class: 'ghost' }); if (h >= 0) $('m2').textContent = `Option ${o} (${kind}) overlaps ${name(h)}.`; };
+    b.onpointerleave = b.onblur = () => { st.svg.querySelector('.ghost')?.remove(); status(); };
+    b.onclick = () => { if (h < 0) { path += o; draw(); } };
+    $('b').append(b);
+  });
+  $('back').disabled = !path;
+  $('m1').innerHTML = `${path ? 'Path ' + path : 'Root'}: look at the red side.` + (dead ? ' <span class="no">All six tiles are blocked. This is a dead end, so go back.</span>' : ' Try every tile that fits.');
+  function status() { const total = Object.keys(rows).length; if (done('')) verdict($('m2'), true, `All ${total} positions checked, and every branch is a dead end. You have proved that this ring cannot be filled.`); else { $('m2').className = 'msg out'; $('m2').textContent = `Positions visited: ${seen.size} of ${total}.`; } }
+  status();
+}
+$('back').onclick = () => { path = path.slice(0, -1); draw(); }; $('r').onchange = e => load(+e.target.value);
+load(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The clock and the compass</title>
+<link rel="stylesheet" href="style.css">
+<script src="girih.js"></script>
+</head>
+<body>
+<svg id="s" role="img" aria-label="Left a ten-hour clock, right the ten unit arrows, both showing the same calculation"></svg>
+<div class="row"><label>a <input type="range" id="a" min="0" max="9" value="4"><output id="ao"></output></label><label>b <input type="range" id="b" min="0" max="9" value="8"><output id="bo"></output></label></div>
+<p class="msg out" id="m1"></p>
+<p class="msg out" id="m2"></p>
+<script>
+const st = new Stage($('s'), -2.6, 2.6, -1.6, 1.45), L = [-1.35, 0], R = [1.35, 0];
+const sup = k => String(k).split('').map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('');
+function draw() {
+  const a = +$('a').value, b = +$('b').value, c = (a + b) % 10; $('ao').textContent = a; $('bo').textContent = b; st.clear();
+  for (const O of [L, R]) {
+    const at = (k, r = 1) => add(O, dir(k), r);
+    st.dot(O, '#f7fafc', 100 / 5.2, { stroke: 'var(--line)', 'stroke-width': 0.3 * st.unit });
+    // the turn by b steps, from a to a + b
+    for (let i = 0; i < b * 4; i++) st.line(at(a + i / 4, 0.5), at(a + (i + 1) / 4, 0.5), 'var(--bow)', 1);
+    if (O === R) { st.arrow(O, at(a, 0.8), 'var(--blue)', 0.6); if (b) st.arrow(O, at(c, 0.8), 'var(--red)', 0.6); }
+    for (let k = 0; k < 10; k++) { st.dot(at(k), k === c ? '#f3a6a6' : k === a ? '#9cc7ee' : 'var(--dec)', 2.8, { stroke: 'var(--ink)', 'stroke-width': 0.2 * st.unit }); st.text(at(k), O === L ? k : k === 0 ? '1' : 'ζ' + (k > 1 ? sup(k) : ''), 2.8); }
+  }
+  st.text([L[0], -1.42], 'add', 3.4); st.text([R[0], -1.42], 'multiply', 3.4);
+  $('m1').innerHTML = `Clock: ${a} + ${b} = ${a + b}` + (a + b > 9 ? ` ≡ <b>${c}</b> (mod 10)` : '');
+  $('m2').innerHTML = `Arrows: ζ<sup>${a}</sup> · ζ<sup>${b}</sup> = ζ<sup>${a + b}</sup>` + (a + b > 9 ? ` = <b>ζ<sup>${c}</sup></b>, because ζ<sup>10</sup> = 1` : '');
+}
+$('a').oninput = $('b').oninput = draw; draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiling by L-trominoes</title>
+<link rel="stylesheet" href="style.css">
+<script src="girih.js"></script>
+</head>
+<body>
+<svg id="s" role="group" aria-label="A board with one square removed, tiled by L-trominoes"></svg>
+<div class="row"><label>size <input type="range" id="k" min="1" max="5" value="3"><output id="ko"></output></label><label>steps <input type="range" id="d" min="0" max="3" value="3"><output id="do"></output></label></div>
+<p class="msg out" id="m1"></p>
+<script>
+const st = new Stage($('s'), 0, 1, 0, 1), col = ['#cfe4f7', '#f9cf8f', '#a9ded5', '#f3b0b0', '#dfe7ee']; let h = [5, 6];
+function solve(x, y, n, hole, depth, out) {
+  if (n === 1) return; const m = n / 2, mid = [[x + m - 1, y + m - 1], [x + m, y + m - 1], [x + m - 1, y + m], [x + m, y + m]], q = [[x, y], [x + m, y], [x, y + m], [x + m, y + m]];
+  const k = q.findIndex(([a, b]) => hole[0] >= a && hole[0] < a + m && hole[1] >= b && hole[1] < b + m);
+  out.push({ depth, cells: mid.filter((_, i) => i !== k), hole: mid[k] });
+  q.forEach(([a, b], i) => solve(a, b, m, i === k ? hole : mid[i], depth + 1, out));
+}
+function draw() {
+  const k = +$('k').value, n = 2 ** k; $('d').max = k; const d = +$('d').value; $('ko').textContent = `${n} × ${n}`; $('do').textContent = d; h = h.map(v => v % n);
+  st.clear(); st.view(-0.1, n + 0.1, -0.1, n + 0.1);
+  for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) { const r = st.poly([[x, y], [x + 1, y], [x + 1, y + 1], [x, y + 1]], x === h[0] && y === h[1] ? 'var(--ink)' : '#fbfcfd', 'var(--line)', 0.15, { class: 'click' }); r.onclick = () => { h = [x, y]; draw(); }; }
+  const out = []; solve(0, 0, n, h, 0, out);
+  out.filter(t => t.depth < d).forEach(({ cells, hole }) => {
+    // outline of the L: walk around the 2x2 block and cut out the missing square
+    const cx = Math.max(...cells.map(c => c[0])), cy = Math.max(...cells.map(c => c[1])), sx = hole[0] < cx ? -1 : 1, sy = hole[1] < cy ? -1 : 1, P = (a, b) => [cx + a * sx, cy + b * sy];
+    st.poly([P(-1, -1), P(1, -1), P(1, 0), P(0, 0), P(0, 1), P(-1, 1)], col[(cx * 3 + cy * 5) % 5], 'var(--ink)', Math.max(0.15, 0.5 - 0.06 * k), { 'pointer-events': 'none' });
+  });
+  if (d < k) { const w = n / 2 ** d; for (let i = 0; i <= n; i += w) { st.line([i, 0], [i, n], 'var(--red)', 0.35, { 'pointer-events': 'none' }); st.line([0, i], [n, i], 'var(--red)', 0.35, { 'pointer-events': 'none' }); } }
+  $('m1').innerHTML = d < k ? `After ${d} step${d === 1 ? '' : 's'}: every red board has exactly one square missing or covered.` : `Finished: <b>${(n * n - 1) / 3}</b> trominoes cover ${n * n - 1} squares. Click any square to remove it instead.`;
+}
+$('k').oninput = () => { $('d').max = $('k').value; $('d').value = $('k').value; draw(); }; $('d').oninput = draw; draw();
+</script>
+</body>
+</html>

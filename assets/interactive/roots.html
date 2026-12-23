@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roots of unity and their sum</title>
+<link rel="stylesheet" href="style.css">
+<script src="girih.js"></script>
+</head>
+<body>
+<svg id="s" role="img" aria-label="Roots of unity on the unit circle, and the same arrows placed head to tail"></svg>
+<div class="row"><label>n <input type="range" id="n" min="2" max="16" value="10"><output id="no"></output></label><label>arrows added <input type="range" id="m" min="0" max="10" value="4"><output id="mo"></output></label></div>
+<p class="msg out" id="m1"></p>
+<script>
+const st = new Stage($('s'), -1.5, 4.2, -1.45, 1.45);
+function draw() {
+  const n = +$('n').value; $('m').max = n; const m = +$('m').value;
+  $('no').textContent = n; $('mo').textContent = m;
+  st.clear();
+  const r = k => [Math.cos(2 * Math.PI * k / n), Math.sin(2 * Math.PI * k / n)];
+  st.poly([...Array(n).keys()].map(r), 'none', 'var(--line)', 0.25);
+  for (let k = 0; k < n; k++) {
+    const on = k < m;
+    st.arrow([0, 0], r(k), on ? 'var(--blue)' : 'var(--line)', on ? 0.45 : 0.25);
+    st.dot(r(k), gcd(k, n) === 1 ? 'var(--red)' : 'var(--ink)', 0.8);
+    st.text([1.2 * r(k)[0], 1.2 * r(k)[1]], k, 2.7);
+  }
+  // the chain of all n arrows is a regular n-gon with side 1; scale it to fit
+  const R = 0.5 / Math.sin(Math.PI / n), f = Math.min(1, 1.2 / R), c = [2.85, -R * f * Math.cos(Math.PI / n)];
+  let p = [c[0] - f / 2, c[1]], full = p; const first = p;
+  for (let k = 0; k < n; k++) { const q = add(full, r(k), f); st.line(full, q, 'var(--line)', 0.25); full = q; }
+  for (let k = 0; k < m; k++) { const q = add(p, r(k), f); st.arrow(p, q, 'var(--blue)', 0.5); p = q; }
+  const s = add(p, first, -1).map(x => x / f), l = Math.hypot(...s);
+  if (l > 1e-9) st.arrow(first, p, 'var(--red)', 0.7);
+  st.dot(first, 'var(--ink)', 0.9);
+  if (m && l < 1e-9) verdict($('m1'), true, `All ${n} roots added: the walk closes, and the sum is 0.`);
+  else { $('m1').className = 'msg out'; $('m1').innerHTML = `Sum of the first ${m} roots: length <b>${num(l)}</b> (red arrow). Red points are primitive roots.`; }
+}
+$('n').oninput = () => { $('m').max = $('n').value; draw(); };
+$('m').oninput = draw; draw();
+</script>
+</body>
+</html>

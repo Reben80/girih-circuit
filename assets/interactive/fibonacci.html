@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fibonacci squares</title>
+<link rel="stylesheet" href="style.css">
+<script src="girih.js"></script>
+</head>
+<body>
+<svg id="s" role="img" aria-label="A rectangle built from squares with Fibonacci sides, with a quarter circle in each square"></svg>
+<div class="row"><label>squares <input type="range" id="n" min="1" max="14" value="6"><output id="no"></output></label><label><input type="checkbox" id="c" checked> spiral</label></div>
+<p class="msg out" id="m1"></p>
+<script>
+const st = new Stage($('s'), 0, 1, 0, 1), col = ['#cfe4f7', '#f9cf8f', '#a9ded5', '#f3b0b0', '#dfe7ee'];
+function draw() {
+  const n = +$('n').value; $('no').textContent = n;
+  const F = [1, 1]; while (F.length < n + 1) F.push(F[F.length - 1] + F[F.length - 2]);
+  // grow the rectangle [x0, x1] x [y0, y1]: right, up, left, down, ...
+  let x0 = 0, x1 = 1, y0 = 0, y1 = 1; const sq = [[0, 0, 1, 3]];
+  for (let i = 1; i < n; i++) {
+    const f = F[i], d = (i - 1) % 4;
+    if (d === 0) { sq.push([x1, y0, f, 0]); x1 += f; } else if (d === 1) { sq.push([x0, y1, f, 1]); y1 += f; }
+    else if (d === 2) { sq.push([x0 - f, y0, f, 2]); x0 -= f; } else { sq.push([x0, y0 - f, f, 3]); y0 -= f; }
+  }
+  st.clear(); const p = 0.03 * Math.max(x1 - x0, y1 - y0); st.view(x0 - p, x1 + p, y0 - p, y1 + p);
+  sq.forEach(([x, y, f, d], i) => {
+    st.poly([[x, y], [x + f, y], [x + f, y + f], [x, y + f]], col[i % 5], 'var(--ink)', 0.2);
+    st.text([x + f / 2, y + f / 2], F[i], Math.min(8, f / st.unit * 0.4));
+    if (!$('c').checked) return;
+    const q = [[[x, y], [x + f, y + f]], [[x + f, y], [x, y + f]], [[x + f, y + f], [x, y]], [[x, y + f], [x + f, y]]][d];
+    st.el('path', { d: `M ${q[0][0]} ${-q[0][1]} A ${f} ${f} 0 0 0 ${q[1][0]} ${-q[1][1]}`, fill: 'none', stroke: 'var(--red)', 'stroke-width': 0.6 * st.unit });
+  });
+  const a = Math.max(x1 - x0, y1 - y0), b = Math.min(x1 - x0, y1 - y0);
+  $('m1').innerHTML = `Sides ${a} and ${b}: ratio <b>${num(a / b, 5)}</b>. The golden ratio is ${num(TAU, 5)}, so the difference is ${num(a / b - TAU, 5)}.`;
+}
+$('n').oninput = $('c').onchange = draw; draw();
+</script>
+</body>
+</html>

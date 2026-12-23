@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The mutilated chessboard</title>
+<link rel="stylesheet" href="style.css">
+<script src="girih.js"></script>
+</head>
+<body>
+<svg id="s" role="group" aria-label="A chessboard without two opposite corners"></svg>
+<div class="row"><button id="undo">Undo</button><button id="clear">Clear</button><button id="corners" aria-pressed="false">Put the corners back</button></div>
+<p class="msg out" id="m1"></p>
+<p class="msg" id="m2"></p>
+<script>
+const st = new Stage($('s'), -0.2, 8.2, -0.2, 8.2);
+let D = [], first = null, full = false;
+const key = c => c[0] + ',' + c[1], gone = c => !full && (key(c) === '0,0' || key(c) === '7,7');
+function click(c) {
+  const i = D.findIndex(d => d.some(e => key(e) === key(c)));
+  if (i >= 0) { D.splice(i, 1); first = null; }
+  else if (first && Math.abs(first[0] - c[0]) + Math.abs(first[1] - c[1]) === 1) { D.push([first, c]); first = null; }
+  else first = first && key(first) === key(c) ? null : c;
+  draw();
+}
+function draw() {
+  st.clear();
+  const used = new Set(D.flat().map(key)); let dark = 0, light = 0;
+  for (let x = 0; x < 8; x++) for (let y = 0; y < 8; y++) {
+    const c = [x, y]; if (gone(c)) continue;
+    const isDark = (x + y) % 2 === 0; if (!used.has(key(c))) isDark ? dark++ : light++;
+    const r = st.el('rect', { x, y: -y - 1, width: 1, height: 1, fill: first && key(first) === key(c) ? 'var(--bob)' : isDark ? '#8fb3d1' : '#f3f8fc', stroke: 'var(--mut)', 'stroke-width': 0.02, class: 'click', tabindex: 0, role: 'button', 'aria-label': `column ${x + 1}, row ${y + 1}` });
+    r.dataset.c = key(c); r.onclick = () => click(c);
+    r.onkeydown = e => {
+      const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+      if (d) { e.preventDefault(); st.svg.querySelector(`[data-c="${key(add(c, d))}"]`)?.focus(); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); click(c); st.svg.querySelector(`[data-c="${key(c)}"]`).focus(); }
+    };
+  }
+  D.forEach(([a, b]) => st.el('rect', { x: Math.min(a[0], b[0]) + 0.1, y: -Math.max(a[1], b[1]) - 0.9, width: Math.abs(a[0] - b[0]) + 0.8, height: Math.abs(a[1] - b[1]) + 0.8, rx: 0.12, fill: 'var(--bow)', stroke: 'var(--ink)', 'stroke-width': 0.04, opacity: 0.88, 'pointer-events': 'none' }));
+  $('m1').innerHTML = `Dominoes: <b>${D.length}</b>. Still open: <b>${dark}</b> dark and <b>${light}</b> light squares.`;
+  $('m2').className = 'msg' + (dark + light === 0 ? ' ok' : '');
+  $('m2').textContent = dark + light === 0 ? 'Done! The whole board is covered.' : D.length === 0 ? 'Click two neighboring squares to place a domino. Click a domino to remove it.' : dark !== light ? `Each domino takes one of each color, so ${Math.abs(dark - light)} squares will always be left over.` : 'The colors are balanced, so counting does not rule out a covering.';
+}
+$('undo').onclick = () => { first = null; D.pop(); draw(); }; $('clear').onclick = () => { D = []; first = null; draw(); };
+$('corners').onclick = e => { full = !full; D = full ? D : D.filter(d => !d.some(gone)); first = null; e.target.setAttribute('aria-pressed', full); draw(); };
+draw();
+</script>
+</body>
+</html>

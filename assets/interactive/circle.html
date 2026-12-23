@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sine and cosine on the unit circle</title>
+<link rel="stylesheet" href="style.css">
+<script src="girih.js"></script>
+</head>
+<body>
+<svg id="s" role="img" aria-label="Unit circle with an arrow at the chosen angle"></svg>
+<div class="row"><label>angle <input type="range" id="a" min="0" max="360" value="36"><output id="ao"></output></label><span id="b" class="row"></span></div>
+<p class="msg out" id="m1"></p>
+<p class="msg out" id="m2"></p>
+<script>
+const st = new Stage($('s'), -2, 2, -1.3, 1.3), CO = ['1', 'τ/2', '(τ − 1)/2', '−(τ − 1)/2', '−τ/2', '−1', '−τ/2', '−(τ − 1)/2', '(τ − 1)/2', 'τ/2'], SI = ['0', 's', 'τs', 'τs', 's', '0', '−s', '−τs', '−τs', '−s'];
+[36, 72, 108, 144].forEach(d => { const b = document.createElement('button'); b.textContent = d + '°'; b.onclick = () => { $('a').value = d; draw(); }; $('b').append(b); });
+function draw() {
+  const d = +$('a').value, t = d * Math.PI / 180, x = Math.cos(t), y = Math.sin(t); $('ao').textContent = d + '°';
+  st.clear(); st.axes(3); st.dot([0, 0], 'none', 25, { stroke: 'var(--con)', 'stroke-width': 0.3 * st.unit });
+  for (let k = 0; k < 10; k++) st.dot(dir(k), 'var(--line)', 0.7);
+  st.line([0, 0], [x, 0], 'var(--red)', 0.9); st.line([x, 0], [x, y], 'var(--blue)', 0.9); st.arrow([0, 0], [x, y], 'var(--ink)', 0.6);
+  const n = Math.max(1, Math.round(d / 4)), arc = [...Array(n + 1).keys()].map(i => [0.22 * Math.cos(t * i / n), 0.22 * Math.sin(t * i / n)]);
+  for (let i = 0; i < n; i++) st.line(arc[i], arc[i + 1], 'var(--mut)', 0.4);
+  st.text([x / 2, y >= 0 ? -0.11 : 0.11], 'cos', 3.6, 'var(--red)'); st.text([x + (x >= 0 ? 0.17 : -0.17), y / 2], 'sin', 3.6, 'var(--blue)');
+  const e = d % 36 === 0, k = d / 36 % 10;
+  $('m1').innerHTML = `cos ${d}° = <b>${num(x, 4)}</b>${e ? ', exactly ' + CO[k] : ''}`; $('m2').innerHTML = `sin ${d}° = <b>${num(y, 4)}</b>${e ? ', exactly ' + SI[k] : ''}` + (e ? '' : '. Multiples of 36° have exact values.');
+}
+$('a').oninput = draw; draw();
+</script>
+</body>
+</html>

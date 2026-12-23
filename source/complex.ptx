@@ -23,10 +23,22 @@
 </ol></p></statement>
 <proof><p>For the first rule, <m>(x+iy)(x-iy)=x^2-i^2y^2=x^2+y^2</m>. The second rule is checked by multiplying out both sides. For the third, <m>|zw|^2=zw\,\overline{zw}=z\bar z\,w\bar w=|z|^2|w|^2</m>. For the fourth, multiply <m>\bar z/|z|^2</m> by <m>z</m> and use the first rule.</p></proof>
 </proposition>
+<figure xml:id="fig-app-plane"><caption>Interactive: adding, conjugating, and a number times its conjugate.</caption><interactive xml:id="fig-app-plane-app" iframe="interactive/plane.html" width="100%" aspect="620:520"><static><image source="figures/app-plane.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
+<paragraphs><title>Try this</title><p><ol><li><p>Drag <m>w</m> until <m>z+w</m> is a real number. What do <m>z</m> and <m>w</m> have in common?</p></li>
+<li><p>Press <q><m>z</m> times its conjugate</q>, and drag <m>z</m> on a circle around 0. What stays the same?</p></li>
+</ol></p></paragraphs>
 <example xml:id="ex-cdiv"><title>Division</title><statement><p>Write <m>\dfrac{3+i}{1+2i}</m> in the form <m>x+iy</m>.</p></statement>
 <solution><p>Multiply top and bottom by the conjugate <m>1-2i</m>: <m>\dfrac{(3+i)(1-2i)}{5}=\dfrac{3-6i+i+2}{5}=1-i</m>.</p></solution>
 </example>
 <historical><title>Why anyone believed in them</title><p>In the sixteenth century Italian mathematicians found a formula for cubic equations. For <m>x^3=15x+4</m> it leads through <m>\sqrt{-121}</m>, although the equation has the ordinary solution <m>x=4</m>. Rafael Bombelli calculated with such roots by fixed rules and got the right answer. The picture as a plane came more than two hundred years later, with Wessel, Argand and Gauss.</p></historical>
+<reading-questions xml:id="quiz-sec-complex-def"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-complex-def-1"><statement><p>What is <m>(1+2i)(1-2i)</m>?</p></statement><choices randomize="yes"><choice correct="no"><statement><p><m>-3</m></p></statement><feedback><p>Remember that <m>-4i^2=+4</m>.</p></feedback></choice>
+<choice correct="yes"><statement><p>5</p></statement><feedback><p>Right: a number times its conjugate is the square of its length.</p></feedback></choice>
+<choice correct="no"><statement><p><m>1-4i</m></p></statement><feedback><p>The mixed terms cancel.</p></feedback></choice>
+</choices></exercise>
+<exercise xml:id="quiz-sec-complex-def-2"><statement><p>What is <m>1/i</m>?</p></statement><choices randomize="yes"><choice correct="no"><statement><p><m>i</m></p></statement><feedback><p>Check: <m>i\cdot i=-1</m>, not 1.</p></feedback></choice>
+<choice correct="yes"><statement><p><m>-i</m></p></statement><feedback><p>Right: <m>i\cdot(-i)=1</m>.</p></feedback></choice>
+<choice correct="no"><statement><p><m>-1</m></p></statement><feedback><p>Check: <m>i\cdot(-1)=-i</m>.</p></feedback></choice>
+</choices></exercise></reading-questions>
 </section>
 <section xml:id="les-complex"><title>Multiplication turns</title>
 <definition xml:id="def-polar"><title>Polar form</title><statement><p>Every complex number <m>z\ne0</m> can be written as <m>z=r(\cos\theta+i\sin\theta)</m>, with <m>r=|z|</m> and an angle <m>\theta</m>, its <term>argument</term>. The argument is determined up to multiples of <m>360\dg</m>. We use the short notation
@@ -38,6 +50,11 @@
 </theorem>
 <p>So multiplying by a unit arrow <m>e^{i\beta}</m> is a rotation by <m>\beta</m>. Multiplying by <m>i=e^{i\pi/2}</m> is a quarter turn, and two quarter turns give <m>i^2=-1</m>, a half turn. The mysterious rule <m>i^2=-1</m> is a statement about turning.</p>
 <figure xml:id="fig-cplane"><caption>Left: modulus, angle and conjugate. Middle: multiplying by <m>w</m> turns and stretches the blue triangle into the orange one. Right: powers of one number turn by the same angle each time.</caption><image source="figures/33_complex_plane" width="95%"><shortdescription>A complex number and its mirror image; two similar triangles; a spiral of thirteen points.</shortdescription></image></figure>
+<figure xml:id="fig-app-multiply"><caption>Interactive: drag <m>z</m> and <m>w</m>. The dashed circle is the unit circle.</caption><interactive xml:id="fig-app-multiply-app" iframe="interactive/multiply.html" width="100%" aspect="620:520"><static><image source="figures/app-multiply.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
+<paragraphs><title>Try this</title><p><ol><li><p>Put <m>w</m> on the unit circle. Now <m>zw</m> is <m>z</m>, turned but not stretched.</p></li>
+<li><p>Press <q><m>w</m> = conjugate of <m>z</m></q>. Where does <m>zw</m> always land, and why?</p></li>
+<li><p>Find a number <m>z</m> with <m>z\cdot z=i</m>: drag both points to the same place.</p></li>
+</ol></p></paragraphs>
 <corollary xml:id="cor-demoivre"><title>De Moivre's formula</title><statement><p>For every whole number <m>k</m>, <m>(\cos\theta+i\sin\theta)^k=\cos k\theta+i\sin k\theta</m>.</p></statement>
 </corollary>
 <example xml:id="ex-double"><title>Trigonometry for free</title><statement><p>Use the case <m>k=2</m> to find formulas for <m>\cos2\theta</m> and <m>\sin2\theta</m>.</p></statement>
@@ -49,6 +66,14 @@
 <hint><p>For the second part, move the point <m>1</m> to the origin first, turn, and move back.</p></hint>
 <solution><p>About the origin: <m>i(2+i)=-1+2i</m>. About 1: <m>1+i(2+i-1)=1+i(1+i)=1+i-1=i</m>.</p></solution>
 </exercise>
+<reading-questions xml:id="quiz-les-complex"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-les-complex-1"><statement><p>What does multiplying by <m>-1</m> do to an arrow?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>It reflects it in the horizontal axis</p></statement><feedback><p>That is conjugation.</p></feedback></choice>
+<choice correct="yes"><statement><p>It turns it by <m>180\dg</m></p></statement><feedback><p>Right: <m>-1</m> has length 1 and angle <m>180\dg</m>.</p></feedback></choice>
+<choice correct="no"><statement><p>It shrinks it</p></statement><feedback><p><m>|-1|=1</m>, so the length does not change.</p></feedback></choice>
+</choices></exercise>
+<exercise xml:id="quiz-les-complex-2"><statement><p><m>z</m> has length 2 and angle <m>50\dg</m>. What are the length and the angle of <m>z^3</m>?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>6 and <m>150\dg</m></p></statement><feedback><p>Lengths multiply: <m>2\cdot2\cdot2</m>.</p></feedback></choice>
+<choice correct="yes"><statement><p>8 and <m>150\dg</m></p></statement><feedback><p>Right.</p></feedback></choice>
+<choice correct="no"><statement><p>8 and <m>125\dg</m></p></statement><feedback><p>Angles add: <m>50\dg+50\dg+50\dg</m>.</p></feedback></choice>
+</choices></exercise></reading-questions>
 </section>
 <section xml:id="sec-roots"><title>Roots of unity</title>
 <definition xml:id="def-root"><title>Root of unity</title><statement><p>Let <m>n\ge1</m>. A complex number <m>z</m> with <m>z^n=1</m> is an <m>n</m>th <term>root of unity</term>. It is <term>primitive</term> if no smaller positive power of it is 1.</p></statement></definition>
@@ -64,7 +89,20 @@
 <theorem xml:id="thm-root-sum"><title>They add up to zero</title><statement><p>For <m>n\ge2</m>, <m>1+\omega+\omega^2+\dots+\omega^{n-1}=0</m>.</p></statement>
 <proof><p>Call the sum <m>S</m>. Multiplying by <m>\omega</m> moves every root to the next one, so <m>\omega S=S</m>, that is, <m>(\omega-1)S=0</m>. Since <m>\omega\ne1</m>, we get <m>S=0</m>.</p></proof>
 </theorem>
+<figure xml:id="fig-app-roots"><caption>Interactive: the <m>n</m>th roots of unity, and the same arrows placed head to tail.</caption><interactive xml:id="fig-app-roots-app" iframe="interactive/roots.html" width="100%" aspect="620:520"><static><image source="figures/app-roots.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
+<paragraphs><title>Try this</title><p><ol><li><p>Add the arrows one at a time. The sum returns to 0 only at the last one.</p></li>
+<li><p>Set <m>n=10</m>. For which number of arrows is the sum longest?</p></li>
+<li><p>Compare <m>n=7</m> and <m>n=8</m>. In which case are all roots except 1 primitive?</p></li>
+</ol></p></paragraphs>
 <p>In pictures: turning the regular <m>n</m>-gon by one step leaves it unchanged, so its sum of arrows is unchanged too. The only arrow that a rotation leaves unchanged is zero.</p>
+<reading-questions xml:id="quiz-sec-roots"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-roots-1"><statement><p>How many sixth roots of unity are primitive?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p>2</p></statement><feedback><p>Right: only the first and the fifth power, at <m>60\dg</m> and <m>300\dg</m>.</p></feedback></choice>
+<choice correct="no"><statement><p>3</p></statement><feedback><p>Those at <m>120\dg</m> and <m>240\dg</m> are already third roots of unity.</p></feedback></choice>
+<choice correct="no"><statement><p>5</p></statement><feedback><p><m>-1</m>, for example, is already a square root of unity.</p></feedback></choice>
+</choices></exercise>
+<exercise xml:id="quiz-sec-roots-2"><statement><p>The seventh roots of unity, except 1, add up to what number?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>0</p></statement><feedback><p>That is the sum with 1 included.</p></feedback></choice>
+<choice correct="yes"><statement><p><m>-1</m></p></statement><feedback><p>Right: all seven add up to 0.</p></feedback></choice>
+<choice correct="no"><statement><p>6</p></statement><feedback><p>They point in different directions.</p></feedback></choice>
+</choices></exercise></reading-questions>
 </section>
 <section xml:id="sec-ten"><title>The ten directions</title>
 <definition xml:id="def-zeta"><title>Zeta and the digit code</title><statement><p>Throughout the book,
@@ -82,12 +120,24 @@ It is a primitive tenth root of unity. The arrow <m>\z^k</m> points at <m>36k\dg
 So the sum equals <m>(b_0-b_4)+(b_1+b_4)\z+(b_2-b_4)\z^2+(b_3+b_4)\z^3</m>. If the condition of the theorem holds, all four brackets are 0.</p>
 <p>For the converse we must show: if <m>p+q\z+r\z^2+t\z^3=0</m> with rational <m>p,q,r,t</m>, then all four are 0. Look at the imaginary part. The sines of <m>36\dg,72\dg,108\dg</m> are <m>s,\tau s,\tau s</m>. So <m>q+(r+t)\tau=0</m>, and comparing coefficients gives <m>q=0</m> and <m>t=-r</m>. Now the real part. The cosines of <m>72\dg</m> and <m>108\dg</m> are <m>\frac{\tau-1}2</m> and <m>-\frac{\tau-1}2</m>. So <m>p+r\frac{\tau-1}2+r\frac{\tau-1}2=p+r(\tau-1)=0</m>, and comparing coefficients gives <m>r=0</m> and <m>p=0</m>.</p></proof>
 </theorem>
+<figure xml:id="fig-app-walk"><caption>Interactive: click the compass, or type a word of digits.</caption><interactive xml:id="fig-app-walk-app" iframe="interactive/walk.html" width="100%" aspect="620:520"><static><image source="figures/app-walk.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
+<paragraphs><title>Try this</title><p><ol><li><p>Load the bowtie, and remove its last step. How far is it from closing?</p></li>
+<li><p>Build a closed walk with 7 steps.</p></li>
+<li><p>Try to build a closed walk with 3 steps. Which theorem says you cannot?</p></li>
+</ol></p></paragraphs>
 <p>In words: after canceling opposite pairs, what is left must be equally many of all even digits, or equally many of all odd digits.</p>
 <figure xml:id="fig-vanish"><caption>Every closed walk in the ten directions is made of opposite pairs and pentagons.</caption><image source="figures/35_vanishing" width="98%"><shortdescription>An opposite pair, two pentagons made of even and odd digits, and the outline of a bobbin.</shortdescription></image></figure>
 <exercise xml:id="chk-vanish"><statement><p>Which of these walks close? (a) <c>013568</c> (b) <c>02468</c> (c) <c>112466</c></p></statement>
 <hint><p>Cancel digits that differ by 5. What is left?</p></hint>
 <solution><p>(a) Cancel 0 with 5, 1 with 6, 3 with 8. It closes. (b) Nothing cancels, but these are the five even digits. It closes. (c) Cancel 1 with 6 twice. The digits 2 and 4 are left, so it does not close.</p></solution>
 </exercise>
+<reading-questions xml:id="quiz-sec-ten"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-ten-1"><statement><p>Which digit cancels a step in direction 3?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>7</p></statement><feedback><p><m>3+7=10</m>, but opposite directions differ by 5.</p></feedback></choice>
+<choice correct="yes"><statement><p>8</p></statement><feedback><p>Right: <m>8=3+5</m>.</p></feedback></choice>
+<choice correct="no"><statement><p>6</p></statement><feedback><p>Opposite directions differ by 5.</p></feedback></choice>
+</choices></exercise>
+<exercise xml:id="quiz-sec-ten-2"><statement><p>After canceling opposite pairs, a walk has the digits 1, 3, 5, 7, 7 left. Does it close?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p>No</p></statement><feedback><p>Right. It would need the odd digits 1, 3, 5, 7, 9 equally often.</p></feedback></choice>
+<choice correct="no"><statement><p>Yes</p></statement><feedback><p>Look closely: 9 is missing, and 7 appears twice.</p></feedback></choice>
+</choices></exercise></reading-questions>
 </section>
 <exercises xml:id="exercises-complex"><title>Exercises</title><introduction></introduction>
 <exercisegroup><title>Warm-up</title>

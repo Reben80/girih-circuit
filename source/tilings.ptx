@@ -23,6 +23,14 @@
 </theorem>
 <p>For <m>72\dg</m> we would need <m>2\cos72\dg=\tau-1</m> to be an integer, and it is not. The golden ratio is what stands in the way.</p>
 <historical><title>Crystals that should not exist</title><p>In 1982 Dan Shechtman saw a metal alloy whose diffraction pattern had ten-fold symmetry. By the theorem above it could not be an ordinary crystal. Such materials are now called quasicrystals, and Penrose tilings became a model for them. Shechtman received the Nobel Prize in Chemistry in 2011.</p></historical>
+<reading-questions xml:id="quiz-sec-tilings"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-tilings-1"><statement><p>Why are tilings by bowties and bobbins always side to side?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>Because all tiles have six sides</p></statement><feedback><p>The number of sides is not the reason.</p></feedback></choice>
+<choice correct="yes"><statement><p>Because their corners cannot fill <m>180\dg</m></p></statement><feedback><p>Right. So no corner sits in the middle of a side.</p></feedback></choice>
+<choice correct="no"><statement><p>Because the paper assumes it</p></statement><feedback><p>It is proved, not assumed.</p></feedback></choice>
+</choices></exercise>
+<exercise xml:id="quiz-sec-tilings-2"><statement><p>Which rotation can a periodic pattern have?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>By <m>72\dg</m></p></statement><feedback><p><m>2\cos72\dg</m> is not an integer.</p></feedback></choice>
+<choice correct="yes"><statement><p>By <m>60\dg</m></p></statement><feedback><p>Right, as in a honeycomb.</p></feedback></choice>
+<choice correct="no"><statement><p>By <m>45\dg</m></p></statement><feedback><p><m>2\cos45\dg=\sqrt2</m> is not an integer.</p></feedback></choice>
+</choices></exercise></reading-questions>
 </section>
 <section xml:id="sec-impossible"><title>Proving that a tiling is impossible</title>
 <p>To show that a tiling exists, show it. To show that none exists, you need an argument that covers every attempt. Here are the three most common ones, from global to local.</p>
@@ -31,12 +39,23 @@
 <proof><p>Opposite corners have the same color, say dark. So 30 dark and 32 light squares remain. Every domino covers one dark and one light square, so 31 dominoes would cover 31 of each.</p></proof>
 </theorem>
 <figure xml:id="fig-chess"><caption>The mutilated chessboard. Each domino covers one square of each color.</caption><image source="figures/41_chessboard" width="82%"><shortdescription>A chessboard without two opposite corners, and the same board partly covered by dominoes.</shortdescription></image></figure>
+<figure xml:id="fig-app-dominoes"><caption>Interactive: click two neighboring squares to place a domino.</caption><interactive xml:id="fig-app-dominoes-app" iframe="interactive/dominoes.html" width="100%" aspect="620:520"><static><image source="figures/app-dominoes.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
+<paragraphs><title>Try this</title><p><ol><li><p>Place as many dominoes as you can on the mutilated board. Which color is left over?</p></li>
+<li><p>Put the corners back, and cover the full board.</p></li>
+</ol></p></paragraphs>
 <p><alert>Coloring.</alert> The proof found a second quantity, besides area, that every tile must respect. The area was right: <m>62=31\cdot2</m>. The colors were wrong.</p>
 <p><alert>One bad place.</alert> Sometimes no count helps, but one can point to a spot that no tile can cover without hitting something. This is a <term>local obstruction</term>. The main theorem of the paper is of this kind: the area of the hole is exactly right, and yet one side of the hole admits no tile at all.</p>
 <exercise xml:id="chk-local"><statement><p>A <m>3\times3</m> board loses the middle square of its top row. Can the other 8 squares be covered by dominoes? Give a reason by coloring.</p></statement>
 <hint><p>Color the board like a chessboard, corners dark.</p></hint>
 <solution><p>There are 5 dark squares (corners and center) and 4 light ones. The removed square is light. So 5 dark and 3 light squares remain, and dominoes cannot cover them. The area was right.</p></solution>
 </exercise>
+<reading-questions xml:id="quiz-sec-impossible"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-impossible-1"><statement><p>The area of a region matches some number of tiles. What follows?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>There is a tiling</p></statement><feedback><p>The chessboard shows that this can fail.</p></feedback></choice>
+<choice correct="no"><statement><p>There is no tiling</p></statement><feedback><p>Matching area is not an obstacle.</p></feedback></choice>
+<choice correct="yes"><statement><p>Nothing yet</p></statement><feedback><p>Right. The condition is necessary, not sufficient.</p></feedback></choice>
+</choices></exercise>
+<exercise xml:id="quiz-sec-impossible-2"><statement><p>You find a side of the hole that no tile can cover. What follows?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p>There is no filling</p></statement><feedback><p>Right. Some tile would have to cover that side.</p></feedback></choice>
+<choice correct="no"><statement><p>You should try other sides first</p></statement><feedback><p>One impossible side is enough.</p></feedback></choice>
+</choices></exercise></reading-questions>
 </section>
 <section xml:id="les-proofs"><title>Kinds of proof</title>
 <p>A <term>theorem</term> is a statement that has been proved. A <term>lemma</term> is a helper on the way to a theorem, a <term>proposition</term> a smaller result, and a <term>corollary</term> an easy consequence. The small square at the end marks the end of a proof. Here are the kinds of proof used in this book.
@@ -55,6 +74,17 @@ Invariant || Find a quantity that never changes || Theorem<nbsp/><xref ref="thm-
 <proof><p>For <m>k=1</m> the rest is one L-tromino. Suppose the claim holds for <m>k</m>, and take a board of size <m>2^{k+1}</m>. Cut it into four boards of size <m>2^k</m>. One of them contains the removed square. Place one L-tromino in the middle so that it covers one corner square of each of the other three. Now each of the four boards is missing exactly one square, and each can be tiled by the assumption.</p></proof>
 </theorem>
 <figure xml:id="fig-tromino"><caption>The induction step. The proof is also a recipe for building the tiling.</caption><image source="figures/42_tromino" width="90%"><shortdescription>A 2 by 2 board with one tromino, an 8 by 8 board with one tromino in the middle, and a complete tiling of the 8 by 8 board.</shortdescription></image></figure>
+<figure xml:id="fig-app-tromino"><caption>Interactive: the induction proof at work. Click a square to remove it.</caption><interactive xml:id="fig-app-tromino-app" iframe="interactive/tromino.html" width="100%" aspect="620:520"><static><image source="figures/app-tromino.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
+<paragraphs><title>Try this</title><p><ol><li><p>Set the steps to 0, and add them one by one. After each step, every red board has one square missing or already covered.</p></li>
+<li><p>Take the largest board and remove a corner. Then remove a square in the middle. The recipe works every time.</p></li>
+</ol></p></paragraphs>
+<reading-questions xml:id="quiz-les-proofs"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-les-proofs-1"><statement><p><q>If <m>n</m> is a multiple of 10, then <m>n</m> is even.</q> What is the contrapositive?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>If <m>n</m> is even, then <m>n</m> is a multiple of 10</p></statement><feedback><p>That is the converse, and it is false.</p></feedback></choice>
+<choice correct="yes"><statement><p>If <m>n</m> is odd, then <m>n</m> is not a multiple of 10</p></statement><feedback><p>Right, and it is true, like the original.</p></feedback></choice>
+<choice correct="no"><statement><p>If <m>n</m> is not a multiple of 10, then <m>n</m> is odd</p></statement><feedback><p>4 is a counterexample.</p></feedback></choice>
+</choices></exercise>
+<exercise xml:id="quiz-les-proofs-2"><statement><p>How many counterexamples are needed to refute <q>every ring can be filled</q>?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p>1</p></statement><feedback><p>Right.</p></feedback></choice>
+<choice correct="no"><statement><p>Infinitely many</p></statement><feedback><p>One failure already makes <q>every</q> false.</p></feedback></choice>
+</choices></exercise></reading-questions>
 </section>
 <section xml:id="sec-search"><title>Searching, and proving that a search is complete</title>
 <p>Some questions have finitely many cases, but too many to write out by hand. <term>Backtracking</term> is an organized way to go through them: make a choice, follow its consequences, and return to the last choice when stuck.</p>
@@ -72,6 +102,12 @@ Invariant || Find a quantity that never changes || Theorem<nbsp/><xref ref="thm-
 <hint><p>Compare a first queen in column 1 with a first queen in column 4.</p></hint>
 <solution><p>The right half is the mirror image of the left half. The board has a reflection symmetry, so it is enough to search with the first queen in column 1 or 2, and to reflect the results.</p></solution>
 </exercise>
+<reading-questions xml:id="quiz-sec-search"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-search-1"><statement><p>A search finds no solution, but it skipped one possible choice. What do you know?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>There is no solution</p></statement><feedback><p>The skipped choice might lead to one.</p></feedback></choice>
+<choice correct="yes"><statement><p>Nothing certain</p></statement><feedback><p>Right. The search must be complete to be a proof.</p></feedback></choice>
+</choices></exercise>
+<exercise xml:id="quiz-sec-search-2"><statement><p>What is a certificate for?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>To make the search faster</p></statement><feedback><p>It is written after the search.</p></feedback></choice>
+<choice correct="yes"><statement><p>To let others check the answer without searching</p></statement><feedback><p>Right.</p></feedback></choice>
+</choices></exercise></reading-questions>
 </section>
 <exercises xml:id="exercises-tilings"><title>Exercises</title><introduction></introduction>
 <exercisegroup><title>Warm-up</title>

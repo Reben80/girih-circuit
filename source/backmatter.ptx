@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <backmatter xml:id="backmatter">
-<solutions component="print" xml:id="solutions" inline="hint solution" divisional="solution"><title>Solutions</title>
+<solutions component="print" xml:id="solutions" inline="hint solution" divisional="solution" reading="answer"><title>Solutions</title>
 </solutions>
 <appendix xml:id="list-of-results"><title>Definitions and results</title>
 <introduction><p>Every definition and every numbered result of the book, in order.</p></introduction>

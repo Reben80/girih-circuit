@@ -32,6 +32,13 @@
 <proof><p><m>0\cdot a=(0+0)\cdot a=0\cdot a+0\cdot a</m>. Subtract <m>0\cdot a</m> from both sides to get <m>0=0\cdot a</m>. Next, <m>0=(-1)\cdot0=(-1)(1+(-1))=-1+(-1)(-1)</m>. Add 1 to both sides.</p></proof>
 </proposition>
 <p>So <q>minus times minus is plus</q> is not a convention. It is forced by the distributive law.</p>
+<reading-questions xml:id="quiz-sec-rings"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-rings-1"><statement><p>In which ring is multiplication not commutative?</p></statement><choices randomize="yes"><choice correct="no"><statement><p><m>\mathbb Z_{10}</m></p></statement><feedback><p>It inherits commutativity from the integers.</p></feedback></choice>
+<choice correct="yes"><statement><p>The <m>2\times2</m> matrices</p></statement><feedback><p>Right. In general <m>AB\ne BA</m>.</p></feedback></choice>
+<choice correct="no"><statement><p><m>\mathbb Z[i]</m></p></statement><feedback><p>Complex numbers commute.</p></feedback></choice>
+</choices></exercise>
+<exercise xml:id="quiz-sec-rings-2"><statement><p>What must a ring always allow?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>Division</p></statement><feedback><p>In the integers <m>1:2</m> is not possible.</p></feedback></choice>
+<choice correct="yes"><statement><p>Subtraction</p></statement><feedback><p>Right. Addition forms a group.</p></feedback></choice>
+</choices></exercise></reading-questions>
 </section>
 <section xml:id="sec-fields"><title>Units, zero divisors and fields</title>
 <definition xml:id="def-unit"><title>Unit, zero divisor, field</title><statement><p>Let <m>R</m> be a commutative ring in which <m>0\ne1</m>. An element <m>a</m> is a <term>unit</term> if some <m>b</m> in <m>R</m> satisfies <m>ab=1</m>. An element <m>a\ne0</m> is a <term>zero divisor</term> if <m>ab=0</m> for some <m>b\ne0</m>. The ring is a <term>field</term> if every element except 0 is a unit.</p></statement></definition>
@@ -46,6 +53,18 @@
 <solution><p><m>5\cdot5=25\equiv1\pmod{12}</m>, so the inverse is 5. <m>5\cdot8=40\equiv1\pmod{13}</m>, so it is 8. Since <m>\gcd(3,12)=3</m>, 3 has no inverse in <m>\mathbb Z_{12}</m>.</p></solution>
 </exercise>
 <example xml:id="ex-qsqrt5"><title>A field between the rational and the real numbers</title><p>The numbers <m>p+q\tau</m> with <em>rational</em> <m>p,q</m> form a field, written <m>\mathbb Q(\sqrt5)</m>. To divide by <m>p+q\tau</m>, multiply top and bottom by its conjugate, as in Example<nbsp/><xref ref="ex-inverse" text="global"/>.</p></example>
+<figure xml:id="fig-app-table"><caption>Interactive: the multiplication table of <m>\mathbb Z_n</m>. Green marks a product 1, red marks a product 0 of two nonzero numbers.</caption><interactive xml:id="fig-app-table-app" iframe="interactive/table.html" width="100%" aspect="620:520"><static><image source="figures/app-table.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
+<paragraphs><title>Try this</title><p><ol><li><p>For which <m>n</m> is there no red square? Go through all of them.</p></li>
+<li><p>A row never contains both a green and a red square. Why?</p></li>
+</ol></p></paragraphs>
+<reading-questions xml:id="quiz-sec-fields"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-fields-1"><statement><p>Which of these is a field?</p></statement><choices randomize="yes"><choice correct="no"><statement><p><m>\mathbb Z_9</m></p></statement><feedback><p><m>3\cdot3\equiv0</m>, so 3 is a zero divisor.</p></feedback></choice>
+<choice correct="yes"><statement><p><m>\mathbb Z_{11}</m></p></statement><feedback><p>Right: 11 is prime.</p></feedback></choice>
+<choice correct="no"><statement><p><m>\mathbb Z</m></p></statement><feedback><p>2 has no inverse among the integers.</p></feedback></choice>
+</choices></exercise>
+<exercise xml:id="quiz-sec-fields-2"><statement><p>What is the inverse of 3 in <m>\mathbb Z_{10}</m>?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>3</p></statement><feedback><p><m>3\cdot3=9</m>.</p></feedback></choice>
+<choice correct="yes"><statement><p>7</p></statement><feedback><p>Right: <m>3\cdot7=21\equiv1</m>.</p></feedback></choice>
+<choice correct="no"><statement><p>It has none</p></statement><feedback><p><m>\gcd(3,10)=1</m>, so there is one.</p></feedback></choice>
+</choices></exercise></reading-questions>
 </section>
 <section xml:id="sec-ztau"><title>The golden integers</title>
 <proposition xml:id="prop-ztau"><title>A ring</title><statement><p><m>\mathbb Z[\tau]=\{p+q\tau:p,q\in\mathbb Z\}</m> is a commutative ring, and each of its elements has only one such form.</p></statement>
@@ -69,6 +88,17 @@ The other rules hold because they hold for real numbers. The form is unique by T
 <example xml:id="ex-sign"><title>A close call</title><statement><p>Is <m>5-3\tau</m> positive?</p></statement>
 <solution><p><m>A=10-3=7</m> and <m>q=-3</m>. Since <m>49\gt 45</m>, the sign is that of <m>A</m>. So <m>5-3\tau\gt 0</m>. Its value is about <m>0.146</m>.</p></solution>
 </example>
+<figure xml:id="fig-app-golden"><caption>Interactive: choose <m>x=p+q\tau</m> and see its conjugate, its norm and its sign.</caption><interactive xml:id="fig-app-golden-app" iframe="interactive/golden.html" width="100%" aspect="620:520"><static><image source="figures/app-golden.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
+<paragraphs><title>Try this</title><p><ol><li><p>Find a golden integer between 0 and 0.1. How large is its conjugate?</p></li>
+<li><p>Find five different units. Compare them with the Fibonacci numbers.</p></li>
+</ol></p></paragraphs>
+<reading-questions xml:id="quiz-sec-ztau"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-ztau-1"><statement><p>What is the norm of <m>3+\tau</m>?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p>11</p></statement><feedback><p>Right: <m>9+3-1=11</m>.</p></feedback></choice>
+<choice correct="no"><statement><p>13</p></statement><feedback><p>Check the sign of <m>q^2</m>: <m>p^2+pq-q^2</m>.</p></feedback></choice>
+<choice correct="no"><statement><p>4</p></statement><feedback><p>The norm is not the sum of the coefficients.</p></feedback></choice>
+</choices></exercise>
+<exercise xml:id="quiz-sec-ztau-2"><statement><p>Is <m>2-\tau</m> a unit?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p>Yes</p></statement><feedback><p>Right: its norm is <m>4-2-1=1</m>. It is <m>1/\tau^2</m>.</p></feedback></choice>
+<choice correct="no"><statement><p>No</p></statement><feedback><p>Compute the norm.</p></feedback></choice>
+</choices></exercise></reading-questions>
 </section>
 <section xml:id="sec-zzeta"><title>Rings of points in the plane</title>
 <definition xml:id="def-zz"><title>The ring of the ten directions</title><statement><p><m>\mathbb Z[\z]</m> is the set of all sums <m>a_0+a_1\z+a_2\z^2+a_3\z^3</m> with integers <m>a_0,\dots,a_3</m>.</p></statement></definition>
@@ -82,6 +112,14 @@ The other rules hold because they hold for real numbers. The form is unique by T
 <proof><p>The cross product can be multiplied out, so it is an integer combination of the numbers <m>\z^a\times\z^b=\sin(36\dg(b-a))</m>. The sine of a multiple of <m>36\dg</m> is <m>0</m>, <m>\pm s</m> or <m>\pm\tau s</m>.</p></proof>
 </proposition>
 <p>Now everything fits together. To decide on which side of a line a corner lies, a computer needs the sign of a cross product. That is <m>s\gt 0</m> times a golden integer, and Proposition<nbsp/><xref ref="prop-sign" text="global"/> decides its sign with whole numbers only.</p>
+<reading-questions xml:id="quiz-sec-zzeta"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-zzeta-1"><statement><p>How does a computer store a corner of a tiling in this book?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>As two rounded decimal numbers</p></statement><feedback><p>Rounding is what we want to avoid.</p></feedback></choice>
+<choice correct="yes"><statement><p>As four integers</p></statement><feedback><p>Right: the coefficients of <m>1,\z,\z^2,\z^3</m>.</p></feedback></choice>
+<choice correct="no"><statement><p>As ten integers, one for each direction</p></statement><feedback><p>That would work, but one point would have many descriptions.</p></feedback></choice>
+</choices></exercise>
+<exercise xml:id="quiz-sec-zzeta-2"><statement><p>Which numbers occur as cross products of points in <m>\mathbb Z[\z]</m>?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p><m>s</m> times a golden integer</p></statement><feedback><p>Right. So their sign can be found exactly.</p></feedback></choice>
+<choice correct="no"><statement><p>All real numbers</p></statement><feedback><p>Only special ones occur.</p></feedback></choice>
+<choice correct="no"><statement><p>Only integers</p></statement><feedback><p>The factor <m>s=\sin36\dg</m> always appears.</p></feedback></choice>
+</choices></exercise></reading-questions>
 </section>
 <exercises xml:id="exercises-rings"><title>Exercises</title><introduction></introduction>
 <exercisegroup><title>Warm-up</title>

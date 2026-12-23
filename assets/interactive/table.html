@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Addition and multiplication tables</title>
+<link rel="stylesheet" href="style.css">
+<script src="girih.js"></script>
+</head>
+<body>
+<svg id="s" role="img" aria-label="Table of the operation modulo n"></svg>
+<div class="row"><label>n <input type="range" id="n" min="2" max="16" value="10"><output id="no"></output></label><button id="add">Add</button><button id="mul">Multiply</button></div>
+<p class="msg out" id="m1"></p>
+<p class="msg out" id="m2"></p>
+<script>
+const st = new Stage($('s'), 0, 1, 0, 1); let mul = query.get('op') !== 'add';
+function draw() {
+  const n = +$('n').value; $('no').textContent = n; $('add').setAttribute('aria-pressed', !mul); $('mul').setAttribute('aria-pressed', mul);
+  st.clear(); st.view(-1.2, n + 0.1, -n - 0.1, 1.2); const u = 72 / n / 2.1;
+  for (let a = 0; a < n; a++) {
+    st.text([a + 0.5, 0.5], a, u, 'var(--red)', { 'font-weight': 'bold' }); st.text([-0.5, -a - 0.5], a, u, 'var(--red)', { 'font-weight': 'bold' });
+    for (let b = 0; b < n; b++) {
+      const v = mul ? a * b % n : (a + b) % n;
+      const f = mul ? (v === 1 ? '#a9dcb6' : v === 0 && a && b ? '#f3a6a6' : v === 0 ? '#eef1f4' : '#f7fafc') : `hsl(208 65% ${95 - 40 * v / n}%)`;
+      st.poly([[b, -a], [b + 1, -a], [b + 1, -a - 1], [b, -a - 1]], f, 'white', 0.3); st.text([b + 0.5, -a - 0.5], v, u);
+    }
+  }
+  const un = [...Array(n).keys()].filter(a => gcd(a, n) === 1), zd = [...Array(n).keys()].filter(a => a && gcd(a, n) > 1);
+  $('m1').innerHTML = mul ? `Units (their row has a green 1): <b>${un.join(', ')}</b>` : 'Every row contains every element exactly once: this is a group.';
+  if (!mul) { $('m2').className = 'msg'; $('m2').textContent = ''; } else verdict($('m2'), !zd.length, zd.length ? `Zero divisors (red 0): ${zd.join(', ')}. This ring is not a field.` : `No zero divisors: ℤ modulo ${n} is a field, because ${n} is prime.`);
+}
+$('n').oninput = draw; $('add').onclick = () => { mul = false; draw(); }; $('mul').onclick = () => { mul = true; draw(); }; draw();
+</script>
+</body>
+</html>

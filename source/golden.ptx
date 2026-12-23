@@ -29,10 +29,22 @@ This is the same trick as rationalizing a denominator with <m>\sqrt5</m>.</p></s
 So it holds for <m>k+1</m>, and by induction for all <m>k</m>.</p></proof>
 </theorem>
 <figure xml:id="fig-fib"><caption>Left: a rectangle built from squares with Fibonacci sides. Right: the ratios <m>F_{k+1}/F_k</m> approach <m>\tau</m> from both sides.</caption><image source="figures/30_fibonacci" width="92%"><shortdescription>A rectangle of squares with sides 8, 5, 3, 2, 1, 1; a graph of ratios 1, 2, 1.5, 1.667, 1.6 settling at 1.618.</shortdescription></image></figure>
+<figure xml:id="fig-app-fibonacci"><caption>Interactive: a rectangle built from squares. The side of every new square is the sum of the two sides before.</caption><interactive xml:id="fig-app-fibonacci-app" iframe="interactive/fibonacci.html" width="100%" aspect="620:520"><static><image source="figures/app-fibonacci.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
+<paragraphs><title>Try this</title><p><ol><li><p>Add squares one at a time. Is the ratio above or below <m>\tau</m>? Does this alternate?</p></li>
+<li><p>How many squares do you need until the ratio agrees with <m>\tau</m> in three decimals?</p></li>
+</ol></p></paragraphs>
 <exercise xml:id="chk-tau4"><statement><p>Find <m>\tau^4</m> in two ways: by squaring <m>\tau^2</m>, and from Theorem<nbsp/><xref ref="thm-fib" text="global"/>.</p></statement>
 <hint><p><m>\tau^4=(\tau+1)^2</m>.</p></hint>
 <solution><p><m>(\tau+1)^2=\tau^2+2\tau+1=2+3\tau</m>. From the theorem, <m>F_3+F_4\tau=2+3\tau</m>.</p></solution>
 </exercise>
+<reading-questions xml:id="quiz-les-golden"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-les-golden-1"><statement><p>What is <m>\tau^2-\tau</m>?</p></statement><choices randomize="yes"><choice correct="no"><statement><p><m>\tau</m></p></statement><feedback><p>Use <m>\tau^2=\tau+1</m>.</p></feedback></choice>
+<choice correct="yes"><statement><p>1</p></statement><feedback><p>Right, because <m>\tau^2=\tau+1</m>.</p></feedback></choice>
+<choice correct="no"><statement><p><m>\tau+1</m></p></statement><feedback><p>That is <m>\tau^2</m> itself.</p></feedback></choice>
+</choices></exercise>
+<exercise xml:id="quiz-les-golden-2"><statement><p>What is <m>\tau(\tau-1)</m>?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p>1</p></statement><feedback><p>Right: <m>\tau-1=1/\tau</m>.</p></feedback></choice>
+<choice correct="no"><statement><p><m>\tau</m></p></statement><feedback><p>Multiply out: <m>\tau^2-\tau</m>.</p></feedback></choice>
+<choice correct="no"><statement><p><m>2\tau+1</m></p></statement><feedback><p>That is <m>\tau^3</m>.</p></feedback></choice>
+</choices></exercise></reading-questions>
 </section>
 <section xml:id="sec-irrational"><title>Irrationality and comparing coefficients</title>
 <definition xml:id="def-rational"><title>Rational and irrational</title><statement><p>A real number is <term>rational</term> if it is a fraction <m>a/b</m> of whole numbers with <m>b\ne0</m>. Otherwise it is <term>irrational</term>.</p></statement></definition>
@@ -46,6 +58,18 @@ So it holds for <m>k+1</m>, and by induction for all <m>k</m>.</p></proof>
 <example xml:id="ex-count"><title>How the paper counts tiles</title><statement><p>A bowtie has area 1 in some unit, and a bobbin has area <m>\tau</m>. A region has area <m>12+17\tau</m>. How many of each tile can fill it?</p></statement>
 <solution><p>With <m>u</m> bowties and <m>v</m> bobbins the area is <m>u+v\tau</m>. So <m>u+v\tau=12+17\tau</m>, and by Theorem<nbsp/><xref ref="thm-coeff" text="global"/> <m>u=12</m> and <m>v=17</m>. No other pair is possible. With tiles of area 1 and 2 there would be many answers.</p></solution>
 </example>
+<figure xml:id="fig-app-counts"><caption>Interactive: compare the area of <m>u</m> bowties and <m>v</m> bobbins with the area of a void. All areas are measured in bowties.</caption><interactive xml:id="fig-app-counts-app" iframe="interactive/counts.html" width="100%" aspect="620:520"><static><image source="figures/app-counts.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
+<paragraphs><title>Try this</title><p><ol><li><p>Try to hit the red line exactly.</p></li>
+<li><p>Press <q>Closest other pair</q>. The two bars look equal, but they are not. This is why a measured area is not enough, and why the paper compares coefficients.</p></li>
+</ol></p></paragraphs>
+<reading-questions xml:id="quiz-sec-irrational"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-irrational-1"><statement><p><m>a+b\tau=7-2\tau</m> with whole numbers <m>a,b</m>. What is <m>a+b</m>?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p>5</p></statement><feedback><p>Right: <m>a=7</m> and <m>b=-2</m>.</p></feedback></choice>
+<choice correct="no"><statement><p>9</p></statement><feedback><p>Check the sign of <m>b</m>.</p></feedback></choice>
+<choice correct="no"><statement><p>It cannot be found from one equation</p></statement><feedback><p>It can. Since <m>\tau</m> is irrational, both coefficients must agree.</p></feedback></choice>
+</choices></exercise>
+<exercise xml:id="quiz-sec-irrational-2"><statement><p>A region has area <m>5+5\tau</m> in units of the bowtie. How many tiles fill it, if any filling exists?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p>10</p></statement><feedback><p>Right: 5 bowties and 5 bobbins.</p></feedback></choice>
+<choice correct="no"><statement><p>13</p></statement><feedback><p>That is about the size of the area. Count tiles by comparing coefficients.</p></feedback></choice>
+<choice correct="no"><statement><p>Several numbers are possible</p></statement><feedback><p>Comparing coefficients leaves only one.</p></feedback></choice>
+</choices></exercise></reading-questions>
 </section>
 <section xml:id="les-trig"><title>Thirty-six and seventy-two degrees</title>
 <p>The unit arrow at angle <m>\theta</m> ends at the point <m>(\cos\theta,\sin\theta)</m>. Cosine is how far across, sine is how far up. If a side of length 1 leaves the ground at angle <m>\theta</m>, its far end is <m>\sin\theta</m> high.</p>
@@ -55,6 +79,10 @@ So it holds for <m>k+1</m>, and by induction for all <m>k</m>.</p></proof>
 <md>\frac x1=\frac1{x-1}\quad\Longrightarrow\quad x^2=x+1\quad\Longrightarrow\quad x=\tau .</md></p></proof>
 </theorem>
 <figure xml:id="fig-golden"><caption>Left: a golden triangle split by an angle bisector. Right: ten golden triangles make a decagon.</caption><image source="figures/03_golden" width="92%"><shortdescription>A triangle ABC with angles 36, 72 and 72 degrees and a bisector AD of length 1; a regular decagon divided into ten such triangles with radius tau and apothem rho.</shortdescription></image></figure>
+<figure xml:id="fig-app-circle"><caption>Interactive: cosine and sine as the two coordinates of a point on the unit circle.</caption><interactive xml:id="fig-app-circle-app" iframe="interactive/circle.html" width="100%" aspect="620:520"><static><image source="figures/app-circle.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
+<paragraphs><title>Try this</title><p><ol><li><p>Go through the angles <m>36\dg</m>, <m>72\dg</m>, <m>108\dg</m> and <m>144\dg</m>. Which values repeat, and with which sign?</p></li>
+<li><p>Find two different angles with the same sine.</p></li>
+</ol></p></paragraphs>
 <corollary xml:id="cor-trig"><title>Exact values</title><statement><p>Write <m>s=\sin36\dg\approx0.588</m>. Then
 <md>\begin{aligned}\cos36\dg\amp =\frac\tau2,\amp \qquad\cos72\dg\amp =\frac{\tau-1}2,\\\sin72\dg\amp =\tau s,\amp s^2\amp =\frac{3-\tau}4 .\end{aligned}</md></p></statement>
 <proof><p>The height of <m>ABC</m> from <m>C</m> halves the base, so <m>\cos72\dg=\frac{1/2}\tau=\frac{\tau-1}2</m>. The height of <m>ADC</m> from <m>D</m> halves <m>AC</m>, so <m>\cos36\dg=\frac{\tau/2}1</m>. The double-angle formula gives <m>\sin72\dg=2\sin36\dg\cos36\dg=\tau s</m>. Finally <m>s^2=1-\cos^236\dg=1-\frac{\tau+1}4=\frac{3-\tau}4</m>.</p></proof>
@@ -68,6 +96,14 @@ So it holds for <m>k+1</m>, and by induction for all <m>k</m>.</p></proof>
 </proposition>
 <figure xml:id="fig-pentagon"><caption>The golden ratio in the pentagon.</caption><image source="figures/31_pentagon" width="82%"><shortdescription>A regular pentagon with its diagonals; nested pentagons formed by the diagonals.</shortdescription></image></figure>
 <historical><title>A surprise from antiquity</title><p>The nested pentagons give a proof, without algebra, that side and diagonal have no common measure. If both were whole multiples of some unit, so would be the side and diagonal of the next smaller pentagon, and the next, forever. Whole numbers cannot shrink forever. Some historians think that irrational numbers were first met in this way.</p></historical>
+<reading-questions xml:id="quiz-les-trig"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-les-trig-1"><statement><p>What is <m>\cos36\dg</m>?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p><m>\tau/2</m></p></statement><feedback><p>Right, about 0.809.</p></feedback></choice>
+<choice correct="no"><statement><p><m>(\tau-1)/2</m></p></statement><feedback><p>That is <m>\cos72\dg</m>.</p></feedback></choice>
+<choice correct="no"><statement><p><m>\tau s</m></p></statement><feedback><p>That is <m>\sin72\dg</m>.</p></feedback></choice>
+</choices></exercise>
+<exercise xml:id="quiz-les-trig-2"><statement><p>How far is a corner of a regular decagon with side 1 from its center?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>1</p></statement><feedback><p>That would be a hexagon.</p></feedback></choice>
+<choice correct="yes"><statement><p><m>\tau</m></p></statement><feedback><p>Right. The ten triangles are golden.</p></feedback></choice>
+<choice correct="no"><statement><p><m>\tau^2s</m></p></statement><feedback><p>That is the distance to the middle of a side.</p></feedback></choice>
+</choices></exercise></reading-questions>
 </section>
 <exercises xml:id="exercises-golden"><title>Exercises</title><introduction></introduction>
 <exercisegroup><title>Warm-up</title>

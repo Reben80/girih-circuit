@@ -9,3 +9,21 @@
 .ptx-content .proof::after {
   color: #8a3fa8;
 }
+
+/* Interactive figures: as wide as the text allows, also on a phone. */
+.ptx-content iframe[id^="fig-app-"] {
+  width: 100% !important;
+  max-width: 620px;
+  margin: 0 auto;
+  border: 1px solid #c9d3dc;
+  border-radius: 6px;
+}
+.ptx-content iframe#fig-app-tester-app {
+  max-width: none;
+  height: min(900px, 90vh) !important;
+}
+
+/* Quick checks: keep a formula in the question from covering the first answer button. */
+.ptx-content .runestone .exercise-statement {
+  margin-bottom: 0.8em;
+}

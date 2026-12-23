@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Girih ring tester</title>
+<meta name="claude:search" content="An interactive tester for rings of girih decagons joined by bowties. Pick a ring or type a gap code, then try to fill the enclosed void with bowtie and bobbin tiles by hand, or run an exhaustive search. Flags dead corners where no tile fits. Related to Dewar's girih circuits and Islamic geometric tilings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+/* layout idea: a wide drawing stage on the left, a narrow control column on the right; one stacked column on phones */
+:root{
+  --bg:#f2f4f6; --panel:#ffffff; --ink:#16202b; --muted:#566271; --line:#d5dbe2;
+  --bow:#e2a53b; --bob:#2f5fa8; --deca:#d9dee6; --bowctx:#eadcbc; --void:#ffffff;
+  --accent:#1f4f8f; --accent-ink:#ffffff; --dead:#c0392b; --ok:#1d7a4e;
+  --display:'Newsreader',Georgia,serif; --body:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f151c; --panel:#18212b; --ink:#e7edf3; --muted:#9aa7b5; --line:#2c3947;
+  --bow:#e5ad4a; --bob:#6b97da; --deca:#2a3644; --bowctx:#4a4332; --void:#0b1016;
+  --accent:#7fa9e6; --accent-ink:#0b1016; --dead:#ef6a5b; --ok:#5cc596; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f151c; --panel:#18212b; --ink:#e7edf3; --muted:#9aa7b5; --line:#2c3947;
+  --bow:#e5ad4a; --bob:#6b97da; --deca:#2a3644; --bowctx:#4a4332; --void:#0b1016;
+  --accent:#7fa9e6; --accent-ink:#0b1016; --dead:#ef6a5b; --ok:#5cc596; color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
+h1,h2{text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 40px}
+header{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+h1{font:600 clamp(26px,4vw,38px)/1.1 var(--display);margin:0;letter-spacing:-.01em}
+.lede{margin:0;color:var(--muted);max-width:68ch}
+.picker{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+select,input[type=text]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px 10px;min-height:40px;max-width:100%}
+input[type=text]{font-family:var(--mono);width:19ch}
+select{min-width:min(100%,30ch)}
+button{font:inherit;font-weight:500;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:8px 12px;min-height:40px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hint{font-size:13px;color:var(--muted);margin:0;max-width:60ch}
+.hint.err{color:var(--dead)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+@media (max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px;min-width:0}
+.stage svg{display:block;width:100%;height:auto;max-height:78vh;touch-action:manipulation}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);padding:8px 6px 2px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:3px;display:inline-block;border:1px solid var(--line)}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block;border:2px solid var(--ink)}
+.side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card h2{font:600 13px/1.2 var(--body);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 8px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0;font-variant-numeric:tabular-nums}
+.kv dt{color:var(--muted)} .kv dd{margin:0;text-align:right}
+.code{font-family:var(--mono);font-size:13px;word-break:break-all}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.msg{min-height:3.2em;margin:0;font-size:14px}
+.msg.bad{color:var(--dead)} .msg.good{color:var(--ok)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:var(--accent)}
+.note{font-size:12.5px;color:var(--muted);margin:14px 0 0;max-width:90ch}
+.cand{font-variant-numeric:tabular-nums}
+</style>
+<div class="wrap">
+  <header>
+    <h1>Girih ring tester</h1>
+    <p class="lede">A ring of decagons joined by bowties leaves a hole in the middle. Choose a ring, then try to fill the hole with bowtie and bobbin tiles. Click a corner dot to see which tiles fit there.</p>
+  </header>
+
+  <div class="picker">
+    <div class="field"><label for="preset">Ring</label><select id="preset"></select></div>
+    <div class="field"><label for="gap">Or type a gap code</label><input type="text" id="gap" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="e.g. 43212134321213"></div>
+    <button id="build" class="primary" type="button">Build ring</button>
+    <p id="pmsg" class="hint" style="flex:1 1 260px" aria-live="polite"></p>
+  </div>
+
+  <div class="main">
+    <div>
+      <div class="stage">
+        <svg id="svg" role="img" aria-label="The void inside the ring, with placed tiles and corner markers"></svg>
+        <div class="legend">
+          <span><i class="sw" style="background:var(--bow)"></i>bowtie</span>
+          <span><i class="sw" style="background:var(--bob)"></i>bobbin</span>
+          <span><i class="sw" style="background:var(--deca)"></i>ring (decagons and bowties)</span>
+          <span><i class="dot" style="background:var(--panel)"></i>corner, 2 or more tiles fit</span>
+          <span><i class="dot" style="background:var(--ink)"></i>forced, 1 tile fits</span>
+          <span><i class="dot" style="background:var(--dead);border-color:var(--dead)"></i>dead, no tile fits</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="side">
+      <section class="card" aria-label="Ring facts">
+        <h2>This ring</h2>
+        <dl class="kv">
+          <dt>Decagons</dt><dd id="f-n">–</dd>
+          <dt>Gap code</dt><dd id="f-g" class="code">–</dd>
+          <dt>Void area to fill</dt><dd id="f-a">–</dd>
+          <dt>Tiles needed in total</dt><dd id="f-need">–</dd>
+          <dt>Placed so far</dt><dd id="f-placed">–</dd>
+          <dt>Still needed</dt><dd id="f-left">–</dd>
+        </dl>
+        <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+      </section>
+
+      <section class="card" aria-label="Corner chooser">
+        <h2>Selected corner</h2>
+        <p id="csel" class="msg cand">Click a dot on the drawing.</p>
+        <div class="row">
+          <button id="prev" type="button" disabled>Previous</button>
+          <button id="next" type="button" disabled>Next</button>
+          <button id="place" type="button" class="primary" disabled>Place tile</button>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Actions">
+        <h2>Actions</h2>
+        <div class="row">
+          <button id="undo" type="button">Undo</button>
+          <button id="reset" type="button">Start over</button>
+          <button id="forced" type="button">Place forced tiles</button>
+          <button id="search" type="button">Can this be completed?</button>
+          <button id="stop" type="button" disabled>Stop</button>
+        </div>
+        <p id="status" class="msg" style="margin-top:10px" aria-live="polite"></p>
+      </section>
+    </div>
+  </div>
+
+  <p class="note">How to read the verdicts. The search tries every tile that can cover a convex corner and backtracks, so a "no" means it ran out of options in floating-point geometry. This page's search gave the same answers as a separate program on every ring with 8 to 11 decagons and on a sample of the 12-decagon rings. The 14-decagon ring and the rings of its infinite family also have a proof by hand (Theorems 3 and 4 of the paper); the other "cannot be filled" rings rest on computer search. A red dead corner is different: it is a direct fact about the current position.</p>
+</div>
+
+<script src="polygon-clipping.umd.min.js"></script>
+<script>
+/* Girih ring tester: geometry and search core (no DOM). */
+const PC = (typeof polygonClipping !== 'undefined') ? polygonClipping : require('polygon-clipping');
+const TAU = (1 + Math.sqrt(5)) / 2, LS = TAU + 2, S36 = Math.sin(Math.PI / 5);
+const AREA_T = (2 * TAU - 1) * S36, AREA_B = (TAU + 2) * S36;      // bowtie, bobbin (unit edges)
+const EPS_A = 1e-6;
+const snapv = p => [Math.round(p[0] * 1e8) / 1e8, Math.round(p[1] * 1e8) / 1e8];
+
+const cadd = (a, b) => [a[0] + b[0], a[1] + b[1]];
+const csub = (a, b) => [a[0] - b[0], a[1] - b[1]];
+const cmul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+const cabs = a => Math.hypot(a[0], a[1]);
+const ccross = (a, b) => a[0] * b[1] - a[1] * b[0];
+const cdot = (a, b) => a[0] * b[0] + a[1] * b[1];
+const Z = k => { const a = (((k % 10) + 10) % 10) * Math.PI / 5; return [Math.cos(a), Math.sin(a)]; };
+
+function ringArea(r) { let s = 0; for (let i = 0; i < r.length; i++) { const p = r[i], q = r[(i + 1) % r.length]; s += p[0] * q[1] - q[0] * p[1]; } return s / 2; }
+function openRing(r) { const n = r.length; if (n > 1 && Math.abs(r[0][0] - r[n - 1][0]) < 1e-12 && Math.abs(r[0][1] - r[n - 1][1]) < 1e-12) return r.slice(0, n - 1); return r.slice(); }
+function closed(r) { return r.concat([r[0]]); }
+function mpArea(mp) { let a = 0; for (const poly of mp) { poly.forEach((r, i) => { const x = Math.abs(ringArea(openRing(r))); a += i === 0 ? x : -x; }); } return a; }
+function cleanMP(mp) { return mp.filter(p => { const a = Math.abs(ringArea(openRing(p[0]))); return a > EPS_A; }); }
+
+function tileFromDirs(dirs) {
+  let p = [0, 0]; const pts = [p];
+  for (let i = 0; i < dirs.length - 1; i++) { p = cadd(p, Z(dirs[i])); pts.push(p); }
+  return ringArea(pts) > 0 ? pts : pts.reverse();
+}
+const BOWTIE = tileFromDirs([0, 3, 2, 5, 8, 7]);
+const BOBBIN = tileFromDirs([0, 3, 4, 5, 8, 9]);
+const TILES = [['bowtie', BOWTIE], ['bobbin', BOBBIN]];
+function interiorAngles(T) {
+  const m = T.length, out = [];
+  for (let i = 0; i < m; i++) {
+    const a = csub(T[(i + m - 1) % m], T[i]), b = csub(T[(i + 1) % m], T[i]);
+    let t = Math.atan2(ccross(b, a), cdot(b, a)); if (t < 0) t += 2 * Math.PI; out.push(t);
+  }
+  return out;
+}
+const ANG = TILES.map(([, T]) => interiorAngles(T));
+
+/* ---- ring from gap code ---- */
+function parseGap(str) {
+  const g = String(str).replace(/[^0-9]/g, '').split('').map(Number);
+  return g;
+}
+function bowtieBetween(Ci, j) {
+  const T = BOWTIE, ang = ANG[0]; const refl = [];
+  ang.forEach((a, i) => { if (Math.abs(a - 6 * Math.PI / 5) < 1e-6) refl.push(i); });
+  const w = csub(T[refl[1]], T[refl[0]]), m = [(T[refl[0]][0] + T[refl[1]][0]) / 2, (T[refl[0]][1] + T[refl[1]][1]) / 2];
+  const wu = [w[0] / cabs(w), w[1] / cabs(w)];
+  const u = cmul(Z(j), [wu[0], -wu[1]]);
+  const mid = cadd(Ci, [Z(j)[0] * LS / 2, Z(j)[1] * LS / 2]);
+  return T.map(z => cadd(cmul(csub(z, m), u), mid));
+}
+function buildRing(g) {
+  const n = g.length;
+  if (n < 5) return { error: 'A ring needs at least 5 decagons (5 digits).' };
+  if (g.some(x => x < 1 || x > 5)) return { error: 'Every digit must be between 1 and 5.' };
+  const sum = g.reduce((a, b) => a + b, 0);
+  if (sum !== 3 * n - 10) return { error: `The digits must add up to 3n − 10 = ${3 * n - 10} for the ring to close; yours add up to ${sum}.` };
+  const j = [0];
+  for (let i = 1; i < n; i++) j.push(((j[i - 1] + 3 - g[i]) % 10 + 10) % 10);
+  if ((((j[0] - j[n - 1]) % 10) + 10) % 10 !== (((3 - g[0]) % 10) + 10) % 10) return { error: 'The ring does not close up (the last turn does not match the first digit).' };
+  const C = [[0, 0]];
+  for (let i = 0; i < n - 1; i++) C.push(cadd(C[i], [Z(j[i])[0] * LS, Z(j[i])[1] * LS]));
+  const back = cadd(C[n - 1], [Z(j[n - 1])[0] * LS, Z(j[n - 1])[1] * LS]);
+  if (cabs(back) > 1e-7) return { error: 'The ring does not close up.' };
+  const decs = C.map(c => Array.from({ length: 10 }, (_, k) => cadd(c, [TAU * Z(k)[0], TAU * Z(k)[1]])));
+  const bows = C.map((c, i) => bowtieBetween(c, j[i]));
+  const snap = p => p.map(z => [Math.round(z[0] * 1e8) / 1e8, Math.round(z[1] * 1e8) / 1e8]);
+  const pieces = decs.concat(bows).map(snap);
+  // overlaps
+  let overlaps = 0;
+  for (let a = 0; a < pieces.length; a++) for (let b = a + 1; b < pieces.length; b++) {
+    const A = pieces[a], B = pieces[b];
+    const ax = A.map(p => p[0]), ay = A.map(p => p[1]), bx = B.map(p => p[0]), by = B.map(p => p[1]);
+    if (Math.min(...ax) > Math.max(...bx) + 1e-9 || Math.min(...bx) > Math.max(...ax) + 1e-9 || Math.min(...ay) > Math.max(...by) + 1e-9 || Math.min(...by) > Math.max(...ay) + 1e-9) continue;
+    const I = PC.intersection([closed(A)], [closed(B)]);
+    if (mpArea(I) > 1e-7) overlaps++;
+  }
+  if (overlaps) return { error: `This code gives an invalid ring: ${overlaps} pair${overlaps > 1 ? 's' : ''} of tiles overlap, so there is no void to fill.`, invalid: true };
+  const U = PC.union(...pieces.map(p => [closed(p)]));
+  if (U.length !== 1 || U[0].length !== 2) return { error: `This code gives ${U.length} piece(s) with ${U.length ? U[0].length - 1 : 0} hole(s). A usable ring has exactly one hole.`, invalid: true };
+  let hole = openRing(U[0][1]);
+  if (ringArea(hole) < 0) hole.reverse();
+  const void_ = [[closed(hole)]];
+  return { g, j, C, decs, bows, void: void_, voidArea: mpArea(void_), n };
+}
+
+/* ---- needed tile counts from area ---- */
+function neededCounts(area) {
+  const out = [];
+  for (let u = 0; u <= 250; u++) for (let v = 0; v <= 350; v++) if (Math.abs(u * AREA_T + v * AREA_B - area) < 1e-6) out.push([u, v]);
+  return out;
+}
+
+/* ---- region geometry ---- */
+function normRings(mp) {
+  const out = [];
+  for (const poly of cleanMP(mp)) {
+    poly.forEach((r0, idx) => {
+      let r = openRing(r0);
+      const a = ringArea(r);
+      if (idx === 0 && a < 0) r.reverse();
+      if (idx > 0 && a > 0) r.reverse();
+      // remove zero-width spikes (the ring goes out along an edge and straight back)
+      let sp = true;
+      while (sp && r.length > 3) {
+        sp = false;
+        for (let i = 0; i < r.length; i++) {
+          const p = r[(i + r.length - 1) % r.length], s = r[(i + 1) % r.length];
+          if (Math.hypot(p[0] - s[0], p[1] - s[1]) < 1e-6) { const q = (i + 1) % r.length; const idx = [i, q].sort((a, b) => b - a); r.splice(idx[0], 1); r.splice(idx[1], 1); sp = true; break; }
+        }
+      }
+      // remove collinear / duplicate vertices
+      let changed = true;
+      while (changed && r.length > 3) {
+        changed = false;
+        for (let i = 0; i < r.length; i++) {
+          const p = r[(i + r.length - 1) % r.length], q = r[i], s = r[(i + 1) % r.length];
+          const d1 = csub(q, p), d2 = csub(s, q), l1 = cabs(d1), l2 = cabs(d2);
+          if (l1 < 1e-6 || l2 < 1e-6 || (Math.abs(ccross(d1, d2)) < 1e-6 * l1 * l2 && cdot(d1, d2) > 0)) { r.splice(i, 1); changed = true; break; }
+        }
+      }
+      out.push(r);
+    });
+  }
+  return out;
+}
+function cornersOf(R) {
+  const res = [];
+  for (const r of normRings(R)) {
+    const m = r.length;
+    for (let i = 0; i < m; i++) {
+      const p = r[(i + m - 1) % m], v = r[i], nx = r[(i + 1) % m];
+      const din = csub(v, p), dout = csub(nx, v);
+      const turn = Math.atan2(ccross(din, dout), cdot(din, dout));
+      if (turn > 1e-7 && Math.PI - turn > 1e-4) res.push({ v, din, dout, alpha: Math.PI - turn });
+    }
+  }
+  return res;
+}
+
+/* tile inside region, without boolean operations: no boundary crossing, no region boundary inside the tile, interior point in region */
+function pipStrict(pt, poly) {      // 1 inside, 0 on boundary (within 1e-7), -1 outside
+  let inside = false; const m = poly.length;
+  for (let i = 0; i < m; i++) {
+    const a = poly[i], b = poly[(i + 1) % m];
+    const ab = csub(b, a), ap = csub(pt, a); const L2 = cdot(ab, ab);
+    let t = L2 ? cdot(ap, ab) / L2 : 0; t = Math.max(0, Math.min(1, t));
+    if (Math.hypot(ap[0] - t * ab[0], ap[1] - t * ab[1]) < 1e-7) return 0;
+    if ((a[1] > pt[1]) !== (b[1] > pt[1]) && pt[0] < (b[0] - a[0]) * (pt[1] - a[1]) / (b[1] - a[1]) + a[0]) inside = !inside;
+  }
+  return inside ? 1 : -1;
+}
+function properCross(a, b, c, d) {
+  const e = 1e-7;
+  const o1 = ccross(csub(b, a), csub(c, a)), o2 = ccross(csub(b, a), csub(d, a)), o3 = ccross(csub(d, c), csub(a, c)), o4 = ccross(csub(d, c), csub(b, c));
+  return ((o1 > e && o2 < -e) || (o1 < -e && o2 > e)) && ((o3 > e && o4 < -e) || (o3 < -e && o4 > e));
+}
+function tileInside(T, rings) {
+  const m = T.length;
+  let tx0 = Infinity, ty0 = Infinity, tx1 = -Infinity, ty1 = -Infinity;
+  for (const p of T) { tx0 = Math.min(tx0, p[0]); tx1 = Math.max(tx1, p[0]); ty0 = Math.min(ty0, p[1]); ty1 = Math.max(ty1, p[1]); }
+  for (const r of rings) {
+    const k = r.length;
+    for (let i = 0; i < k; i++) {
+      const c = r[i], d = r[(i + 1) % k];
+      if (Math.max(c[0], d[0]) < tx0 - 1e-7 || Math.min(c[0], d[0]) > tx1 + 1e-7 || Math.max(c[1], d[1]) < ty0 - 1e-7 || Math.min(c[1], d[1]) > ty1 + 1e-7) continue;
+      for (let j = 0; j < m; j++) if (properCross(T[j], T[(j + 1) % m], c, d)) return false;
+      const len = cabs(csub(d, c)), steps = Math.max(2, Math.ceil(len / 0.15));
+      for (let s = 0; s <= steps; s++) {
+        const q = [c[0] + (d[0] - c[0]) * s / steps, c[1] + (d[1] - c[1]) * s / steps];
+        if (pipStrict(q, T) === 1) return false;
+      }
+    }
+  }
+  let cx = 0, cy = 0, A = 0;
+  for (let i = 0; i < m; i++) { const p = T[i], q = T[(i + 1) % m], w = p[0] * q[1] - q[0] * p[1]; A += w; cx += (p[0] + q[0]) * w; cy += (p[1] + q[1]) * w; }
+  const cen = [cx / (3 * A), cy / (3 * A)];
+  let par = false;
+  for (const r of rings) { const v = pipStrict(cen, r); if (v === 0) return false; if (v === 1) par = !par; }
+  return par;
+}
+function bboxOf(mp) {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const poly of mp) for (const p of poly[0]) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }
+  return [x0, y0, x1, y1];
+}
+function candidatesAt(R, c, bb, rings) {
+  rings = rings || normRings(R);
+  const out = new Map();
+  TILES.forEach(([name, T], ti) => {
+    const m = T.length;
+    for (let i = 0; i < m; i++) {
+      if (ANG[ti][i] > c.alpha + 1e-7) continue;
+      for (let mode = 0; mode < 2; mode++) {
+        const e = mode === 0 ? csub(T[(i + 1) % m], T[i]) : csub(T[i], T[(i + m - 1) % m]);
+        const d = mode === 0 ? c.dout : c.din;
+        const target = [d[0] / cabs(d), d[1] / cabs(d)], eu = [e[0] / cabs(e), -e[1] / cabs(e)];
+        const u = cmul(target, eu);
+        const pts = T.map(z => snapv(cadd(cmul(csub(z, T[i]), u), c.v)));
+        const key = name + pts.map(p => p[0].toFixed(5) + ',' + p[1].toFixed(5)).sort().join(';');
+        if (out.has(key)) continue;
+        const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+        if (Math.min(...xs) < bb[0] - 1e-6 || Math.max(...xs) > bb[2] + 1e-6 || Math.min(...ys) < bb[1] - 1e-6 || Math.max(...ys) > bb[3] + 1e-6) continue;
+        if (tileInside(pts, rings)) out.set(key, { name, pts });
+      }
+    }
+  });
+  return [...out.values()];
+}
+function snapMP(mp, g) { const f = z => Math.round(z / g) * g; return mp.map(poly => poly.map(r => r.map(p => [f(p[0]), f(p[1])]))); }
+function safeDiff(A, B) {          // polygon-clipping can throw on near-coincident floating coordinates: retry on coarser/finer grids
+  try { return PC.difference(A, B); } catch (e) { /* retry below */ }
+  for (const g of [1e-7, 1e-6, 1e-9, 1e-10, 3e-7]) {
+    try { return PC.difference(snapMP(A, g), snapMP(B, g)); } catch (e) { /* next grid */ }
+  }
+  throw new Error('geometry kernel failed');
+}
+function subtractTile(R, pts) { return cleanMP(safeDiff(R, [closed(pts)])); }
+
+/* ---- exhaustive search (generator so the page can stay responsive) ---- */
+function* solveGen(R, ctx) {
+  ctx.nodes++;
+  if (ctx.nodes % 8 === 0) yield;
+  if (ctx.stop) return 'STOP';
+  if (mpArea(R) < EPS_A) return [];
+  const bb = bboxOf(R); let best = null; const rings = normRings(R);
+  for (const c of cornersOf(R)) {
+    const cs = candidatesAt(R, c, bb, rings);
+    if (!cs.length) return null;
+    if (!best || cs.length < best.length) best = cs;
+  }
+  if (!best) return null;
+  for (const t of best) {
+    const r = yield* solveGen(subtractTile(R, t.pts), ctx);
+    if (r === 'STOP') return 'STOP';
+    if (r !== null) return [t].concat(r);
+  }
+  return null;
+}
+function solveSync(R) { const ctx = { nodes: 0, stop: false }; const it = solveGen(R, ctx); let s; while (!(s = it.next()).done); return { result: s.value, nodes: ctx.nodes }; }
+
+if (typeof module !== 'undefined') module.exports = { tileInside, buildRing, parseGap, solveSync, solveGen, cornersOf, candidatesAt, subtractTile, neededCounts, mpArea, bboxOf, normRings, TILES, AREA_T, AREA_B, BOWTIE, BOBBIN, ANG };
+
+</script>
+<script>
+const PRESETS = [
+  { group: 'Cannot be filled', items: [
+    { g: '43212134321213', label: '14 decagons (hand-proved)', note: 'The main example of the paper, with a proof by hand: no tile fits on a side in the narrow passage.' },
+    { g: '432121343311313', label: '15 decagons', note: 'Second member of the infinite family (Theorem 4).' },
+    { g: '4323121334321213', label: '16 decagons', note: 'Family member with k = 1.' },
+    { g: '43231213343311313', label: '17 decagons', note: 'Family member with k = 1, second type.' },
+    { g: '4323333121333334321213', label: '22 decagons', note: 'Family member with k = 4. The void has 28 bowties and 37 bobbins worth of area.' },
+    { g: '121243121243', label: '12 decagons, ring A', note: 'One of the three unfillable rings at n = 12. No single side is blocked, so the search has to look several moves ahead.' },
+    { g: '121252122143', label: '12 decagons, ring B', note: 'Another unfillable 12-decagon ring.' },
+    { g: '122125122125', label: '12 decagons, ring C', note: 'The third unfillable 12-decagon ring. The search explores several thousand positions.' },
+    { g: '1113431212415', label: '13 decagons', note: 'Unfillable. Some void edges admit only one tile, so the search ends quickly.' }
+  ]},
+  { group: 'Can be filled', items: [
+    { g: '11111', label: '5 decagons', note: 'The void is a regular decagon, filled by one bowtie and three bobbins.' },
+    { g: '11134121144', label: '11 decagons', note: 'Fillable with 5 bowties and 9 bobbins.' },
+    { g: '111352113134', label: '12 decagons, fillable', note: 'A 12-decagon ring that does fill. 279 of the 282 valid rings at n = 12 do.' },
+    { g: '111341311325', label: '12 decagons, fillable (larger void)', note: 'Fillable with 7 bowties and 14 bobbins.' }
+  ]}
+];
+const $ = id => document.getElementById(id);
+const sel = $('preset');
+PRESETS.forEach(grp => {
+  const og = document.createElement('optgroup'); og.label = grp.group;
+  grp.items.forEach(it => { const o = document.createElement('option'); o.value = it.g; o.textContent = it.label; og.appendChild(o); });
+  sel.appendChild(og);
+});
+function noteFor(g) { for (const grp of PRESETS) for (const it of grp.items) if (it.g === g) return it.note; return ''; }
+
+let ring = null, stack = [], placed = [], need = [], cache = null, selCorner = null, candIdx = 0, job = null;
+const fmt = x => x.toFixed(3);
+const polyStr = pts => pts.map(p => fmt(p[0]) + ',' + fmt(p[1])).join(' ');
+
+function loadRing(codeStr) {
+  const g = parseGap(codeStr);
+  const R = buildRing(g);
+  if (R.error) { $('pmsg').textContent = R.error; $('pmsg').className = 'hint err'; return false; }
+  stopJob();
+  ring = R; stack = [R.void]; placed = []; selCorner = null; candIdx = 0;
+  need = neededCounts(R.voidArea);
+  $('gap').value = g.join('');
+  $('pmsg').className = 'hint'; $('pmsg').textContent = noteFor(g.join(''));
+  setStatus('', '');
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  const bb = bboxOf(R.void); const m = 1.3;
+  ring.view = [bb[0] - m, -(bb[3] + m), bb[2] - bb[0] + 2 * m, bb[3] - bb[1] + 2 * m];
+  refresh();
+  return true;
+}
+function curR() { return stack[stack.length - 1]; }
+function recompute() {
+  const R = curR(); const rings = normRings(R), bb = bboxOf(R.length ? R : ring.void);
+  const corners = R.length ? cornersOf(R) : [];
+  const cands = corners.map(c => candidatesAt(R, c, bb, rings));
+  cache = { corners, cands, area: mpArea(R) };
+}
+function counts() { let u = 0, v = 0; placed.forEach(t => t.name === 'bowtie' ? u++ : v++); return [u, v]; }
+function refresh() {
+  recompute();
+  if (selCorner !== null && (selCorner >= cache.corners.length || !cache.cands[selCorner].length)) selCorner = null;
+  if (selCorner !== null && candIdx >= cache.cands[selCorner].length) candIdx = 0;
+  draw(); panel();
+}
+function draw() {
+  const svg = $('svg'); const V = ring.view;
+  svg.setAttribute('viewBox', V.join(' '));
+  let h = '<g transform="scale(1,-1)">';
+  ring.decs.forEach(d => { h += `<polygon points="${polyStr(d)}" fill="var(--deca)" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke"/>`; });
+  ring.bows.forEach(b => { h += `<polygon points="${polyStr(b)}" fill="var(--bowctx)" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke"/>`; });
+  const vr = ring.void[0][0];
+  h += `<polygon points="${polyStr(vr)}" fill="var(--void)" stroke="none"/>`;
+  placed.forEach(t => { h += `<polygon points="${polyStr(t.pts)}" fill="var(--${t.name === 'bowtie' ? 'bow' : 'bob'})" stroke="var(--void)" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`; });
+  h += `<polygon points="${polyStr(vr)}" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+  if (selCorner !== null) {
+    const t = cache.cands[selCorner][candIdx];
+    h += `<polygon points="${polyStr(t.pts)}" fill="var(--${t.name === 'bowtie' ? 'bow' : 'bob'})" fill-opacity=".6" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round" vector-effect="non-scaling-stroke" data-ghost="1" style="cursor:pointer"/>`;
+  }
+  cache.corners.forEach((c, i) => {
+    const n = cache.cands[i].length, dead = n === 0, forced = n === 1, on = selCorner === i;
+    const fill = dead ? 'var(--dead)' : forced ? 'var(--ink)' : 'var(--panel)', stroke = dead ? 'var(--dead)' : 'var(--ink)';
+    const txt = dead ? 'var(--panel)' : forced ? 'var(--panel)' : 'var(--ink)';
+    h += `<g data-corner="${i}" style="cursor:pointer" tabindex="0" role="button" aria-label="Corner ${i + 1}: ${n} tile${n === 1 ? '' : 's'} fit">`;
+    if (on) h += `<circle cx="${fmt(c.v[0])}" cy="${fmt(c.v[1])}" r="0.36" fill="none" stroke="var(--accent)" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`;
+    h += `<circle cx="${fmt(c.v[0])}" cy="${fmt(c.v[1])}" r="0.5" fill="transparent"/>`;
+    h += `<circle cx="${fmt(c.v[0])}" cy="${fmt(c.v[1])}" r="0.2" fill="${fill}" stroke="${stroke}" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`;
+    h += `<text transform="translate(${fmt(c.v[0])},${fmt(c.v[1])}) scale(1,-1)" text-anchor="middle" dominant-baseline="central" font-size="0.22" font-family="IBM Plex Sans,sans-serif" font-weight="600" fill="${txt}" pointer-events="none">${n}</text></g>`;
+  });
+  h += '</g>';
+  svg.innerHTML = h;
+}
+function panel() {
+  const [u, v] = counts(); const area = cache.area;
+  $('f-n').textContent = ring.n; $('f-g').textContent = ring.g.join('');
+  $('f-a').textContent = ring.voidArea.toFixed(3);
+  const nd = need[0] || [NaN, NaN];
+  $('f-need').textContent = need.length ? `${nd[0]} bowties, ${nd[1]} bobbins` : 'not a whole number of tiles';
+  $('f-placed').textContent = `${u} bowties, ${v} bobbins`;
+  if (need.length) {
+    const lu = nd[0] - u, lv = nd[1] - v;
+    $('f-left').textContent = (lu < 0 || lv < 0) ? 'you have used too many of one kind' : `${lu} bowties, ${lv} bobbins`;
+    $('f-left').style.color = (lu < 0 || lv < 0) ? 'var(--dead)' : '';
+  }
+  $('prog').style.width = (100 * (1 - area / ring.voidArea)).toFixed(1) + '%';
+  const dead = cache.cands.findIndex(c => !c.length);
+  const empty = area < EPS_A;
+  if (!job) {
+    const sticky = $('status').dataset.sticky === '1';
+    if (empty) { if (!sticky) setStatus('good', 'The void is completely filled.'); }
+    else if (dead >= 0) setStatus('bad', 'Dead corner (red): no tile can cover it. This position cannot be completed. Undo to go back.');
+    else if (!sticky) setStatus('', '');
+  }
+  // corner chooser
+  if (selCorner === null) {
+    $('csel').textContent = empty ? 'Nothing left to cover.' : 'Click a dot on the drawing.'; $('csel').className = 'msg cand';
+    ['prev', 'next', 'place'].forEach(id => $(id).disabled = true);
+  } else {
+    const L = cache.cands[selCorner], t = L[candIdx], deg = Math.round(cache.corners[selCorner].alpha * 180 / Math.PI);
+    $('csel').textContent = `Corner of ${deg}°. ${L.length} tile${L.length === 1 ? '' : 's'} fit. Showing ${candIdx + 1} of ${L.length}: a ${t.name}.`;
+    $('csel').className = 'msg cand';
+    $('prev').disabled = $('next').disabled = L.length < 2; $('place').disabled = !!job;
+  }
+  $('undo').disabled = placed.length === 0 || !!job; $('reset').disabled = placed.length === 0 || !!job;
+  $('forced').disabled = empty || !!job; $('search').disabled = empty || !!job; $('stop').disabled = !job;
+}
+function setStatus(cls, text, sticky) { const s = $('status'); s.className = 'msg ' + cls; s.textContent = text; s.dataset.sticky = sticky ? '1' : ''; }
+
+function place(t) {
+  try { const R2 = subtractTile(curR(), t.pts); stack.push(R2); placed.push({ name: t.name, pts: t.pts }); }
+  catch (e) { setStatus('bad', 'The geometry routine could not process that move. Try a different tile.', true); return false; }
+  return true;
+}
+function undo() { if (!placed.length || job) return; placed.pop(); stack.pop(); selCorner = null; candIdx = 0; setStatus('', ''); refresh(); }
+function resetAll() { if (job) return; stack = [ring.void]; placed = []; selCorner = null; candIdx = 0; setStatus('', ''); refresh(); }
+
+$('svg').addEventListener('click', e => {
+  if (job) return;
+  const gh = e.target.closest('[data-ghost]');
+  if (gh && selCorner !== null) { doPlace(); return; }
+  const g = e.target.closest('[data-corner]');
+  if (g) { const i = +g.dataset.corner; if (cache.cands[i].length) { selCorner = i; candIdx = 0; setStatus('', ''); } else { selCorner = null; setStatus('bad', 'That corner is dead: no bowtie or bobbin fits there.', true); } refresh(); }
+});
+$('svg').addEventListener('keydown', e => {
+  const g = e.target.closest && e.target.closest('[data-corner]');
+  if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
+});
+function doPlace() {
+  if (selCorner === null || job) return;
+  const t = cache.cands[selCorner][candIdx]; setStatus('', '');
+  if (place(t)) { selCorner = null; candIdx = 0; }
+  refresh();
+}
+$('place').onclick = doPlace;
+$('prev').onclick = () => { const n = cache.cands[selCorner].length; candIdx = (candIdx + n - 1) % n; draw(); panel(); };
+$('next').onclick = () => { const n = cache.cands[selCorner].length; candIdx = (candIdx + 1) % n; draw(); panel(); };
+$('undo').onclick = undo; $('reset').onclick = resetAll;
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input,select,textarea')) return;
+  if (selCorner !== null && e.key === 'ArrowRight') { $('next').click(); }
+  else if (selCorner !== null && e.key === 'ArrowLeft') { $('prev').click(); }
+  else if (e.key === 'Enter' && selCorner !== null && !e.target.closest('button,[data-corner]')) { doPlace(); }
+  else if ((e.key === 'z' || e.key === 'Z') && !e.ctrlKey && !e.metaKey) { undo(); }
+});
+
+$('forced').onclick = () => {
+  if (job) return; let k = 0;
+  for (let it = 0; it < 400; it++) {
+    recompute();
+    if (cache.area < EPS_A) break;
+    if (cache.cands.some(c => !c.length)) break;
+    const i = cache.cands.findIndex(c => c.length === 1);
+    if (i < 0) break;
+    if (!place(cache.cands[i][0])) break; k++;
+  }
+  selCorner = null; candIdx = 0;
+  setStatus('', k ? `Placed ${k} forced tile${k === 1 ? '' : 's'}.` : 'No corner has exactly one tile that fits.', true);
+  refresh();
+};
+
+function stopJob() { if (job) { job.ctx.stop = true; clearTimeout(job.timer); job = null; } }
+$('stop').onclick = () => { if (job) { job.ctx.stop = true; } };
+$('search').onclick = () => {
+  if (job) return;
+  const ctx = { nodes: 0, stop: false }; const it = solveGen(curR(), ctx); const t0 = performance.now();
+  job = { ctx, timer: null }; selCorner = null; setStatus('', 'Searching…', true); panel();
+  const step = () => {
+    if (!job) return;
+    const stopAt = performance.now() + 40; let r;
+    try { do { r = it.next(); } while (!r.done && performance.now() < stopAt); }
+    catch (e) { job = null; setStatus('bad', 'The geometry routine failed during the search, so no verdict. Try again or pick another position.', true); refresh(); return; }
+    if (!r.done) {
+      setStatus('', `Searching… ${ctx.nodes.toLocaleString()} positions explored.`, true);
+      job.timer = setTimeout(step, 0); return;
+    }
+    const secs = ((performance.now() - t0) / 1000).toFixed(1);
+    job = null;
+    if (r.value === 'STOP') { setStatus('', `Stopped after ${ctx.nodes.toLocaleString()} positions. No verdict.`, true); }
+    else if (r.value === null) { setStatus('bad', `No way to complete this position. The search covered all ${ctx.nodes.toLocaleString()} positions it needed (${secs} s).`, true); }
+    else {
+      let ok = true; for (const t of r.value) { if (!place(t)) { ok = false; break; } }
+      setStatus(ok ? 'good' : 'bad', ok ? `Completed with ${r.value.length} more tile${r.value.length === 1 ? '' : 's'} after ${ctx.nodes.toLocaleString()} positions (${secs} s). Undo to step back through it.` : 'A tiling was found but could not be drawn.', true);
+    }
+    refresh();
+  };
+  job.timer = setTimeout(step, 0);
+};
+
+sel.onchange = () => loadRing(sel.value);
+$('build').onclick = () => { const v = $('gap').value; const hit = [...sel.options].find(o => o.value === v.replace(/[^0-9]/g, '')); if (hit) sel.value = hit.value; else sel.selectedIndex = -1; loadRing(v); };
+$('gap').addEventListener('keydown', e => { if (e.key === 'Enter') $('build').click(); });
+{ const g = new URLSearchParams(location.search).get('g') || '43212134321213'; sel.value = g; $('gap').value = sel.value ? '' : g; loadRing(g); }
+</script>
+</body>
+</html>

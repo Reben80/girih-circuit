@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The narrow passage</title>
+<link rel="stylesheet" href="style.css">
+<script src="girih.js"></script>
+</head>
+<body>
+<div class="row" id="b"></div>
+<svg id="s" role="img" aria-label="Side AB of decagon 0, the facing decagon 7, and one tile"></svg>
+<div class="row"><label>passage height <input type="range" id="h" min="0.05" max="2.2" step="0.001"><output id="ho"></output></label><label>sideways shift <input type="range" id="x" min="-1.5" max="1.5" step="0.001"><output id="xo"></output></label><button id="reset">As in the paper</button></div>
+<p class="msg out" id="m1"></p>
+<p class="msg out" id="m2"></p>
+<script>
+const st = new Stage($('s'), -2.6, 2.6, -0.75, 2.2), rho = TAU * TAU * S36, A = S36 / TAU, DELTA = (7 - 4 * TAU) / 2;
+let o = 0, h = A, x = DELTA;
+for (let i = 0; i < 6; i++) { const b = document.createElement('button'); b.textContent = (i < 3 ? 'Bowtie ' : 'Bobbin ') + (i % 3 + 1); b.onclick = () => { o = i; draw(); }; $('b').append(b); }
+function draw() {
+  $('h').value = h; $('x').value = x; $('ho').textContent = num(h, 3); $('xo').textContent = num(x, 3);
+  st.clear();
+  const low = decagon([0, -rho]), up = decagon([x, h + rho]), t = i => tile(i, 0, [-0.5, 0]);
+  st.piece(low); st.piece(up);
+  const T = t(o), hits = [0, 1, 2, 3, 4, 5].map(i => overlap(t(i), up));
+  st.piece(T, { opacity: 0.85 });
+  const id = st.el('clipPath', { id: 'c' }); id.append(st.poly(up.pts)); 
+  T.parts.forEach(p => st.poly(p, 'var(--red)', 'none', 0, { opacity: 0.6, 'clip-path': 'url(#c)' }));
+  st.line([-0.5, 0], [0.5, 0], 'var(--ink)', 1); st.line([x - 0.5, h], [x + 0.5, h], 'var(--ink)', 1);
+  st.text([-0.62, -0.12], 'A', 3); st.text([0.62, -0.12], 'B', 3); st.text([0, -0.45], 'decagon 0', 2.6); st.text([x, Math.min(h + 0.9, 2.05)], 'decagon 7', 2.6);
+  if (Math.abs(x) < 0.5) { st.dot([0, h], 'white', 0.9, { stroke: 'var(--red)', 'stroke-width': 0.4 * st.unit }); st.text([0.16, h + 0.11], 'Q', 3, 'var(--red)'); }
+  [...$('b').children].forEach((b, i) => { b.setAttribute('aria-pressed', i === o); b.className = i === o ? '' : hits[i] > 1e-6 ? 'bad' : 'good'; });
+  $('m1').innerHTML = hits[o] > 1e-6 ? `This tile overlaps decagon 7 (red). Overlap area: <b>${num(hits[o])}</b>.` : 'This tile does not overlap decagon 7.';
+  const free = hits.filter(a => a <= 1e-6).length;
+  verdict($('m2'), !free, free ? `${free} of the 6 tiles fit under decagon 7 (green buttons), so this passage does not block side AB.` : 'All 6 tiles overlap decagon 7. No tile fits on side AB, so the void cannot be filled.');
+}
+$('h').oninput = e => { h = +e.target.value; draw(); }; $('x').oninput = e => { x = +e.target.value; draw(); };
+$('reset').onclick = () => { h = A; x = DELTA; draw(); };
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steps on a clock</title>
+<link rel="stylesheet" href="style.css">
+<script src="girih.js"></script>
+</head>
+<body>
+<svg id="s" role="img" aria-label="A clock with n hours and the path of repeated steps"></svg>
+<div class="row"><label>hours n <input type="range" id="n" min="2" max="24" value="10"><output id="no"></output></label><label>step a <input type="range" id="a" min="0" max="9" value="4"><output id="ao"></output></label></div>
+<p class="msg out" id="m1"></p>
+<p class="msg out" id="m2"></p>
+<script>
+const st = new Stage($('s'), -1.9, 1.9, -1.25, 1.25);
+function draw() {
+  const n = +$('n').value; $('a').max = n - 1; const a = +$('a').value, g = gcd(a, n), order = n / g;
+  $('no').textContent = n; $('ao').textContent = a; st.clear();
+  const at = k => [Math.sin(2 * Math.PI * k / n), Math.cos(2 * Math.PI * k / n)], visited = [...Array(order).keys()].map(i => i * a % n);
+  st.dot([0, 0], '#f7fafc', 100 / 3.8, { stroke: 'var(--line)', 'stroke-width': 0.3 * st.unit });
+  if (order > 2) st.poly(visited.map(at), 'rgba(79,191,174,.22)', 'var(--green)', 0.4, { 'fill-rule': 'evenodd' });
+  else if (order === 2) st.line(at(0), at(a), 'var(--green)', 0.5);
+  for (let k = 0; k < n; k++) { st.dot(at(k), visited.includes(k) ? 'var(--bob)' : 'var(--dec)', 2.7, { stroke: 'var(--ink)', 'stroke-width': 0.2 * st.unit }); st.text(at(k), k, 2.7); }
+  $('m1').innerHTML = `Multiples of ${a}: <b>${visited.join(', ')}</b>, and back to 0. The order is ${n} / gcd(${a}, ${n}) = <b>${order}</b>.`;
+  let inv = -1; for (let b = 0; b < n; b++) if (a * b % n === 1) inv = b;
+  verdict($('m2'), g === 1, g === 1 ? `${a} generates the whole group. It is a unit of the ring: ${a} · ${inv} ≡ 1 (mod ${n}).` : a === 0 ? '0 generates only the subgroup {0}.' : `A subgroup with ${order} elements. ${a} is a zero divisor: ${a} · ${order} ≡ 0 (mod ${n}).`);
+}
+$('n').oninput = $('a').oninput = draw; draw();
+</script>
+</body>
+</html>

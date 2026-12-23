@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Separating line</title>
+<link rel="stylesheet" href="style.css">
+<script src="girih.js"></script>
+</head>
+<body>
+<svg id="s" role="group" aria-label="A decagon and a movable tile"></svg>
+<div class="row"><button id="k">Change tile</button><button id="t">Turn by 36°</button></div>
+<p class="msg out" id="m1"></p>
+<script>
+const st = new Stage($('s'), -4.5, 4.5, -3, 3), D = decagon([-1.2, 0]); let c = [2, 0.4], kind = 3, turn = 0;
+function draw() {
+  st.clear();
+  const t0 = tile(kind, turn, [0, 0]), m = t0.pts.reduce((a, b) => add(a, b)).map(v => v / 6), T = tile(kind, turn, add(c, m, -1)), a = overlap(D, T);
+  st.piece(D);
+  st.piece(T, { class: 'handle' });
+  const lines = T.parts.map(p => {
+    for (const [P, Q] of [[D.pts, p], [p, D.pts]]) for (let i = 0; i < P.length; i++) { const u = P[i], e = add(P[(i + 1) % P.length], u, -1); if (Q.every(q => cross(e, add(q, u, -1)) <= 1e-9)) return [u, e]; }
+    return null;
+  });
+  if (lines.every(Boolean)) lines.forEach(([u, e]) => st.line(add(u, e, -8), add(u, e, 9), 'var(--red)', 0.4, { 'stroke-dasharray': `${1.5 * st.unit}` }));
+  st.handle(c, 'var(--red)', 'tile', q => { c = [Math.max(-4, Math.min(4, q[0])), Math.max(-2.6, Math.min(2.6, q[1]))]; draw(); });
+  if (a > 1e-6) verdict($('m1'), false, `Overlap, with area ${num(a)}. No separating line exists${kind === 0 ? ' for at least one half of the bowtie' : ''}.`);
+  else verdict($('m1'), true, kind === 0 ? 'No overlap. The bowtie is cut at its waist, and each half has its own separating line.' : 'No overlap. The dashed line runs along a side of one of the pieces.');
+}
+$('k').onclick = () => { kind = 3 - kind; draw(); }; $('t').onclick = () => { turn = mod(turn + 1, 10); draw(); }; draw();
+</script>
+</body>
+</html>

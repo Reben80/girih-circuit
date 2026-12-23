@@ -47,6 +47,7 @@
 <li><p>An <em>example</em> shows an idea at work. A <em>checkpoint</em> asks you to do so.</p></li>
 <li><p>A <em>historical note</em>, <em>remark</em> or <em>warning</em> gives background, or points out a trap.</p></li>
 </ul></p></paragraphs>
+<paragraphs><title>Interactive figures and quick checks</title><p>On the website, many figures are <em>interactive</em>: drag a point, move a slider, or press a button, and the numbers follow. Each comes with a short list of things to try. The PDF shows a still picture instead. Every section ends with a <em>quick check</em> of one or two questions, and the website tells you at once whether your answer is right, and why. In Chapter <xref ref="paper" text="global"/> you can try to fill a ring yourself, in Figure<nbsp/><xref ref="fig-app-tester" text="global"/>.</p></paragraphs>
 <paragraphs><title>A plan for twelve weeks</title><p>At three or four hours a week:</p>
 <p><ol><li><p>Weeks 1 to 7: one foundation chapter each week, with its problems.</p></li>
 <li><p>Weeks 8 and 9: Chapter <xref ref="paper" text="global"/>. Section <xref ref="paper-section-4" text="global"/> is the heart of the book, so give it a full week.</p></li>
@@ -55,6 +56,10 @@
 </ol></p>
 <p>If you are in a hurry, this shorter path is enough for the main proof: Sections <xref ref="les-angles" text="global"/>, <xref ref="sec-corners" text="global"/>, <xref ref="les-golden" text="global"/>, <xref ref="les-trig" text="global"/>, <xref ref="les-vectors" text="global"/>, <xref ref="les-complex" text="global"/>, <xref ref="sec-ten" text="global"/>, <xref ref="les-clock" text="global"/> and <xref ref="sec-impossible" text="global"/>, and then Chapter <xref ref="paper" text="global"/>.</p></paragraphs>
 <p>A printable <dataurl source="downloads/study-guide.pdf">PDF</dataurl> and its <dataurl source="downloads/study-guide-latex.zip">LaTeX source</dataurl> are available. In the PDF, all solutions are collected at the end.</p>
+</preface>
+<preface xml:id="about-this-book"><title>About this book</title>
+<p>This book was written with the help of Claude, an AI model made by Anthropic. Claude drafted the text, the exercises, the figures and the interactive pages. If you find a mistake, please tell the author.</p>
+<p>What this book and the paper say about the 2009 article by Robert Dewar has not yet been compared with the article itself. The proofs do not depend on it: every theorem here is about rings that are defined completely in this book.</p>
 </preface>
 <preface xml:id="symbols-and-words-to-look-up"><title>Symbols and words</title>
 <p>Come back here whenever a symbol is unfamiliar. All side lengths are 1.</p>

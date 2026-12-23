@@ -24,11 +24,23 @@
 <proof><p>There are <m>n</m> turns, so they add up to <m>n\cdot180\dg</m> minus the sum of the interior angles. By Theorem<nbsp/><xref ref="thm-angle-sum" text="global"/> this is <m>n\cdot180\dg-(n-2)\cdot180\dg=360\dg</m>.</p></proof>
 </theorem>
 <figure xml:id="fig-turning"><caption>Two ways to count angles: cut into triangles, or add up the turns.</caption><image source="figures/27_turning" width="92%"><shortdescription>A pentagon cut into three triangles, and the same pentagon with its five turning angles marked in red.</shortdescription></image></figure>
+<figure xml:id="fig-app-polygon"><caption>Interactive: drag the red corners. Red turns go left, blue turns go right.</caption><interactive xml:id="fig-app-polygon-app" iframe="interactive/polygon.html" width="100%" aspect="620:520"><static><image source="figures/app-polygon.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
+<paragraphs><title>Try this</title><p><ol><li><p>Drag the corners and watch the sum of the turns. Can you change it?</p></li>
+<li><p>Press <q>Make a dent</q>. One turn is now negative. What is the interior angle at that corner?</p></li>
+</ol></p></paragraphs>
 <p>The second form is the one the paper uses. A ring of decagons is a closed walk, so its turns must also add up to one full turn.</p>
 <exercise xml:id="chk-turn"><statement><p>A closed walk makes left turns of <m>72\dg</m>, <m>72\dg</m>, <m>72\dg</m>, <m>72\dg</m> and one more turn. How large is the last turn? What shape is this if all steps have length 1?</p></statement>
 <hint><p>The turns add up to <m>360\dg</m>.</p></hint>
 <solution><p>The last turn is <m>360\dg-288\dg=72\dg</m>. All steps and all turns are equal, so the shape is a regular pentagon.</p></solution>
 </exercise>
+<reading-questions xml:id="quiz-les-angles"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-les-angles-1"><statement><p>What is the angle sum of a polygon with 8 sides?</p></statement><choices randomize="yes"><choice correct="no"><statement><p><m>1440\dg</m></p></statement><feedback><p>That is <m>8\cdot180\dg</m>. Subtract 2 from the number of sides first.</p></feedback></choice>
+<choice correct="yes"><statement><p><m>1080\dg</m></p></statement><feedback><p>Right: <m>(8-2)\cdot180\dg=1080\dg</m>.</p></feedback></choice>
+<choice correct="no"><statement><p><m>360\dg</m></p></statement><feedback><p>That is the sum of the turning angles.</p></feedback></choice>
+</choices></exercise>
+<exercise xml:id="quiz-les-angles-2"><statement><p>A corner has interior angle <m>216\dg</m>. What is its turning angle?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p><m>-36\dg</m></p></statement><feedback><p>Right: <m>180\dg-216\dg=-36\dg</m>, a turn to the right.</p></feedback></choice>
+<choice correct="no"><statement><p><m>36\dg</m></p></statement><feedback><p>The size is right, but the direction is not. The angle is larger than <m>180\dg</m>.</p></feedback></choice>
+<choice correct="no"><statement><p><m>144\dg</m></p></statement><feedback><p>That is <m>360\dg-216\dg</m>, the angle outside the polygon.</p></feedback></choice>
+</choices></exercise></reading-questions>
 </section>
 <section xml:id="sec-three-tiles"><title>The three tiles</title>
 <figure xml:id="fig-shapes"><caption>The three shapes and their corner angles. All sides have length 1.</caption><image source="figures/01_shapes" width="90%"><shortdescription>A bowtie with corners of 72 and 216 degrees, a bobbin with corners of 72 and 144 degrees, and a regular decagon with corners of 144 degrees.</shortdescription></image></figure>
@@ -42,11 +54,23 @@
 </example>
 <p>In turning angles, the bowtie turns by <m>108\dg,108\dg,-36\dg,108\dg,108\dg,-36\dg</m>, and the bobbin by <m>108\dg,36\dg,36\dg,108\dg,36\dg,36\dg</m>. Every turn is a multiple of <m>36\dg</m>. So if one side of a tile points in a direction that is a multiple of <m>36\dg</m>, then all its sides do. This is why ten directions are enough for the whole paper.</p>
 <historical><title>The girih tiles</title><p><em>Girih</em> is a Persian word for <q>knot</q>. It names the interlaced star-and-polygon patterns of medieval Islamic architecture. In 2007 Peter Lu and Paul Steinhardt described a set of five equal-sided tiles that can produce many of these patterns: the decagon, the pentagon, a rhombus, the bobbin and the bowtie. You will see all five in Figure<nbsp/><xref ref="fig-penrose" text="global"/>.</p></historical>
+<reading-questions xml:id="quiz-sec-three-tiles"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-three-tiles-1"><statement><p>Which tile is not convex?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>The bobbin</p></statement><feedback><p>Its angles are <m>72\dg</m> and <m>144\dg</m>, all less than <m>180\dg</m>.</p></feedback></choice>
+<choice correct="yes"><statement><p>The bowtie</p></statement><feedback><p>Right. It has two corners of <m>216\dg</m>.</p></feedback></choice>
+<choice correct="no"><statement><p>The decagon</p></statement><feedback><p>All its angles are <m>144\dg</m>.</p></feedback></choice>
+</choices></exercise>
+<exercise xml:id="quiz-sec-three-tiles-2"><statement><p>Why do the sides of a tile point only in ten directions?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>Because the decagon has ten sides</p></statement><feedback><p>The decagon is one example. The reason must work for every tile.</p></feedback></choice>
+<choice correct="yes"><statement><p>Because every turn is a multiple of <m>36\dg</m></p></statement><feedback><p>Right. Ten such turns make a full circle.</p></feedback></choice>
+<choice correct="no"><statement><p>Because all sides have length 1</p></statement><feedback><p>Length does not restrict direction.</p></feedback></choice>
+</choices></exercise></reading-questions>
 </section>
 <section xml:id="les-convex"><title>Convex shapes, interiors and disks</title>
 <definition xml:id="def-convex"><title>Convex</title><statement><p>A set in the plane is <term>convex</term> if, for any two of its points, the whole segment between them lies in the set.</p></statement></definition>
 <p>The bobbin and the decagon are convex. The bowtie is not, because of its two corners of <m>216\dg</m>. A polygon is convex exactly when all its interior angles are at most <m>180\dg</m>.</p>
 <figure xml:id="fig-convex"><caption>Left and middle: convex and not convex. Right: two convex pieces separated by a line along a side.</caption><image source="figures/28_convex" width="95%"><shortdescription>A bobbin containing a segment, a bowtie with a segment that leaves it at the waist, and a decagon and a bobbin with a dashed line between them.</shortdescription></image></figure>
+<figure xml:id="fig-app-separate"><caption>Interactive: drag the tile. When the pieces do not overlap, a side of one of them gives a separating line.</caption><interactive xml:id="fig-app-separate-app" iframe="interactive/separate.html" width="100%" aspect="620:520"><static><image source="figures/app-separate.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
+<paragraphs><title>Try this</title><p><ol><li><p>Slide the tile along the decagon, as close as possible without overlap. Which side gives the line?</p></li>
+<li><p>Press <q>Change tile</q>. The bowtie is not convex, so it needs two lines, one for each half.</p></li>
+</ol></p></paragraphs>
 <definition xml:id="def-interior"><title>Interior and boundary</title><statement><p>A point is in the <term>interior</term> of a region if some small disk around it lies in the region. A point of the region that is not in the interior is on its <term>boundary</term>. Two regions <term>overlap</term> if their interiors have a common point. They <term>touch</term> if they have a common point but do not overlap.</p></statement></definition>
 <p>The difference matters. Tiles that lie next to each other share boundary points, which is allowed. They may not share interior points.</p>
 <theorem xml:id="thm-separation"><title>Separating line</title><statement><p>If two convex polygons do not overlap, then there is a line with one polygon on each side of it. The line can be chosen along a side of one of the two polygons.</p></statement>
@@ -59,6 +83,13 @@
 <hint><p>Compare with <m>2\cdot1.618</m>.</p></hint>
 <solution><p><m>2\cdot1.618=3.236</m>. At distance 3.3 they cannot touch. At distance 3.2 the test says nothing: the disks overlap, but the decagons may or may not. The test is sufficient, not necessary.</p></solution>
 </exercise>
+<reading-questions xml:id="quiz-les-convex"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-les-convex-1"><statement><p>Two tiles share a whole side and nothing else. Do they overlap?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>Yes, they have common points</p></statement><feedback><p>Common boundary points are allowed. Overlapping means common interior points.</p></feedback></choice>
+<choice correct="yes"><statement><p>No, they only touch</p></statement><feedback><p>Right. The shared points are on the boundary of both.</p></feedback></choice>
+</choices></exercise>
+<exercise xml:id="quiz-les-convex-2"><statement><p>Two disks around two pieces overlap. What follows?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>The pieces overlap</p></statement><feedback><p>The disks are larger than the pieces, so the pieces may be apart.</p></feedback></choice>
+<choice correct="yes"><statement><p>Nothing about the pieces</p></statement><feedback><p>Right. The disk test can only show that pieces do <em>not</em> meet.</p></feedback></choice>
+<choice correct="no"><statement><p>The pieces touch</p></statement><feedback><p>They may or may not.</p></feedback></choice>
+</choices></exercise></reading-questions>
 </section>
 <section xml:id="sec-corners"><title>Corners around a point</title>
 <p>Where tiles meet around a point, their angles must add up to <m>360\dg</m>. This simple bookkeeping already proves a famous theorem.</p>
@@ -69,11 +100,23 @@ This can be rewritten as <m>(m-2)(n-2)=4</m>: multiply out to check.
 Here <m>n\ge3</m>, so <m>n-2</m> is a positive divisor of 4: it is 1, 2 or 4. So <m>n</m> is 3, 4 or 6.</p></proof>
 </theorem>
 <figure xml:id="fig-regular"><caption>The three regular tilings. The red corner shows the sum <m>360\dg</m>.</caption><image source="figures/29_regular_tilings" width="92%"><shortdescription>Tilings by triangles, squares and hexagons with one corner marked in each.</shortdescription></image></figure>
+<figure xml:id="fig-app-corners"><caption>Interactive: fill the angle at a point with the corners of the tiles.</caption><interactive xml:id="fig-app-corners-app" iframe="interactive/corners.html" width="100%" aspect="620:520"><static><image source="figures/app-corners.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
+<paragraphs><title>Try this</title><p><ol><li><p>Find all ways to fill <m>360\dg</m>, if the order does not matter.</p></li>
+<li><p>Press <q>On a straight side</q>, and try to fill <m>180\dg</m>.</p></li>
+</ol></p></paragraphs>
 <p>Regular pentagons are missing: <m>360/108</m> is not a whole number. Shapes with five-fold symmetry are awkward in the plane, and that is the source of all the interest in this book.</p>
 <proposition xml:id="prop-72"><title>Corners of the filling tiles</title><statement><p>Every corner of a bowtie or a bobbin is a multiple of <m>72\dg</m>. Such corners can fill an angle of <m>360\dg</m>, but never an angle of <m>180\dg</m>.</p></statement>
 <proof><p>The corners are <m>72\dg</m>, <m>144\dg=2\cdot72\dg</m> and <m>216\dg=3\cdot72\dg</m>. Any sum of them is a multiple of <m>72\dg</m>. Now <m>360=5\cdot72</m>, while <m>180/72=2.5</m> is not a whole number.</p></proof>
 </proposition>
 <p>Remember this proposition. It is the reason why, in the paper, tiles must meet side to side with corners matched. It becomes Lemma 2.</p>
+<reading-questions xml:id="quiz-sec-corners"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-corners-1"><statement><p>Which angle can be filled with corners of <m>72\dg</m>, <m>144\dg</m> and <m>216\dg</m>?</p></statement><choices randomize="yes"><choice correct="no"><statement><p><m>180\dg</m></p></statement><feedback><p>It is not a multiple of <m>72\dg</m>.</p></feedback></choice>
+<choice correct="yes"><statement><p><m>288\dg</m></p></statement><feedback><p>Right: <m>288=4\cdot72</m>.</p></feedback></choice>
+<choice correct="no"><statement><p><m>324\dg</m></p></statement><feedback><p><m>324/72=4.5</m> is not whole.</p></feedback></choice>
+</choices></exercise>
+<exercise xml:id="quiz-sec-corners-2"><statement><p>How many regular pentagons fit around a point without overlap?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p>3, with a gap left over</p></statement><feedback><p>Right: <m>3\cdot108\dg=324\dg</m>, which leaves <m>36\dg</m>.</p></feedback></choice>
+<choice correct="no"><statement><p>4</p></statement><feedback><p><m>4\cdot108\dg=432\dg</m> is too much.</p></feedback></choice>
+<choice correct="no"><statement><p>5</p></statement><feedback><p><m>5\cdot108\dg=540\dg</m> is far too much.</p></feedback></choice>
+</choices></exercise></reading-questions>
 </section>
 <exercises xml:id="exercises-polygons"><title>Exercises</title><introduction></introduction>
 <exercisegroup><title>Warm-up</title>

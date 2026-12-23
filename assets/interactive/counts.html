@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counting tiles by area</title>
+<link rel="stylesheet" href="style.css">
+<script src="girih.js"></script>
+</head>
+<body>
+<svg id="s" role="img" aria-label="Two bars that compare the area of the chosen tiles with the area of the void"></svg>
+<div class="row"><label>bowties u <input type="range" id="u" min="0" max="40" value="20"><output id="uo"></output></label><label>bobbins v <input type="range" id="v" min="0" max="25" value="12"><output id="vo"></output></label><button id="c">Closest other pair</button></div>
+<p class="msg out" id="m1"></p>
+<p class="msg" id="m2"></p>
+<script>
+const st = new Stage($('s'), 0, 44, 0, 20), goal = 12 + 17 * TAU;
+function draw() {
+  const u = +$('u').value, v = +$('v').value, a = u + v * TAU, d = a - goal, W = 42 / 82; $('uo').textContent = u; $('vo').textContent = v; st.clear();
+  const bar = (y, x, w, f) => st.poly([[x, y], [x + w, y], [x + w, y + 3.4], [x, y + 3.4]], f, 'var(--ink)', 0.12);
+  st.text([1, 17.6], 'the void of the ring of 14: area 12 + 17τ', 3, 'var(--ink)', { 'text-anchor': 'start' }); bar(12.6, 1, goal * W, 'var(--void)');
+  st.text([1, 9.4], 'your tiles', 3, 'var(--ink)', { 'text-anchor': 'start' });
+  for (let i = 0; i < u; i++) bar(4.4, 1 + i * W, W, 'var(--bow)'); for (let i = 0; i < v; i++) bar(4.4, 1 + (u + i * TAU) * W, TAU * W, 'var(--bob)');
+  st.line([1 + goal * W, 3.4], [1 + goal * W, 16.6], 'var(--red)', 0.4, { 'stroke-dasharray': st.unit });
+  $('m1').innerHTML = `${u} + ${v}τ = ${num(a, 4)}, &nbsp; void: ${num(goal, 4)}, &nbsp; difference <b>${num(d, 4)}</b>`;
+  const e = u === 12 && v === 17; $('m2').className = 'msg' + (e ? ' ok' : ''); $('m2').textContent = e ? 'Exactly right, and no other pair of whole numbers is.' : Math.abs(d) < 0.2 ? 'Very close, but not equal. Comparing coefficients says it can never be equal.' : '';
+}
+$('u').oninput = $('v').oninput = draw;
+$('c').onclick = () => { let b = 9, w; for (let u = 0; u <= 40; u++) for (let v = 0; v <= 25; v++) { const d = Math.abs(u + v * TAU - goal); if (d > 1e-9 && d < b) { b = d; w = [u, v]; } } [$('u').value, $('v').value] = w; draw(); };
+draw();
+</script>
+</body>
+</html>

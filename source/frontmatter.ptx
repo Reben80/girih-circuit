@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<frontmatter xml:id="frontmatter"><bibinfo><author><personname>Dr. Rebin Muhammad</personname><institution>Montgomery College</institution></author><date>December 23, 2026</date></bibinfo><titlepage><titlepage-items/></titlepage>
+<preface xml:id="the-paper-in-one-page"><title>The paper in one page</title>
+<p><alert>The answer:</alert> a ring of tiles can leave a hole with exactly the right area for whole tiles, and the hole can still be impossible to tile.</p>
+<p>Imagine regular ten-sided tiles (<term>decagons</term>) placed in a closed ring. Between each pair of neighbors sits a <term>bowtie</term> that locks them together. The ring surrounds an empty region, called the <term>void</term>. We are allowed to fill the void with two shapes only, the <term>bowtie</term> and the <term>bobbin</term>, as many of each as we like. No gaps, no overlaps, no cutting.</p>
+<p><alert>The question:</alert> can every such ring be filled?</p>
+<figure xml:id="fig-ring14"><caption>Left: a ring of 14 decagons and its void (green). Right: the narrow passage between decagons 0 and 7, enlarged.</caption>
+<image source="figures/07_ring14" width="100%"><shortdescription>A closed ring of 14 numbered decagons joined by bowties around an empty region, and a close-up of the narrow slot between side AB of decagon 0 and side CD of decagon 7, with the point Q on CD.</shortdescription></image>
+</figure>
+<p>The paper proves three things.</p>
+<p><ol><li><p><alert>No, not every ring.</alert> The ring of 14 decagons in Figure<nbsp/><xref ref="fig-ring14" text="global"/> cannot be filled. Its void has exactly the area of 12 bowties and 17 bobbins, so area alone does not reveal the problem. The problem is the narrow passage between decagons 0 and 7. Every tile placed on side <m>AB</m> pokes into decagon 7.</p>
+</li>
+<li><p><alert>It keeps happening.</alert> The ring can be stretched, two decagons at a time. That gives unfillable rings of every size from 14 upward.</p>
+</li>
+<li><p><alert>The first failures are at 12.</alert> A computer check of every ring with 5 to 12 decagons finds that all rings with 11 or fewer can be filled. At 12 decagons, exactly 3 of the 282 allowed rings cannot.</p>
+</li>
+</ol></p>
+<p>Together: an unfillable ring with <m>n</m> decagons exists exactly when <m>n\ge 12</m>.</p>
+<assemblage><title>One sentence to remember</title>
+<p>The right area is necessary, but it is not enough; the shape of the hole matters.</p>
+</assemblage>
+</preface>
+<preface xml:id="how-to-use-this-guide"><title>How to use this guide</title>
+<p>Everything is in one document so that everyone studying the paper shares the same words, symbols and pictures. The parts are meant to be read in order.</p>
+<tabular top="medium" bottom="medium"><col halign="left" width="22%"/><col halign="left" width="40%"/><col halign="left" width="20%"/><col halign="left" width="18%"/><row header="yes" bottom="minor"><cell><p>Chapter</p>
+</cell>
+<cell><p>What it gives you</p>
+</cell>
+<cell><p>Poster student</p>
+</cell>
+<cell><p>Instructor</p>
+</cell>
+</row>
+<row><cell><p>1. Prerequisites</p>
+</cell>
+<cell><p>Angles, golden ratio, vectors, complex numbers, clock arithmetic, area, proof ideas</p>
+</cell>
+<cell><p>Read it all, slowly</p>
+</cell>
+<cell><p>Skim</p>
+</cell>
+</row>
+<row><cell><p>2. The paper</p>
+</cell>
+<cell><p>Each section of the paper in plain words, with worked arithmetic</p>
+</cell>
+<cell><p>Read it all</p>
+</cell>
+<cell><p>Read it all</p>
+</cell>
+</row>
+<row><cell><p>3. Practice</p>
+</cell>
+<cell><p>20 exercises with full solutions</p>
+</cell>
+<cell><p>Do 1 to 14</p>
+</cell>
+<cell><p>Do 9 to 20</p>
+</cell>
+</row>
+<row><cell><p>4. Poster plan</p>
+</cell>
+<cell><p>Message, layout, captions, a spoken pitch, likely questions</p>
+</cell>
+<cell><p>Build the poster</p>
+</cell>
+<cell><p>Review it</p>
+</cell>
+</row>
+<row><cell><p>5. Going deeper</p>
+</cell>
+<cell><p>Complete proofs, what has been checked, hard questions</p>
+</cell>
+<cell><p>Optional</p>
+</cell>
+<cell><p>Read it all</p>
+</cell>
+</row>
+</tabular>
+<p>The last part, <alert>Going deeper</alert>, can be skipped on a first reading. The poster does not depend on it.</p>
+<p>A printable <dataurl source="downloads/study-guide.pdf">PDF</dataurl> and its <dataurl source="downloads/study-guide-latex.zip">LaTeX source</dataurl> are available. The PDF has the same content, with all solutions collected at the end of the Practice chapter.</p>
+<paragraphs><title>A study plan of eight sessions</title>
+<p>Each session is about an hour. Keep pencil, paper and a printout of the paper beside you.</p>
+<p><ol><li><p>The one-page summary above, then lessons <xref ref="les-angles" text="global"/> to <xref ref="les-trig" text="global"/>. Do exercises 1 to 4.</p>
+</li>
+<li><p>Lessons <xref ref="les-vectors" text="global"/> to <xref ref="les-clock" text="global"/>. Do exercises 5 to 8 (lesson <xref ref="les-area" text="global"/> helps with exercise 8).</p>
+</li>
+<li><p>Lessons <xref ref="les-area" text="global"/> to <xref ref="les-proofs" text="global"/>. Cut out paper tiles and build the ring of five.</p>
+</li>
+<li><p>The paper, Sections 1 and 2. Do exercises 9 to 11.</p>
+</li>
+<li><p>The paper, Sections 3 and 4. This is the heart. Do exercises 12 and 13.</p>
+</li>
+<li><p>The paper, Section 5. Do exercise 14.</p>
+</li>
+<li><p>The paper, Sections 6 to 8.</p>
+</li>
+<li><p>The poster plan. Give the two-minute talk out loud, without notes.</p>
+</li>
+</ol></p>
+</paragraphs>
+<paragraphs><title>What you do not need</title>
+<p>No calculus is used anywhere in the paper. From linear algebra you need only vectors, adding them, and coordinates. The rest is high-school geometry, used carefully.</p>
+</paragraphs>
+</preface>
+<preface xml:id="symbols-and-words-to-look-up"><title>Symbols and words to look up</title>
+<p>Come back here whenever a symbol is unfamiliar. All side lengths are 1.</p>
+<tabular top="medium" bottom="medium"><col halign="left" width="16%"/><col halign="left" width="70%"/><col halign="left" width="14%"/><row header="yes" bottom="minor"><cell><p>Symbol</p>
+</cell>
+<cell><p>Meaning</p>
+</cell>
+<cell><p>Value</p>
+</cell>
+</row>
+<row><cell><p><m>\tau</m> (tau)</p>
+</cell>
+<cell><p>The golden ratio, <m>(1+\sqrt5)/2</m></p>
+</cell>
+<cell><p>1.618</p>
+</cell>
+</row>
+<row><cell><p><m>s</m></p>
+</cell>
+<cell><p><m>\sin36\dg</m></p>
+</cell>
+<cell><p>0.588</p>
+</cell>
+</row>
+<row><cell><p><m>c</m></p>
+</cell>
+<cell><p><m>\cos72\dg=(\tau-1)/2</m></p>
+</cell>
+<cell><p>0.309</p>
+</cell>
+</row>
+<row><cell><p><m>\z</m> (zeta)</p>
+</cell>
+<cell><p>The unit arrow at <m>36\dg</m>; <m>\z^k</m> is the unit arrow at <m>36k\dg</m></p>
+</cell>
+<cell></cell>
+</row>
+<row><cell><p><m>\rho</m> (rho)</p>
+</cell>
+<cell><p>Apothem: distance from a decagon's center to the middle of a side, <m>\tau^2s</m></p>
+</cell>
+<cell><p>1.539</p>
+</cell>
+</row>
+<row><cell><p><m>L</m></p>
+</cell>
+<cell><p>Distance between centers of neighboring decagons, <m>\tau+2</m></p>
+</cell>
+<cell><p>3.618</p>
+</cell>
+</row>
+<row><cell><p><m>n</m></p>
+</cell>
+<cell><p>Number of decagons in the ring</p>
+</cell>
+<cell></cell>
+</row>
+<row><cell><p><m>g_i</m></p>
+</cell>
+<cell><p>Gap: how many sides of decagon <m>i</m> face the void</p>
+</cell>
+<cell><p>1 to 5</p>
+</cell>
+</row>
+<row><cell><p><m>j_i</m></p>
+</cell>
+<cell><p>Heading: direction digit (0 to 9) of the step from decagon <m>i</m> to the next</p>
+</cell>
+<cell></cell>
+</row>
+<row><cell><p><m>C_i</m></p>
+</cell>
+<cell><p>Center of decagon <m>i</m></p>
+</cell>
+<cell></cell>
+</row>
+<row><cell><p><m>d</m></p>
+</cell>
+<cell><p>Safe distance between centers, <m>\sqrt{20-5\tau}</m></p>
+</cell>
+<cell><p>3.451</p>
+</cell>
+</row>
+<row><cell><p><m>R</m></p>
+</cell>
+<cell><p>Radius of a disk that contains a bowtie</p>
+</cell>
+<cell><p>1.075</p>
+</cell>
+</row>
+<row><cell><p><m>a</m></p>
+</cell>
+<cell><p>Height of the narrow passage, <m>s/\tau</m></p>
+</cell>
+<cell><p>0.363</p>
+</cell>
+</row>
+<row><cell><p><m>\delta</m> (delta)</p>
+</cell>
+<cell><p>Sideways shift of the facing side, <m>(7-4\tau)/2</m></p>
+</cell>
+<cell><p>0.264</p>
+</cell>
+</row>
+<row><cell><p><m>Q</m></p>
+</cell>
+<cell><p>The point on the facing side straight above the middle of <m>AB</m></p>
+</cell>
+<cell></cell>
+</row>
+<row><cell><p><m>u,\ v</m></p>
+</cell>
+<cell><p>Numbers of bowties and bobbins</p>
+</cell>
+<cell></cell>
+</row>
+</tabular>
+<tabular top="medium" bottom="medium"><col halign="left" width="18%"/><col halign="left" width="82%"/><row header="yes" bottom="minor"><cell><p>Word</p>
+</cell>
+<cell><p>Meaning</p>
+</cell>
+</row>
+<row><cell><p>Bowtie</p>
+</cell>
+<cell><p>Six equal sides, pinched in the middle; corners <m>72\dg</m> and <m>216\dg</m></p>
+</cell>
+</row>
+<row><cell><p>Bobbin</p>
+</cell>
+<cell><p>Six equal sides, bulging outward; corners <m>72\dg</m> and <m>144\dg</m></p>
+</cell>
+</row>
+<row><cell><p>Decagon</p>
+</cell>
+<cell><p>Regular ten-sided polygon; corners <m>144\dg</m></p>
+</cell>
+</row>
+<row><cell><p>Connector</p>
+</cell>
+<cell><p>A bowtie used in the ring to join two decagons</p>
+</cell>
+</row>
+<row><cell><p>Circuit, ring</p>
+</cell>
+<cell><p>The closed chain of decagons and connectors</p>
+</cell>
+</row>
+<row><cell><p>Wall</p>
+</cell>
+<cell><p>All the fixed pieces of the ring</p>
+</cell>
+</row>
+<row><cell><p>Clean</p>
+</cell>
+<cell><p>No overlaps, and no touching except where pieces are joined on purpose</p>
+</cell>
+</row>
+<row><cell><p>Void</p>
+</cell>
+<cell><p>The region enclosed by the ring</p>
+</cell>
+</row>
+<row><cell><p>Filling</p>
+</cell>
+<cell><p>A set of bowties and bobbins that covers the void exactly</p>
+</cell>
+</row>
+<row><cell><p>Gap code</p>
+</cell>
+<cell><p>The list of gaps <m>g_0g_1g_2\dots</m>, a name for the ring</p>
+</cell>
+</row>
+<row><cell><p>Certificate</p>
+</cell>
+<cell><p>A written record that lets someone check a computer's answer without redoing the search</p>
+</cell>
+</row>
+</tabular>
+</preface>
+</frontmatter>

@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter xml:id="paper" xmlns:xi="http://www.w3.org/2001/XInclude"><title>The paper, step by step</title>
+<introduction><p>The headings in this part follow the section numbers of the paper, so you can read the two side by side.</p>
+</introduction>
+<section xml:id="paper-section-1"><title>Paper Section 1. The question</title>
+<p><alert>The paper asks whether finishing the wall guarantees that the inside can be tiled.</alert></p>
+<p>Girih tiles come from medieval Islamic geometric design. In 2009 Robert Dewar described joining decagons with bowties and filling the enclosed space. He drew a picture, but he did not label which sides are joined or how far apart the decagons sit. The paper therefore does two things: it fixes one precise reading of the picture, and it answers the question for that reading.</p>
+<p>This matters when you talk about the result. The honest claim is <q>under these stated rules, some rings cannot be filled</q>. It is not a claim about every possible way of joining decagons.</p>
+</section>
+<section xml:id="paper-section-2"><title>Paper Section 2. The pieces and the joint</title>
+<introduction><p><alert>Each connector is a bowtie, and each decagon plugs a corner into one of its two notches.</alert></p>
+<figure xml:id="fig-joint"><caption>Two decagons joined by a bowtie. The four shared sides are red.</caption>
+<image source="figures/04_joint" width="78%"><shortdescription>Two decagons plugged into the two notches of a bowtie, with the distance tau plus 2 between their centers.</shortdescription></image>
+</figure>
+<p>The decagon's corner is <m>144\dg</m> and the bowtie's corner at the notch is <m>216\dg</m>. They add to <m>360\dg</m>, so the fit is perfect. Each decagon shares <alert>two</alert> sides with the bowtie (red). The bowtie's top and bottom sides stay free, and one of them faces the void.</p>
+<p><alert>Coordinates.</alert> Put <m>V_0</m> at <m>(0,0)</m> and <m>V_1</m> at <m>(1,0)</m>. Going from <m>V_1</m> in direction 3 (<m>108\dg</m>) reaches <m>V_2</m>. Since <m>\cos108\dg=-c</m> and <m>\sin108\dg=\sin72\dg=\tau s</m>,
+<md>V_2=(1-c,\ \tau s),\qquad V_5=(c,\ \tau s).</md>
+The waist is the distance between them: <m>1-2c=1-(\tau-1)=2-\tau\approx0.382</m>.</p>
+<p><alert>The center distance.</alert> Walk from one center to the next: out to the corner (<m>\tau</m>), across the waist (<m>2-\tau</m>), in to the other center (<m>\tau</m>).
+<md>L=\tau+(2-\tau)+\tau=\tau+2\approx3.618,\qquad L^2=5+5\tau .</md>
+This is called the <em>short span</em>, because the decagons sit close together.</p>
+<p><alert>The rules for a clean ring.</alert> The decagons are joined in a cycle by bowties. No two pieces overlap. Pieces touch only where they are joined on purpose, not even at a stray corner. The filling tiles inside the void do not have to obey the no-touching rule; it applies only to the wall.</p>
+</introduction>
+<subsection xml:id="paper-section-2-1"><title>Paper Section 2.1. Gaps and headings</title>
+<p><alert>A ring is completely described by a short list of digits, its gap code.</alert></p>
+<p>A decagon has 10 sides. Two are used by the connector before it and two by the connector after it. The other 6 are split between the inside and the outside. The number on the inside is the <term>gap</term> <m>g_i</m>. With no free side between them, the two connectors would touch at a corner, which the rules forbid. So each part of the split has at least one side, and <m>g_i</m> is 1, 2, 3, 4 or 5.</p>
+<figure xml:id="fig-gaps"><caption>The five possible gaps. The green sides face the void, and the arrows show the walk from center to center.</caption>
+<image source="figures/05_gaps" width="100%"><shortdescription>Five decagons with 1 to 5 free sides marked in green, and arrows turning by +2, +1, 0, -1 and -2 steps of 36 degrees.</shortdescription></image>
+</figure>
+<p>Picture yourself walking counterclockwise from center to center, with the void on your left. A small gap means a sharp left turn. A gap of 3 means straight on. A gap of 4 or 5 means a right turn.</p>
+<p><alert>Why the turn is <m>3-g</m>.</alert> The connectors point at decagon corners. Between those two corners, on the inside, there are the <m>g</m> free sides plus one shared side at each end. That is <m>g+2</m> sides, and each spans <m>36\dg</m> at the center. So the interior angle is <m>(g+2)\,36\dg</m>. The turn is what is left from <m>180\dg</m>:
+<md>180\dg-(g+2)\,36\dg=(3-g)\,36\dg .</md>
+In clock arithmetic, the new heading is the old one plus <m>3-g</m>:
+<md>j_i\equiv j_{i-1}+3-g_i\pmod{10}.</md></p>
+<p><alert>Worked example.</alert> Take the gap code <c>43212134321213</c> and start with heading <m>j_0=0</m>.</p>
+<tabular top="medium" bottom="medium"><col halign="left"/><col halign="right"/><col halign="right"/><col halign="right"/><col halign="right"/><col halign="right"/><col halign="right"/><col halign="right"/><col halign="right"/><col halign="right"/><col halign="right"/><col halign="right"/><col halign="right"/><col halign="right"/><col halign="right"/><row header="yes" bottom="minor"><cell>Decagon <m>i</m></cell>
+<cell>0</cell>
+<cell>1</cell>
+<cell>2</cell>
+<cell>3</cell>
+<cell>4</cell>
+<cell>5</cell>
+<cell>6</cell>
+<cell>7</cell>
+<cell>8</cell>
+<cell>9</cell>
+<cell>10</cell>
+<cell>11</cell>
+<cell>12</cell>
+<cell>13</cell>
+</row>
+<row><cell>Gap <m>g_i</m></cell>
+<cell>4</cell>
+<cell>3</cell>
+<cell>2</cell>
+<cell>1</cell>
+<cell>2</cell>
+<cell>1</cell>
+<cell>3</cell>
+<cell>4</cell>
+<cell>3</cell>
+<cell>2</cell>
+<cell>1</cell>
+<cell>2</cell>
+<cell>1</cell>
+<cell>3</cell>
+</row>
+<row><cell>Turn <m>3-g_i</m></cell>
+<cell><m>-1</m></cell>
+<cell>0</cell>
+<cell>1</cell>
+<cell>2</cell>
+<cell>1</cell>
+<cell>2</cell>
+<cell>0</cell>
+<cell><m>-1</m></cell>
+<cell>0</cell>
+<cell>1</cell>
+<cell>2</cell>
+<cell>1</cell>
+<cell>2</cell>
+<cell>0</cell>
+</row>
+<row><cell>Heading <m>j_i</m></cell>
+<cell>0</cell>
+<cell>0</cell>
+<cell>1</cell>
+<cell>3</cell>
+<cell>4</cell>
+<cell>6</cell>
+<cell>6</cell>
+<cell>5</cell>
+<cell>5</cell>
+<cell>6</cell>
+<cell>8</cell>
+<cell>9</cell>
+<cell>1</cell>
+<cell>1</cell>
+</row>
+</tabular>
+<p>At decagon 12 the sum is <m>9+2=11\equiv1</m>. The last heading is 1, and the turn at decagon 0 is <m>-1</m>, which returns us to 0. <m>\checkmark</m></p>
+<p><alert>Three counting facts follow.</alert></p>
+<p><ol><li><p><em>Total gap.</em> One full trip turns <m>360\dg</m>, which is 10 steps of <m>36\dg</m>. So the turns <m>3-g_i</m> add to 10, which gives <m>3n-\sum g_i=10</m>:
+<md>\sum_i g_i=3n-10 .</md></p>
+</li>
+<li><p><em>At least five decagons.</em> Every gap is at least 1, so <m>3n-10\ge n</m> and <m>n\ge5</m>.</p>
+</li>
+<li><p><em>Sides of the void.</em> Decagons give <m>\sum g_i=3n-10</m> sides and each connector gives one more. The void has <m>4n-10</m> sides.</p>
+</li>
+</ol></p>
+<p>For <m>n=14</m> the gaps should add to 32, and the void should have 46 sides. Add the gap row to check the first.</p>
+<p><alert>The second condition: closing up.</alert> The right total turn is not enough. The steps between centers must also add to zero, so <m>\z^{j_0}+\z^{j_1}+\cdots=0</m>. In the example, pair 0 with 5 (twice), 1 with 6 (three times), 3 with 8, and 4 with 9. Everything cancels. <m>\checkmark</m></p>
+<p><alert>Rings that work.</alert> Most small rings fill without trouble. The ring of five has a void that is itself a decagon.</p>
+<figure xml:id="fig-filled"><caption>Filled rings with 5, 8 and 12 decagons. They use <m>1+3</m>, <m>5+12</m> and <m>18+27</m> tiles (bowties + bobbins).</caption>
+<image source="figures/06_filled" width="100%"><shortdescription>Three rings whose voids are completely tiled by orange bowties and green bobbins.</shortdescription></image>
+</figure>
+</subsection>
+</section>
+<section xml:id="paper-section-3"><title>Paper Section 3. The two special rings</title>
+<introduction><p><alert>Before showing a ring cannot be filled, one must show it is a legal ring.</alert> Lemma 1 does this with a single distance.</p>
+<assemblage><title>Lemma 1 (Clearance), in words</title>
+<p>If every two decagon centers are at least <m>d=\sqrt{20-5\tau}\approx3.451</m> apart, then no pieces collide or touch by accident.</p>
+</assemblage>
+<figure xml:id="fig-clearance"><caption>Left: every piece is placed inside a disk. Right: the median formula gives the distance to a midpoint.</caption>
+<image source="figures/09_clearance" width="88%"><shortdescription>Two decagons and a bowtie, each inside a dashed disk; a triangle XUV with the median from X to the midpoint M of UV.</shortdescription></image>
+</figure>
+<p><em>The idea.</em> Put each decagon in a disk of radius <m>\tau</m> and each connector in a disk of radius <m>R\approx1.075</m>. Then compare center distances with sums of radii.</p>
+<tabular top="medium" bottom="medium"><col halign="left"/><col halign="left"/><col halign="left"/><col halign="left"/><row header="yes" bottom="minor"><cell>Pair of pieces</cell>
+<cell>Centers at least</cell>
+<cell>Needed</cell>
+<cell>Safe?</cell>
+</row>
+<row><cell>Two decagons</cell>
+<cell>3.451</cell>
+<cell><m>2\tau=3.236</m></cell>
+<cell><m>\checkmark</m></cell>
+</row>
+<row><cell>Decagon and a connector not attached to it</cell>
+<cell>2.939</cell>
+<cell><m>\tau+R=2.693</m></cell>
+<cell><m>\checkmark</m></cell>
+</row>
+<row><cell>Two connectors with no decagon in common</cell>
+<cell>2.316</cell>
+<cell><m>2R=2.149</m></cell>
+<cell><m>\checkmark</m></cell>
+</row>
+<row><cell>Two connectors on the same decagon</cell>
+<cell>2.927</cell>
+<cell><m>2R=2.149</m></cell>
+<cell><m>\checkmark</m></cell>
+</row>
+</tabular>
+<p>The middle rows need the distance from a point <m>X</m> to the midpoint <m>M</m> of a segment <m>UV</m>. The formula in the right picture supplies it. The full calculation is in Section<nbsp/><xref ref="deep-lemma1" text="global"/>.</p>
+</introduction>
+<subsection xml:id="paper-section-3-1"><title>Paper Section 3.1. The words <m>H</m>, <m>E</m> and <m>O</m></title>
+<p><alert>Both rings share the same first half, <m>H</m>, and differ in the way back.</alert> The paper writes headings as words:
+<md>H=0013466,\qquad E=5568911,\qquad O=55579911 .</md>
+Putting <m>H</m> before <m>E</m> gives the ring of 14. Putting <m>H</m> before <m>O</m> gives a ring of 15.</p>
+<p><em>Why <m>\HE</m> closes.</em> Compare <m>H</m> and <m>E</m> digit by digit: 0 and 5, 0 and 5, 1 and 6, 3 and 8, 4 and 9, 6 and 1, 6 and 1. Each pair differs by 5, so each pair is opposite. Every step out is undone by a step back.</p>
+<p><em>Why <m>\HO</m> closes.</em> <m>O</m> takes one more step than <m>E</m> but ends in the same place. Going from <m>E</m> to <m>O</m> replaces directions 6 and 8 by 5, 7 and 9, and those have the same sum:
+<md>\z^5+\z^7+\z^9=\z^6+\z^8 .</md>
+To see this, move everything to the left. Since <m>-\z^6=\z</m> and <m>-\z^8=\z^3</m>, we get <m>\z+\z^3+\z^5+\z^7+\z^9</m>, five evenly spaced arrows, which add to 0.</p>
+<p><alert>Table 1 in the paper</alert> lists, for decagons <m>t</m> steps apart, the smallest squared center distance divided by 5. The smallest entry is <m>4-\tau</m>. It occurs between decagons 0 and 7, the two that face each other. Multiplying by 5 gives <m>20-5\tau=d^2</m>. So Lemma 1 applies with nothing to spare, and both rings are clean.</p>
+</subsection>
+</section>
+<section xml:id="paper-section-4"><title>Paper Section 4. Why the ring of 14 cannot be filled</title>
+<p><alert>This is the heart of the paper. One side of the void admits no tile at all.</alert></p>
+<assemblage><title>Lemma 2 (Full sides), in words</title>
+<p>Tiles must meet side to side, with corners matched to corners. So on any given side there are only three ways to place a bowtie and three ways to place a bobbin.</p>
+</assemblage>
+<figure xml:id="fig-corner"><caption>Left: a corner in the middle of a side leaves <m>36^\circ</m> that no corner can fill. Right: five corners of <m>72^\circ</m> close up.</caption>
+<image source="figures/12_corner_rule" width="85%"><shortdescription>Two 72 degree corners on a straight line with 36 degrees left over; five 72 degree corners meeting around a point.</shortdescription></image>
+</figure>
+<p><em>Why.</em> Suppose a corner of one tile sat in the middle of another tile's side. The corners on the open side of that line would have to fill <m>180\dg</m> exactly. But all corners are <m>72\dg</m>, <m>144\dg</m> or <m>216\dg</m>, which are multiples of <m>72\dg</m>, and <m>180\dg</m> is not. So corners meet only corners. All sides have length 1, so sides match completely.</p>
+<p><em>Why three and not six.</em> Each tile has six sides that could sit on the given side. A half-turn of the tile swaps opposite sides, so the six choices give only three different positions. Flipping the tile over gives nothing new, because both shapes have mirror symmetry.</p>
+<assemblage><title>Theorem 3, in words</title>
+<p>Neither the ring of 14 nor the ring of 15 can be filled.</p>
+</assemblage>
+<p><alert>Step 1. Locate decagon 7.</alert> Adding the seven steps of <m>H</m> gives the center of decagon 7 relative to decagon 0:
+<md>C_7=\left(\tfrac{7-4\tau}{2},\ (1+3\tau)s\right)\approx(0.264,\ 3.441).</md>
+So decagon 7 is almost straight above decagon 0, shifted right by <m>\delta\approx0.264</m>.</p>
+<p><alert>Step 2. Measure the passage.</alert> The top side <m>AB</m> of decagon 0 is at height <m>\rho</m>. The bottom side <m>CD</m> of decagon 7 is at height <m>(1+3\tau)s-\rho</m>. The space between them is
+<md>a=(1+3\tau)s-2\tau^2s=(\tau-1)s=\frac{s}{\tau}\approx0.363 .</md>
+That is less than 0.4 of a side length. A narrow slot!</p>
+<p><alert>Step 3. Mark the point <m>Q</m>.</alert> Let <m>Q</m> be straight above the middle of <m>AB</m>, at height <m>a</m>. The side <m>CD</m> is <m>AB</m> shifted right by 0.264. That is less than half a side, so <m>Q</m> is still on <m>CD</m>, and not at an end. Just above <m>Q</m> is the inside of decagon 7.</p>
+<p><alert>Step 4. Try all six tiles on <m>AB</m>.</alert> A filling must cover the void next to <m>AB</m>. By Lemma 2 some tile has <m>AB</m> as a complete side, in one of six positions, shown in Figure<nbsp/><xref ref="fig-six" text="global"/>. The red dot is <m>Q</m>. In every picture, <m>Q</m> is inside the tile.</p>
+<figure xml:id="fig-six"><caption>The six possible tiles on side <m>AB</m>. The hatched part overlaps decagon 7, and the red dot is <m>Q</m>.</caption>
+<image source="figures/08_six_placements" width="90%"><shortdescription>Three bowtie and three bobbin placements standing on side AB; in each the tile covers the point Q and overlaps decagon 7.</shortdescription></image>
+</figure>
+<p><alert>Step 5. Why <m>Q</m> is always inside.</alert> Look at the two sides of the tile that leave <m>A</m> and <m>B</m>.</p>
+<p><ul><li><p>They climb to at least height <m>a</m>. For a bobbin the smallest climb is <m>s\approx0.588</m>, more than <m>a</m>. For a bowtie, cut it at the waist and keep the trapezoid that contains <m>AB</m>. Its shortest side is the waist, and the waist climbs exactly <m>a</m>.</p>
+</li>
+<li><p>They lean inward only slightly. The base angles are at least <m>72\dg</m>, so at height <m>a</m> each side has moved in by at most <m>a\cot72\dg\approx0.118</m>. The middle of <m>AB</m> is 0.5 away from each end.</p>
+</li>
+</ul></p>
+<p>So at height <m>a</m> the tile still covers the spot above the middle of <m>AB</m>. That spot is <m>Q</m>, and since the tile continues higher on at least one side, <m>Q</m> is in the tile's interior.</p>
+<p><alert>Step 6. Contradiction.</alert> A small disk around <m>Q</m> lies in the tile. The upper half of that disk lies in decagon 7. So the tile overlaps decagon 7, in all six cases. No tile fits on <m>AB</m>, and the void cannot be filled. <m>\square</m></p>
+<p>The ring of 15 has the same first half <m>H</m>, so decagons 0 and 7 are in the same position, and the same proof works.</p>
+<assemblage><title>The coincidence behind the theorem</title>
+<p>The waist, if it is the side next to <m>AB</m>, climbs exactly <m>s/\tau</m>. The passage is exactly <m>s/\tau</m> high. The tile reaches the ceiling with nothing to spare, and its other side then carries it past.</p>
+</assemblage>
+</section>
+<section xml:id="paper-section-5"><title>Paper Section 5. Unfillable rings of every size from 14</title>
+<introduction><p><alert>The ring can be stretched without changing the narrow passage.</alert> That is Theorem 4.</p>
+<p>The word <m>H=00\,1\,3\,4\,66</m> contains a step in direction 1 and later steps in direction 6. These are opposite directions. Insert one extra 1 and one extra 6, and they cancel. The ring gets two more decagons, and the two halves of the passage do not move.
+<md>H_k=00\,1^{k+1}\,34\,6^{k+2}</md>
+Here <m>1^{k+1}</m> means the digit 1 repeated <m>k+1</m> times, not a power.</p>
+<figure xml:id="fig-family"><caption>The rings <m>H_kE</m> for <m>k=0,1,3</m>. The passage (pink decagons) stays fixed while the right end moves away.</caption>
+<image source="figures/10_family" width="66%"><shortdescription>Rings of 14, 16 and 20 decagons that share the same narrow passage and differ in the length of the right-hand arm.</shortdescription></image>
+</figure>
+<p><em>Why it still cannot be filled.</em> Decagon 0 and the facing decagon stay in the same position, so the argument of Theorem 3 applies word for word.</p>
+<p><em>Why it is still clean.</em> The new decagons go into two parallel rows far enough apart, and the tip at the right moves away from everything else. The distances never drop below <m>d</m>. The coordinates are in Section<nbsp/><xref ref="deep-thm4" text="global"/>.</p>
+<p><em>The sizes.</em> <m>H_kE</m> has <m>14+2k</m> decagons: 14, 16, 18, <ellipsis/> and <m>H_kO</m> has <m>15+2k</m>: 15, 17, 19, <ellipsis/> Together they give every size from 14 on.</p>
+</introduction>
+<subsection xml:id="paper-section-5-1"><title>Paper Section 5.1. The area does not reveal the problem</title>
+<p><alert>If the void's area had been wrong, the result would be boring.</alert> The paper shows the area is always right.</p>
+<p>Measure areas in units of the bowtie's area. A bobbin counts <m>\tau</m>. So <m>u</m> bowties and <m>v</m> bobbins have area <m>u+v\tau</m>. For the ring of 14 the void has area <m>12+17\tau</m>. By comparing coefficients (lesson<nbsp/><xref ref="les-golden" text="global"/>), the only possible counts are <m>u=12</m> and <m>v=17</m>.</p>
+<figure xml:id="fig-area"><caption>The polygon through the centers (red). Removing the decagon triangles and half of each connector leaves the void.</caption>
+<image source="figures/13_area" width="74%"><shortdescription>The ring of 14 with the polygon through its centers in red and the decagon triangles inside it.</shortdescription></image>
+</figure>
+<p>Figure<nbsp/><xref ref="fig-area" text="global"/> shows how to get that area. Take the polygon through the centers. Remove the triangles that belong to decagons, and remove half of each connector. What remains is the void. The arithmetic is in Section<nbsp/><xref ref="deep-area" text="global"/>.</p>
+<p>Each stretch of the ring adds room for exactly 4 more bowties and 5 more bobbins:</p>
+<tabular top="medium" bottom="medium"><col halign="left"/><col halign="left"/><col halign="left"/><col halign="left"/><row header="yes" bottom="minor"><cell>Ring</cell>
+<cell>Decagons</cell>
+<cell>Bowties</cell>
+<cell>Bobbins</cell>
+</row>
+<row><cell><m>H_kE</m></cell>
+<cell><m>14+2k</m></cell>
+<cell><m>12+4k</m></cell>
+<cell><m>17+5k</m></cell>
+</row>
+<row><cell><m>H_kO</m></cell>
+<cell><m>15+2k</m></cell>
+<cell><m>13+4k</m></cell>
+<cell><m>19+5k</m></cell>
+</row>
+</tabular>
+</subsection>
+</section>
+<section xml:id="paper-section-6"><title>Paper Section 6. Where the first failures occur</title>
+<introduction><p><alert>Every ring with 5 to 14 decagons was listed and tested by computer.</alert> Rings of 11 or fewer always fill. The first failures are 3 rings of 12 decagons. The work has two halves, and each needs its own check.</p>
+</introduction>
+<subsection xml:id="paper-section-6-1"><title>Paper Section 6.1. Did we list every ring?</title>
+<p>A ring is a gap code whose steps close up. The list is finite: each digit is 1 to 5. The same ring has several codes, because you may start at any decagon and may read in either direction. The paper keeps the smallest one. For example <c>11222114</c>, <c>22211411</c> and <c>41122211</c> describe one ring.</p>
+<p>To avoid trying all <m>5^{14}</m> codes, about 6 billion, the program builds the first half and the second half separately. Then it matches halves that fit together. This is called <em>meeting in the middle</em>. A second, different count confirms that nothing is missing.</p>
+</subsection>
+<subsection xml:id="paper-section-6-2"><title>Paper Section 6.2. Is each ring legal?</title>
+<p>A closed walk may still have pieces that overlap. The program rebuilds all the polygons and tests every pair with separating lines (lesson<nbsp/><xref ref="les-convex" text="global"/>).</p>
+<tabular top="medium" bottom="medium"><col halign="right"/><col halign="right"/><col halign="right"/><col halign="right"/><col halign="right"/><col halign="right"/><row header="yes" bottom="minor"><cell><m>n</m></cell>
+<cell>Closed rings</cell>
+<cell>Overlapping</cell>
+<cell>Clean</cell>
+<cell>Filled</cell>
+<cell>Unfillable</cell>
+</row>
+<row><cell>5</cell>
+<cell>1</cell>
+<cell>0</cell>
+<cell>1</cell>
+<cell>1</cell>
+<cell>0</cell>
+</row>
+<row><cell>6</cell>
+<cell>1</cell>
+<cell>0</cell>
+<cell>1</cell>
+<cell>1</cell>
+<cell>0</cell>
+</row>
+<row><cell>7</cell>
+<cell>1</cell>
+<cell>0</cell>
+<cell>1</cell>
+<cell>1</cell>
+<cell>0</cell>
+</row>
+<row><cell>8</cell>
+<cell>5</cell>
+<cell>0</cell>
+<cell>5</cell>
+<cell>5</cell>
+<cell>0</cell>
+</row>
+<row><cell>9</cell>
+<cell>8</cell>
+<cell>0</cell>
+<cell>8</cell>
+<cell>8</cell>
+<cell>0</cell>
+</row>
+<row><cell>10</cell>
+<cell>33</cell>
+<cell>1</cell>
+<cell>32</cell>
+<cell>32</cell>
+<cell>0</cell>
+</row>
+<row><cell>11</cell>
+<cell>72</cell>
+<cell>3</cell>
+<cell>69</cell>
+<cell>69</cell>
+<cell>0</cell>
+</row>
+<row><cell>12</cell>
+<cell>303</cell>
+<cell>21</cell>
+<cell>282</cell>
+<cell>279</cell>
+<cell><alert>3</alert></cell>
+</row>
+<row><cell>13</cell>
+<cell>940</cell>
+<cell>83</cell>
+<cell>857</cell>
+<cell>846</cell>
+<cell><alert>11</alert></cell>
+</row>
+<row><cell>14</cell>
+<cell>3,750</cell>
+<cell>448</cell>
+<cell>3,302</cell>
+<cell>3,219</cell>
+<cell><alert>83</alert></cell>
+</row>
+</tabular>
+<p>Two observations are worth making on a poster. Failures are rare: 3 of 282 is about 1%, and 83 of 3,302 is about 2.5%. And the clean rings with fewer than 12 decagons number <m>1+1+1+5+8+32+69=117</m>, all of which fill.</p>
+<p><em>How sure are we?</em> A second program, sharing no code with the first, reproduced every number for <m>n=5</m> to 12. For <m>n=13</m> and 14 it reproduced the closed, overlapping and clean counts. It has not re-run the filled and unfillable counts there, so those four numbers rest on the paper's own computation.</p>
+</subsection>
+</section>
+<section xml:id="paper-section-7"><title>Paper Section 7. Proving that the three rings of 12 fail</title>
+<p><alert>These three rings have no single blocked side, so the proof has to look several moves ahead.</alert></p>
+<figure xml:id="fig-three"><caption>The three unfillable rings with 12 decagons.</caption>
+<image source="figures/11_three_failures" width="100%"><shortdescription>Three rings of 12 decagons with gap codes 121243121243, 121252122143 and 122125122125.</shortdescription></image>
+</figure>
+<p>On every side of these voids, at least four of the six placements stay clear of the wall. So the slot argument of Theorem 3 cannot work. Instead the computer explores like someone solving a sudoku: pick a side, try each of the six tiles, and see what each choice forces.</p>
+<p>A <term>certificate</term> is the written record of that exploration. For the ring <c>121243121243</c> it has only nine entries (Table 3 in the paper). Figure<nbsp/><xref ref="fig-tree" text="global"/> shows the same table as a tree.</p>
+<figure xml:id="fig-tree"><caption>The nine-node certificate for <c>121243121243</c>, drawn as a tree.</caption>
+<image source="figures/14_tree" width="95%"><shortdescription>A tree with a root, five children and three grandchildren; each leaf is marked all 6 blocked.</shortdescription></image>
+</figure>
+<p><alert>How to read it.</alert> Start at the root, side 11, and try the six options there. Option 0 hits decagon 10 right away. Options 1 to 5 fit, so each becomes a branch. On each branch, look at the next side named. Red boxes are dead ends: all six tiles hit something. Every branch ends in a red box, so there is no filling.</p>
+<figure xml:id="fig-path"><caption>Following path 12 of the certificate. The red circle marks the side being examined.</caption>
+<image source="figures/15_path12" width="100%"><shortdescription>The ring 121243121243 shown three times: empty, with one bowtie placed, and with two bowties placed; the next side is circled each time.</shortdescription></image>
+</figure>
+<p>Figure<nbsp/><xref ref="fig-path" text="global"/> follows path 12. Place a bowtie by option 1 on side 11. Then place a second bowtie by option 2 on side 38. Now side 40, in the red circle, is stuck: all six tiles overlap decagon 10.</p>
+<p><alert>Why a certificate is better than <q>the computer says no</q>.</alert> Anyone can check these nine entries with a short program, or even by hand with paper tiles. They do not need to trust the search that found them.</p>
+</section>
+<section xml:id="paper-section-8"><title>Paper Section 8. How the computer results were checked</title>
+<p><alert>Claims that a filling exists and claims that none exists need different evidence.</alert></p>
+<p><ul><li><p><em>Filled ring:</em> show the filling. The check is that every tile has the right shape, the total area matches, each side of the void is used once, and each inner side is shared by exactly two tiles.</p>
+</li>
+<li><p><em>Unfillable ring:</em> show the certificate. The check is that every rejected tile really does overlap something, and that every surviving option has its own branch.</p>
+</li>
+</ul></p>
+<p>The tests use exact arithmetic with numbers <m>p+q\tau</m>, so rounding errors cannot sneak in.</p>
+<assemblage><title>Theorem 6: the final statement</title>
+<p>A clean ring of <m>n</m> decagons that cannot be filled exists if and only if <m>n\ge12</m>.</p>
+</assemblage>
+<tabular top="medium" bottom="medium"><col halign="left"/><col halign="left"/><col halign="left"/><row header="yes" bottom="minor"><cell>Size <m>n</m></cell>
+<cell>Is there an unfillable ring?</cell>
+<cell>Reason</cell>
+</row>
+<row><cell>5 to 11</cell>
+<cell>No</cell>
+<cell>All 117 clean rings were filled by computer</cell>
+</row>
+<row><cell>12</cell>
+<cell>Yes, exactly 3</cell>
+<cell>Certificates checked by computer</cell>
+</row>
+<row><cell>13</cell>
+<cell>Yes</cell>
+<cell>Certificate, for example gap code <c>1113431212415</c></cell>
+</row>
+<row><cell>14 and up</cell>
+<cell>Yes</cell>
+<cell>Theorem 4, proved by hand</cell>
+</row>
+</tabular>
+<p><alert>What remains open.</alert> Nobody has shown how often rings fail for large <m>n</m>. Does the fraction of unfillable rings keep growing? A different way of joining the decagons would also need its own study.</p>
+</section>
+</chapter>

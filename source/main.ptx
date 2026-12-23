@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pretext xml:lang="en-US" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <docinfo>
+    <macros>
+      \newcommand{\dg}{^\circ}
+      \newcommand{\z}{\zeta}
+      \newcommand{\HE}{HE}
+      \newcommand{\HO}{HO}
+      \newcommand{\area}{\operatorname{Area}}
+    </macros>
+    <document-id>girih-study-guide</document-id>
+    <directories external="../assets"/>
+  </docinfo>
+  <book xml:id="girih-study-guide">
+    <title>Study Guide</title>
+    <subtitle>When short-span girih circuits fail to tile</subtitle>
+    <xi:include href="frontmatter.ptx"/>
+    <xi:include href="prerequisites.ptx"/>
+    <xi:include href="paper.ptx"/>
+    <xi:include href="practice.ptx"/>
+    <xi:include href="poster.ptx"/>
+    <xi:include href="deeper.ptx"/>
+  </book>
+</pretext>

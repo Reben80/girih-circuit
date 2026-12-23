@@ -1,0 +1,7 @@
+output/
+generated-assets/
+logs/
+.cache/
+.error_schema.log
+__pycache__/
+cli.log

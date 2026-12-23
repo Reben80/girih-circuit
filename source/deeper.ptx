@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter xml:id="deeper" xmlns:xi="http://www.w3.org/2001/XInclude"><title>Going deeper (optional for the poster)</title>
+<introduction><p>This part fills in the steps that the paper leaves to the reader, and says which claims have been checked independently. The poster does not need it.</p>
+</introduction>
+<section xml:id="deep-lemma1"><title>Lemma 1 with every number</title>
+<p><alert>All four comparisons reduce to <m>d^2=20-5\tau\approx11.910</m>.</alert></p>
+<p><em>The disk around a bowtie.</em> The midpoint of the step is <m>(1/2,\sin72\dg)</m>. The farthest corner is <m>V_0=(0,0)</m> or one of its mirror images. So
+<md>R^2=\tfrac14+\sin^272\dg=\tfrac14+\tfrac{\tau+2}{4}=\tfrac{3+\tau}{4}\approx1.1545,\qquad R\approx1.0745 .</md></p>
+<p><em>Two decagons.</em> <m>d^2\approx11.910>4\tau^2=4+4\tau\approx10.472</m>.</p>
+<p><em>Decagon centered at <m>X</m> and an unrelated connector with midpoint <m>M</m> of <m>UV</m>.</em> The median formula (exercise<nbsp/><xref ref="ex-median" text="local"/>) gives
+<md>|XM|^2\ \ge\ d^2-\tfrac{L^2}{4}=\tfrac{75-25\tau}{4}\approx8.637\ >\ (\tau+R)^2\approx7.250 .</md></p>
+<p><em>Two connectors with no common decagon.</em> Let <m>M</m> and <m>N</m> be the midpoints of steps <m>UV</m> and <m>WZ</m>. Apply the median formula to <m>N</m> and <m>UV</m>, then to <m>U</m> and <m>WZ</m>, and to <m>V</m> and <m>WZ</m>. The result is
+<md><mrow>|MN|^2\amp =\tfrac14\left(|UW|^2+|UZ|^2+|VW|^2+|VZ|^2\right)-\tfrac{L^2}{2}</mrow><mrow>\amp \ge d^2-\tfrac{L^2}{2}=\tfrac{35-15\tau}{2}\approx5.365\ >\ 4R^2=3+\tau\approx4.618 .</mrow></md></p>
+<p><em>Two connectors at the same decagon.</em> The turn is at most <m>2\cdot36\dg=72\dg</m>, so the angle between the steps is at least <m>108\dg</m>. The midpoints are <m>L/2</m> from the common center. So they are at least <m>2\cdot\frac L2\cdot\sin54\dg=L\cos36\dg\approx2.927</m> apart, more than <m>2R\approx2.149</m>.</p>
+<p><em>Where the lemma is tight.</em> The rings <m>\HE</m> and <m>\HO</m> reach the bound exactly at decagons 0 and 7. The bound itself is generous: rings with somewhat smaller distances may still be clean. The lemma is sufficient, not necessary.</p>
+</section>
+<section xml:id="deep-thm3"><title>Theorem 3: the points a referee may press</title>
+<p><alert>Is <m>AB</m> really a side of the void?</alert> The step into decagon 0 has heading 1 and the step out has heading 0. Seen from its center, the outgoing connector covers the sides between <m>-36\dg</m> and <m>36\dg</m>. The incoming connector covers those between <m>180\dg</m> and <m>252\dg</m>. The inside sides run from <m>36\dg</m> to <m>180\dg</m>. There are four, matching <m>g_0=4</m>. <m>AB</m> spans <m>72\dg</m> to <m>108\dg</m>, so it is one of them.</p>
+<p><alert>The sum for <m>C_7</m>.</alert> The word <m>H=0013466</m> gives <m>L(2+\z+\z^3+\z^4+2\z^6)</m>. Since <m>\z^6=-\z</m>, this is <m>L(2-\z+\z^3+\z^4)</m>.</p>
+<p><ul><li><p>Across: <m>2-\frac\tau2-\frac{\tau-1}2-\frac\tau2=\frac{5-3\tau}{2}</m>. Times <m>L=\tau+2</m> gives <m>\frac{10-\tau-3\tau^2}{2}=\frac{7-4\tau}{2}</m>.</p>
+</li>
+<li><p>Up: <m>-s+\tau s+s=\tau s</m>. Times <m>\tau+2</m> gives <m>(\tau^2+2\tau)s=(1+3\tau)s</m>.</p>
+</li>
+</ul></p>
+<p><alert>The two kinds of piece.</alert> For a bobbin, keep the whole tile. The two sides next to <m>AB</m> climb <m>s</m> or <m>\tau s</m>, depending on whether the base angle is <m>144\dg</m> or <m>72\dg</m>. Both are more than <m>a=s/\tau</m>.</p>
+<p>For a bowtie, keep the trapezoid containing <m>AB</m>. If <m>AB</m> is its long base, both legs climb <m>\tau s</m>. If <m>AB</m> is a leg, then one neighbor is the long base, climbing <m>\tau s</m>. The other is the waist, of length <m>2-\tau</m>, climbing <m>(2-\tau)\tau s=(\tau-1)s=a</m> exactly.</p>
+<p><alert>Why <m>Q</m> is interior.</alert> At height <m>a</m> the piece's horizontal slice contains the points of <m>AB</m> moved in by at most
+<md>a\cot72\dg=\frac{s}{\tau}\cdot\frac{(\tau-1)/2}{\tau s}=\frac{1}{2\tau^3}\approx0.118\lt \frac12 .</md>
+So <m>Q</m> lies strictly between the two ends of the slice. One end belongs to a side that continues above height <m>a</m>, and <m>AB</m> lies below. So the convex piece contains points above and below the slice, and <m>Q</m> is interior.</p>
+<p><alert>A cross-check.</alert> The areas of overlap with decagon 7 for the six placements come to about 0.99, 0.29, 0.27 for the bowtie and 1.09, 1.61, 1.24 for the bobbin. None is close to zero.</p>
+</section>
+<section xml:id="deep-thm4"><title>Theorem 4: the coordinates</title>
+<p><alert>Rotate by <m>-36\dg</m> and measure in units of <m>L</m>, so that the repeated steps become horizontal.</alert> Direction 1 becomes 0, and direction 6 becomes 5.</p>
+<p><ol><li><p>The two steps <m>0\,0</m> become direction <m>-1</m> (that is, 9). They reach <m>(\tau,-2s)</m>.</p>
+</li>
+<li><p>The <m>k+1</m> steps go right along the lower row, ending at <m>x=\tau+1+k=X_k</m>.</p>
+</li>
+<li><p>The steps 3 and 4 become 2 and 3. The first reaches the tip <m>(X_k+\cos72\dg,\ (\tau-2)s)</m>. The second returns to <m>x=X_k</m> at height <m>-2s+2\tau s=2(\tau-1)s</m>.</p>
+</li>
+<li><p>The <m>k+2</m> steps go left along the upper row, ending at <m>x=\tau-1</m>. That is the facing decagon, for every <m>k</m>.</p>
+</li>
+</ol></p>
+<p>The rows are <m>2\tau s\approx1.902</m> apart. New columns are one unit from their neighbors. The tip is one unit from the ends of the two rows and at least <m>1+\cos72\dg</m> across from everything else. Old distances were already checked for <m>k=0</m>. The required distance is <m>d/L\approx0.954</m>, which is less than 1.</p>
+<p>Numerically, for <m>k=0</m> to 4 and both families, the smallest center distance is <m>3.4511=d</m> every time.</p>
+</section>
+<section xml:id="deep-area"><title>The area count in full</title>
+<p><alert>The area is found in units of <m>s/2</m>, as <m>p+q\tau</m>, and then solved for <m>u</m> and <m>v</m>.</alert></p>
+<p>With <m>u</m> bowties and <m>v</m> bobbins, area <m>A</m> satisfies <m>2A/s=2u(2\tau-1)+2v(\tau+2)</m>. So <m>p=4v-2u</m> and <m>q=4u+2v</m>. Solving this <m>2\times2</m> linear system:
+<md>u=\frac{2q-p}{10},\qquad v=\frac{2p+q}{10}.</md></p>
+<p>A central triangle of a decagon has area <m>\frac12\tau^2s</m>. At decagon <m>i</m> there are <m>g_i+2</m> of them inside the center polygon, and <m>\sum(g_i+2)=5n-10</m>. Half of each connector is inside as well. Write <m>A_c</m> for the area of the center polygon. Then
+<md>\frac{2A}{s}=\frac{2A_c}{s}-(5n-10)\tau^2-n(2\tau-1).</md></p>
+<tabular top="medium" bottom="medium"><col halign="left"/><col halign="left"/><col halign="left"/><col halign="left"/><row header="yes" bottom="minor"><cell>Step</cell>
+<cell><m>\HE</m> (<m>n=14</m>)</cell>
+<cell><m>\HO</m> (<m>n=15</m>)</cell>
+<cell>One stretch adds</cell>
+</row>
+<row><cell><m>2A_c/s</m></cell>
+<cell><m>90+170\tau</m></cell>
+<cell><m>100+185\tau</m></cell>
+<cell><m>20+40\tau</m></cell>
+</row>
+<row><cell>Triangles</cell>
+<cell><m>60+60\tau</m></cell>
+<cell><m>65+65\tau</m></cell>
+<cell><m>10+10\tau</m></cell>
+</row>
+<row><cell>Half connectors</cell>
+<cell><m>-14+28\tau</m></cell>
+<cell><m>-15+30\tau</m></cell>
+<cell><m>-2+4\tau</m></cell>
+</row>
+<row><cell><m>2A/s</m></cell>
+<cell><m>44+82\tau</m></cell>
+<cell><m>50+90\tau</m></cell>
+<cell><m>12+26\tau</m></cell>
+</row>
+<row><cell><m>(u,v)</m></cell>
+<cell><m>(12,17)</m></cell>
+<cell><m>(13,19)</m></cell>
+<cell><m>(4,5)</m></cell>
+</row>
+</tabular>
+</section>
+<section xml:id="deeper-how-the-enumeration-avoids-missing-a-ring"><title>How the enumeration avoids missing a ring</title>
+<p><alert>Two counts that work in different ways must agree.</alert></p>
+<p><em>First count.</em> Build all prefixes and suffixes of half length. Store each suffix by its turn sum and displacement. A prefix with turn sum <m>10-t</m> needs a suffix with turn sum <m>t</m> and the opposite displacement. Each ring with a marked start has exactly one such split, so it is found once.</p>
+<p><em>Second count.</em> Let <m>F(m,h,z)</m> be the number of ways to finish with <m>m</m> steps left, total turn <m>h</m> so far, and position <m>z</m>. Each step moves by <m>\z^h</m> and then turns by <m>-2</m> to 2:
+<md>F(m,h,z)=\sum_{t=-2}^{2}F(m-1,\ h+t,\ z+\z^h),\qquad
+F(0,h,z)=\begin{cases}1\amp \text{if }h=10,\ z=0,\\0\amp \text{otherwise.}\end{cases}</md></p>
+<p><m>F(n,0,0)</m> must equal the number of marked rings in the list. If a ring with symmetry has fewer than <m>2n</m> different codes, only its different codes are counted. For <m>n=12</m> the total is 5,994 codes in 303 classes.</p>
+</section>
+<section xml:id="deeper-reading-and-replaying-a-certificate"><title>Reading and replaying a certificate</title>
+<p><alert>A row lists one side and six replies.</alert> Options 0, 1, 2 are the bowtie positions and 3, 4, 5 the bobbin positions. For option <m>a</m>, let <m>r</m> be the remainder of <m>a</m> divided by 3, and let <m>w</m> be the tile's word. The tile's outline starts at the start of the chosen side, whose direction is <m>d</m>, and has directions
+<md>d+w_{(i+r)\bmod6}-w_r\pmod{10},\qquad 0\le i\lt 6 .</md>
+(Here <m>a</m> and <m>d</m> are the paper's letters for this table; they are not the passage height and the safe distance.) The subtraction makes the first direction equal to <m>d</m>, so the tile's first side is the chosen side. After a tile is placed, matched sides leave the list. Unmatched sides join it with their direction reversed.</p>
+<p><em>Replayed for this guide.</em> A separate program followed the paper's rules for Table 3. All nine rows were confirmed: each numbered reply names a piece with positive overlap, and each star has its row. The list lengths along path 12 are 38, 40 and 44, as the caption of Figure 7 in the paper says.</p>
+</section>
+<section xml:id="deeper-why-a-passed-filling-check-is-a-proof"><title>Why a passed filling check is a proof</title>
+<p><alert>The oriented outlines of the tiles add up to the outline of the void.</alert> Inner sides are used once in each direction and cancel. Around any point, count how many times the outlines wind counterclockwise. Each tile contributes 1 if it covers the point and 0 if not. The void's outline contributes 1 inside and 0 outside. So every point inside, away from the sides, is covered exactly once. No gaps and no overlaps can hide.</p>
+</section>
+<section xml:id="deeper-what-has-been-checked-and-how"><title>What has been checked, and how</title>
+<tabular top="medium" bottom="medium"><col halign="left" width="40%"/><col halign="left" width="16%"/><col halign="left" width="44%"/><row header="yes" bottom="minor"><cell><p>Claim</p>
+</cell>
+<cell><p>Evidence</p>
+</cell>
+<cell><p>Independent check</p>
+</cell>
+</row>
+<row><cell><p>Theorem 3, ring of 14</p>
+</cell>
+<cell><p>Hand proof</p>
+</cell>
+<cell><p>Proof re-derived; search also finds no filling</p>
+</cell>
+</row>
+<row><cell><p>Theorem 3, ring of 15</p>
+</cell>
+<cell><p>Hand proof</p>
+</cell>
+<cell><p>Search also finds no filling</p>
+</cell>
+</row>
+<row><cell><p>Theorem 4, all <m>k</m></p>
+</cell>
+<cell><p>Hand proof</p>
+</cell>
+<cell><p>Computed for <m>k=0</m> to 6</p>
+</cell>
+</row>
+<row><cell><p>Area counts, equation (5)</p>
+</cell>
+<cell><p>Algebra</p>
+</cell>
+<cell><p>Computed for <m>k=0</m> to 6</p>
+</cell>
+</row>
+<row><cell><p>Table 1</p>
+</cell>
+<cell><p>Computation</p>
+</cell>
+<cell><p>All 14 entries recomputed</p>
+</cell>
+</row>
+<row><cell><p>Table 2, <m>n=5</m> to 12</p>
+</cell>
+<cell><p>Computer</p>
+</cell>
+<cell><p>All counts reproduced by a second program</p>
+</cell>
+</row>
+<row><cell><p>Table 2, <m>n=13,14</m>: listing and overlap</p>
+</cell>
+<cell><p>Computer</p>
+</cell>
+<cell><p>Reproduced</p>
+</cell>
+</row>
+<row><cell><p>Table 2, <m>n=13,14</m>: filled and unfillable</p>
+</cell>
+<cell><p>Computer</p>
+</cell>
+<cell><p><alert>Not re-run</alert></p>
+</cell>
+</row>
+<row><cell><p>Table 3, nine rows</p>
+</cell>
+<cell><p>Certificate</p>
+</cell>
+<cell><p>Replayed, all rows confirmed</p>
+</cell>
+</row>
+<row><cell><p>Certificate sizes at <m>n=13,14</m>; the 4,461 fillings</p>
+</cell>
+<cell><p>Computer</p>
+</cell>
+<cell><p><alert>Not re-run</alert></p>
+</cell>
+</row>
+</tabular>
+<p>The independent searches use ordinary decimal arithmetic. The paper's own checks are exact.</p>
+</section>
+<section xml:id="deeper-hard-questions"><title>Hard questions</title>
+<p><alert>Why should we accept your version of Dewar's joint?</alert> The paper does not claim it is the only version. It states the joint exactly, derives the distance <m>\tau+2</m>, and limits every result to it.</p>
+<p><alert>Could a filling use tiles that stick out under the wall?</alert> No. A filling covers the closed void with tiles that do not overlap the wall or each other.</p>
+<p><alert>Could Lemma 2 fail at the wall itself?</alert> The corners of the fixed pieces are also multiples of <m>72\dg</m>, so the same argument applies there.</p>
+<p><alert>Is 14 special?</alert> It is the smallest size in this family, not the smallest failure. At 12 the failures come from a longer chain of forced choices.</p>
+<p><alert>Is there an unfillable ring of 13 with a single blocked side?</alert> The paper does not say. Its families start at 14, and the example it names, <c>1113431212415</c>, has a certificate with seven nodes.</p>
+<p><alert>Does the failure rate tend to 1?</alert> Unknown. The observed rates are 1.1% at 12, 1.3% at 13 and 2.5% at 14. Three values are too few to support a trend.</p>
+<p><alert>What would a hand proof for the 12-decagon rings look like?</alert> The nine-row certificate is already short enough to redo by hand. A more elegant argument is not known.</p>
+</section>
+</chapter>

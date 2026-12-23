@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<publication>
+  <source>
+    <directories generated="../generated-assets"/>
+    <version include="web"/>
+  </source>
+  <common>
+    <chunking level="2"/>
+    <tableofcontents level="2"/>
+    <exercise-divisional statement="yes" hint="yes" answer="yes" solution="yes"/>
+  </common>
+  <numbering>
+    <divisions level="2"/>
+    <blocks level="1"/>
+    <figures level="1"/>
+    <equations level="1"/>
+  </numbering>
+  <html/>
+  <latex print="no" sides="one"/>
+</publication>

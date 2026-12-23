@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter xml:id="practice" xmlns:xi="http://www.w3.org/2001/XInclude"><title>Practice and solutions</title>
+<introduction><p>Try each exercise on paper before opening its solution. Exercises 1 to 14 are for everyone. Exercises 15 to 20 go with Chapter 5.</p>
+</introduction>
+<exercises xml:id="exercises"><title>Exercises</title>
+<exercisegroup><title>Warm-up: angles and the golden ratio</title>
+<exercise xml:id="exercise-1"><statement><p>Find the sum of the interior angles of a hexagon and of a pentagon. How big is each angle of a regular pentagon?</p>
+</statement>
+<solution><p>Hexagon: <m>4\cdot180\dg=720\dg</m>. Pentagon: <m>3\cdot180\dg=540\dg</m>. A regular pentagon has angles <m>540\dg/5=108\dg</m>.</p>
+</solution>
+</exercise>
+<exercise xml:id="exercise-2"><statement><p>Write each number in the form <m>p+q\tau</m>: (a) <m>\tau^3</m>, (b) <m>(2-\tau)\tau</m>, (c) <m>1/\tau^2</m>.</p>
+</statement>
+<solution><p>(a) <m>\tau^3=\tau\cdot\tau^2=\tau(\tau+1)=\tau^2+\tau=1+2\tau</m>. (b) <m>2\tau-\tau^2=2\tau-\tau-1=-1+\tau</m>. (c) <m>1/\tau^2=(\tau-1)^2=\tau^2-2\tau+1=2-\tau</m>. That is the waist of the bowtie.</p>
+</solution>
+</exercise>
+<exercise xml:id="exercise-3"><statement><p>Whole numbers <m>u</m> and <m>v</m> satisfy <m>3+2\tau=(u+1)+(v-1)\tau</m>. Find <m>u</m> and <m>v</m>, and say why there is only one answer.</p>
+</statement>
+<solution><p>Compare coefficients: <m>3=u+1</m> and <m>2=v-1</m>, so <m>u=2</m> and <m>v=3</m>. The answer is unique because <m>\tau</m> is irrational, so a number has only one form <m>p+q\tau</m> with rational <m>p</m> and <m>q</m>.</p>
+</solution>
+</exercise>
+<exercise xml:id="exercise-4"><statement><p>Start from <m>\cos36\dg=\tau/2</m>. Show that <m>s^2=(3-\tau)/4</m> and that <m>\sin^272\dg=(\tau+2)/4</m>.</p>
+</statement>
+<solution><p>First, <m>s^2=1-\cos^236\dg=1-\tau^2/4=(4-\tau-1)/4=(3-\tau)/4</m>. Then <m>\sin72\dg=\tau s</m>, so
+<md>\sin^272\dg=\frac{\tau^2(3-\tau)}{4}=\frac{(\tau+1)(3-\tau)}{4}=\frac{3+2\tau-\tau^2}{4}=\frac{\tau+2}{4}.</md></p>
+</solution>
+</exercise>
+</exercisegroup>
+<exercisegroup><title>Vectors, directions, area</title>
+<exercise xml:id="exercise-5"><statement><p>A walk has steps <m>(3,1)</m>, <m>(-1,2)</m>, <m>(-2,-3)</m>. Does it return to its start?</p>
+</statement>
+<solution><p>Yes. Across: <m>3-1-2=0</m>. Up: <m>1+2-3=0</m>.</p>
+</solution>
+</exercise>
+<exercise xml:id="exercise-6"><statement><p>The bobbin has direction word <m>0,3,4,5,8,9</m>. Show that it closes. Then find its six corner angles from the turns.</p>
+</statement>
+<solution><p>Opposite pairs 0 and 5, 3 and 8, 4 and 9 cancel, so it closes. The turns between consecutive digits are 3, 1, 1, 3, 1, and 1 (from 9 back to 0). A turn of <m>t</m> digits leaves an interior angle <m>180\dg-36t\dg</m>. So the angles are <m>72\dg,144\dg,144\dg,72\dg,144\dg,144\dg</m>.</p>
+</solution>
+</exercise>
+<exercise xml:id="exercise-7"><statement><p>On the ten-hour clock, find (a) <m>8+5</m>, (b) <m>2-6</m>, (c) the digit opposite to 4, (d) the new heading if the old heading is 9 and the gap is 1.</p>
+</statement>
+<solution><p>(a) 3. (b) 6. (c) 9. (d) The turn is <m>3-1=2</m>, and <m>9+2=11\equiv1</m>.</p>
+</solution>
+</exercise>
+<exercise xml:id="exercise-8"><statement><p>Half a bowtie is the trapezoid with corners <m>(0,0)</m>, <m>(1,0)</m>, <m>(1-c,\tau s)</m>, <m>(c,\tau s)</m>. Use the shoelace formula to find its area, then double it.</p>
+</statement>
+<solution><p>The four terms are <m>0</m>, then <m>\tau s</m>, then <m>(1-c)\tau s-c\tau s=(1-2c)\tau s</m>, and <m>0</m>. Since <m>1-2c=2-\tau</m>, the sum is <m>(3-\tau)\tau s=(2\tau-1)s</m>. The trapezoid's area is half of that. Doubling gives the bowtie: <m>(2\tau-1)s</m>.</p>
+</solution>
+</exercise>
+</exercisegroup>
+<exercisegroup><title>Rings</title>
+<exercise xml:id="exercise-9"><statement><p>A ring has 20 decagons. What do its gaps add up to? How many sides does its void have? Why is there no ring with 4 decagons?</p>
+</statement>
+<solution><p>The gaps add to <m>3\cdot20-10=50</m>, and the void has <m>4\cdot20-10=70</m> sides. For <m>n=4</m> the gaps would add to 2, but four gaps of at least 1 add to at least 4.</p>
+</solution>
+</exercise>
+<exercise xml:id="exercise-10"><statement><p>Find the headings for the gap code <c>112112</c>, starting at 0. Check that the walk closes.</p>
+</statement>
+<solution><p>The turns are 2, 2, 1, 2, 2, 1. Starting at 0 for decagon 0, the headings are 0, 2, 3, 5, 7, 8. Opposite pairs: 0 and 5, 2 and 7, 3 and 8. The walk closes.</p>
+</solution>
+</exercise>
+<exercise xml:id="exercise-11"><statement><p>Explain why neither code gives a ring: (a) <c>12121212</c>, (b) <c>111113</c>.</p>
+</statement>
+<solution><p>(a) The digits add to 12, but a ring of 8 needs <m>3\cdot8-10=14</m>. The walk does not make one full turn. (b) The digits add to 8, which is right for <m>n=6</m>. But the headings are 0, 2, 4, 6, 8, 8. The first five arrows cancel, and the last one is left over. The walk ends one step away from its start.</p>
+</solution>
+</exercise>
+</exercisegroup>
+<exercisegroup><title>The main proof</title>
+<exercise xml:id="exercise-12"><statement><p>Using <m>s\approx0.5878</m> and <m>\tau\approx1.6180</m>, compute the height of decagon 7's center, the apothem <m>\rho</m> and the passage height <m>a</m>. Suppose instead the passage were 0.9 high. Which step of the proof of Theorem 3 would break?</p>
+</statement>
+<solution><p>Center: <m>(1+3\cdot1.6180)\cdot0.5878\approx3.441</m>. Apothem: <m>2.6180\cdot0.5878\approx1.539</m>. Passage: <m>3.441-2\cdot1.539\approx0.363</m>. With a passage 0.9 high, Step 5 breaks. Some tile sides next to <m>AB</m> climb only 0.363 or 0.588, so the tile need not reach the facing side near <m>Q</m>.</p>
+</solution>
+</exercise>
+<exercise xml:id="exercise-13"><statement><p><m>AB</m> runs from <m>x=-0.5</m> to <m>x=0.5</m>. Where does <m>CD</m> run? Why does it matter that <m>Q</m> is not an end of <m>CD</m>?</p>
+</statement>
+<solution><p><m>CD</m> runs from <m>-0.5+0.264=-0.236</m> to <m>0.764</m>. <m>Q</m> has <m>x=0</m>, strictly between. So the whole upper half of a small disk around <m>Q</m> lies in decagon 7. At an end of <m>CD</m>, only part of that half-disk would be in decagon 7. The argument would then need extra care.</p>
+</solution>
+</exercise>
+<exercise xml:id="exercise-14"><statement><p>Write out the word <m>H_5</m>. How many decagons does the ring <m>H_5E</m> have, and how many bowties and bobbins match its void's area?</p>
+</statement>
+<solution><p><m>H_5=00\,111111\,34\,6666666</m>. The ring has <m>14+10=24</m> decagons. The counts are <m>12+20=32</m> bowties and <m>17+25=42</m> bobbins.</p>
+</solution>
+</exercise>
+</exercisegroup>
+<exercisegroup><title>Deeper</title>
+<exercise xml:id="exercise-15"><statement><p>For the ring <m>\HE</m>, twice the area of the center polygon, divided by <m>sL^2</m>, equals <m>2+16\tau</m>. Derive the counts 12 and 17.</p>
+</statement>
+<solution><p>Multiply by <m>L^2=5+5\tau</m>:
+<md>(2+16\tau)(5+5\tau)=10+90\tau+80\tau^2=90+170\tau .</md>
+Subtract the decagon triangles, <m>(5n-10)\tau^2=60\tau^2=60+60\tau</m>. Subtract the half bowties, <m>n(2\tau-1)=-14+28\tau</m>. The result is <m>44+82\tau</m>, so <m>p=44</m> and <m>q=82</m>. Then <m>u=(2q-p)/10=120/10=12</m> and <m>v=(2p+q)/10=170/10=17</m>. (Section<nbsp/><xref ref="deep-area" text="global"/> derives these two formulas.)</p>
+</solution>
+</exercise>
+<exercise xml:id="ex-median"><statement><p><m>M</m> is the midpoint of <m>UV</m>, and <m>|UV|=L</m>. Prove that <m>|XM|^2=\frac12\left(|XU|^2+|XV|^2\right)-L^2/4</m>.</p>
+</statement>
+<solution><p>Put <m>M</m> at the origin, so <m>U=w</m> and <m>V=-w</m> with <m>|w|=L/2</m>. Then <m>|X-w|^2+|X+w|^2=2|X|^2+2|w|^2</m>, because the two cross terms cancel. Divide by 2 and use <m>|w|^2=L^2/4</m>.</p>
+</solution>
+</exercise>
+<exercise xml:id="exercise-17"><statement><p>Show that <m>d^2/L^2=9-5\tau</m>. Why does the proof of Theorem 4 need this number to be less than 1?</p>
+</statement>
+<solution><p>We have
+<md>\frac{d^2}{L^2}=\frac{20-5\tau}{5+5\tau}=\frac{4-\tau}{1+\tau}=(4-\tau)(2-\tau)=8-6\tau+\tau^2=9-5\tau\approx0.910,</md>
+because <m>1+\tau=\tau^2</m> and <m>1/\tau^2=2-\tau</m>. The proof measures distances in units of <m>L</m> and shows that new centers are at least 1 unit from the others. One unit is enough only because <m>d</m> is less than <m>L</m>.</p>
+</solution>
+</exercise>
+<exercise xml:id="exercise-18"><statement><p>How many different gap codes name the 14-decagon ring <c>43212134321213</c>? Which one is the standard (smallest) one?</p>
+</statement>
+<solution><p>There are 14. The code repeats after 7 digits, so it has 7 different starting points. Reading backward gives 7 more. The smallest is <c>12123431212343</c>.</p>
+</solution>
+</exercise>
+<exercise xml:id="exercise-19"><statement><p>In the certificate for <c>121243121243</c>, the row for path 2 reads: side 37; replies <m>22,\,10,\,4,\,*,\,10,\,10</m>. Say in words what this row claims. What must the certificate contain next?</p>
+</statement>
+<solution><p>After option 2 was chosen at the root, look at side 37. Options 0, 1, 2, 4 and 5 overlap pieces 22, 10, 4, 10 and 10. Pieces 0 to 11 are decagons and 12 to 23 are connectors, so piece 22 is a connector. Only option 3, a bobbin, survives. The certificate must therefore contain a row for path 23, and it does. There all six options fail.</p>
+</solution>
+</exercise>
+<exercise xml:id="exercise-20"><statement><p>Show that <m>\z^4=\z^3-\z^2+\z-1</m>. Explain how this lets a computer store every point of the ring as four whole numbers.</p>
+</statement>
+<solution><p>Start from <m>1+\z^2+\z^4+\z^6+\z^8=0</m>. Replace <m>\z^6</m> by <m>-\z</m> and <m>\z^8</m> by <m>-\z^3</m>. This gives <m>\z^4=\z^3-\z^2+\z-1</m>. So every power of <m>\z</m> is a whole-number combination of <m>1,\z,\z^2,\z^3</m>. Each corner is reached by adding unit steps, so it can be stored as four whole numbers. No rounding ever happens.</p>
+</solution>
+</exercise>
+</exercisegroup>
+</exercises>
+<solutions component="print" xml:id="solutions" divisional="solution"><title>Solutions</title>
+</solutions>
+</chapter>

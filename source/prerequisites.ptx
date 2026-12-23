@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter xml:id="prerequisites" xmlns:xi="http://www.w3.org/2001/XInclude"><title>Prerequisites from scratch</title>
+<introduction><p>Nine short lessons cover everything the paper assumes. Each one ends by saying where the paper uses it.</p>
+</introduction>
+<section xml:id="les-angles"><title>Angles and polygons</title>
+<p><alert>Every corner in this paper is a multiple of <m>36\dg</m>.</alert> That single fact makes the whole subject work.</p>
+<p>Cut a polygon with <m>n</m> sides into triangles. You get <m>n-2</m> triangles, and each has angle sum <m>180\dg</m>. So the interior angles of any polygon with <m>n</m> sides add up to <m>(n-2)\cdot180\dg</m>. This also holds for polygons that are not convex, such as the bowtie.</p>
+<p><em>Example.</em> A decagon has angle sum <m>8\cdot180\dg=1440\dg</m>. In a regular decagon the ten angles are equal, so each is <m>144\dg</m>.</p>
+<figure xml:id="fig-shapes"><caption>The three shapes and their corner angles. All sides have length 1.</caption>
+<image source="figures/01_shapes" width="90%"><shortdescription>A bowtie with corners of 72 and 216 degrees, a bobbin with corners of 72 and 144 degrees, and a regular decagon with corners of 144 degrees.</shortdescription></image>
+</figure>
+<p>The bowtie and the bobbin both have six sides, so their angles must add to <m>4\cdot180\dg=720\dg</m>.</p>
+<p><ul><li><p>Bowtie: <m>4\cdot72\dg+2\cdot216\dg=288\dg+432\dg=720\dg</m>. <m>\checkmark</m></p>
+</li>
+<li><p>Bobbin: <m>2\cdot72\dg+4\cdot144\dg=144\dg+576\dg=720\dg</m>. <m>\checkmark</m></p>
+</li>
+</ul></p>
+<p>Notice that 72, 144 and 216 are all multiples of <alert>72</alert>. Around a point where corners meet, the angles must total <m>360\dg=5\cdot72\dg</m>, which is possible. Along a straight side they must total <m>180\dg</m>, which is not a multiple of <m>72\dg</m>. Keep this in mind: it becomes Lemma 2.</p>
+<p><em>Used in:</em> everything, especially Sections 2 and 4.</p>
+</section>
+<section xml:id="les-golden"><title>The golden ratio</title>
+<p><alert><m>\tau</m> is the positive number whose square is itself plus one.</alert> Solving <m>x^2=x+1</m> with the quadratic formula gives
+<md>\tau=\frac{1+\sqrt5}{2}\approx1.618,\qquad \tau^2=\tau+1,\qquad \frac1\tau=\tau-1 .</md>
+The last formula comes from dividing <m>\tau^2=\tau+1</m> by <m>\tau</m>.</p>
+<p><alert>The useful trick.</alert> Whenever <m>\tau^2</m> appears, replace it by <m>\tau+1</m>. Every expression then shrinks to the form <m>p+q\tau</m>.</p>
+<p><em>Example.</em> Compute <m>L^2</m> where <m>L=\tau+2</m>:
+<md>(\tau+2)^2=\tau^2+4\tau+4=(\tau+1)+4\tau+4=5+5\tau .</md></p>
+<p><alert>A link to linear algebra.</alert> Think of <m>p+q\tau</m> as the coordinate pair <m>(p,q)</m>, with <m>1</m> and <m>\tau</m> as basis vectors. If <m>p</m> and <m>q</m> are whole numbers or fractions, the pair is unique. Why? If <m>p+q\tau=p'+q'\tau</m> with <m>q\ne q'</m>, then <m>\tau=(p'-p)/(q-q')</m> would be a fraction. But <m>\tau</m> involves <m>\sqrt5</m>, which is irrational. So <m>q=q'</m> and then <m>p=p'</m>. We call this <term>comparing coefficients</term>.</p>
+<p><em>Used in:</em> every length and area. Comparing coefficients gives the counts 12 and 17.</p>
+</section>
+<section xml:id="les-trig"><title>Sine, cosine and the special angles</title>
+<p><alert>The unit arrow at angle <m>\theta</m> ends at the point <m>(\cos\theta,\sin\theta)</m>.</alert> Cosine is how far across, sine is how far up. If a side of length 1 leaves the ground at angle <m>\theta</m>, its far end is <m>\sin\theta</m> high.</p>
+<p>The angles <m>36\dg</m> and <m>72\dg</m> have exact values built from <m>\tau</m>. The left picture in Figure<nbsp/><xref ref="fig-golden" text="global"/> shows why.</p>
+<figure xml:id="fig-golden"><caption>Left: a golden triangle split by an angle bisector. Right: ten golden triangles make a decagon.</caption>
+<image source="figures/03_golden" width="92%"><shortdescription>A triangle ABC with angles 36, 72 and 72 degrees and a bisector AD of length 1; a regular decagon divided into ten such triangles with radius tau and apothem rho.</shortdescription></image>
+</figure>
+<p>Take a triangle with angles <m>36\dg,72\dg,72\dg</m>, base 1 and long sides <m>x</m>. Bisect the angle at <m>A</m>. The small triangle <m>ABD</m> has angles <m>36\dg,72\dg,72\dg</m> again, so it is similar to the big one. It follows that <m>AD=1</m>. The triangle <m>ADC</m> has two angles of <m>36\dg</m>, so <m>DC=AD=1</m>, and <m>BD=x-1</m>. Similar triangles have equal ratios:
+<md>\frac{x}{1}=\frac{1}{x-1}\quad\Longrightarrow\quad x^2=x+1\quad\Longrightarrow\quad x=\tau .</md>
+Now read off the values. Drop a height in the big triangle to get <m>\cos72\dg</m>, and one in triangle <m>ADC</m> to get <m>\cos36\dg</m>:
+<md>\cos72\dg=\frac{1/2}{\tau}=\frac{\tau-1}{2}\approx0.309,\qquad
+\cos36\dg=\frac{\tau/2}{1}=\frac{\tau}{2}\approx0.809 .</md>
+The paper writes <m>s=\sin36\dg\approx0.588</m> and <m>c=\cos72\dg</m>. The double-angle formula <m>\sin2\theta=2\sin\theta\cos\theta</m> gives
+<md>\sin72\dg=2\sin36\dg\cos36\dg=\tau s\approx0.951 .</md></p>
+<p><alert>The decagon.</alert> Ten golden triangles make a regular decagon with side 1 (right picture). So the distance from its center to a corner is <m>\tau</m>. The distance from its center to the middle of a side is called the <term>apothem</term>:
+<md>\rho=\tau\cos18\dg=\tau\sin72\dg=\tau^2s\approx1.539 .</md></p>
+<p><em>Used in:</em> Section 2 (all coordinates) and Section 4 (the height of the passage).</p>
+</section>
+<section xml:id="les-vectors"><title>Vectors: walking in steps</title>
+<p><alert>A vector is a step: how far to go across and how far up.</alert> To add two steps, do one after the other and add coordinates.</p>
+<figure xml:id="fig-vectors"><caption>Left: adding steps. Right: multiplying by <m>\zeta</m> turns an arrow by <m>36^\circ</m> (lesson<nbsp/><xref ref="les-complex" text="global"/>).</caption>
+<image source="figures/16_vectors" width="85%"><shortdescription>Arrows u and v placed head to tail with their sum; an arrow z and the same arrow turned by 36 degrees.</shortdescription></image>
+</figure>
+<p><em>Example.</em> <m>(2,1)+(-1,3)=(1,4)</m>.</p>
+<p>Three facts are enough for this paper.</p>
+<p><ul><li><p><alert>Length.</alert> The step <m>(x,y)</m> has length <m>\sqrt{x^2+y^2}</m>. This is Pythagoras. The distance between points <m>P</m> and <m>Q</m> is the length of <m>Q-P</m>. The paper usually works with squared lengths to avoid square roots.</p>
+</li>
+<li><p><alert>Closing up.</alert> A walk returns to its start exactly when all its steps add to <m>(0,0)</m>.</p>
+</li>
+<li><p><alert>Order does not matter for the endpoint.</alert> Steps can be added in any order, so opposite steps cancel even when they are far apart in the walk.</p>
+</li>
+</ul></p>
+<p>The outline of a tile is a closed walk of six unit steps. The ring of decagons gives a closed walk from center to center.</p>
+<p><em>Used in:</em> Sections 2, 3 and 5.</p>
+</section>
+<section xml:id="les-complex"><title>Complex numbers: arrows you can multiply</title>
+<p><alert>A complex number <m>x+iy</m> is the arrow <m>(x,y)</m>, with one extra ability: arrows can be multiplied, and multiplying rotates.</alert></p>
+<p>The rule is <m>i^2=-1</m>. In terms of arrows, lengths multiply and angles add. So multiplying by an arrow of length 1 is a pure rotation.</p>
+<p>The paper uses one special arrow, zeta:
+<md>\z=e^{i\pi/5}=\cos36\dg+i\sin36\dg .</md>
+The notation <m>e^{i\theta}</m> is shorthand for <q>the unit arrow at angle <m>\theta</m></q>. Here <m>\pi/5</m> radians is <m>36\dg</m>. You do not need any calculus with <m>e</m>.</p>
+<p>Since angles add, <m>\z^2</m> points at <m>72\dg</m>, <m>\z^3</m> at <m>108\dg</m>, and <m>\z^k</m> at <m>36k\dg</m>. After ten turns of <m>36\dg</m> we are back: <m>\z^{10}=1</m>. The ten powers are the ten directions of a compass.</p>
+<figure xml:id="fig-directions"><caption>Left: the ten directions. Right: the outline of a bowtie as a walk of six steps.</caption>
+<image source="figures/02_directions" width="88%"><shortdescription>Ten arrows from one point numbered 0 to 9 at multiples of 36 degrees; a bowtie outline drawn with arrows labelled 0, 3, 2, 5, 8, 7.</shortdescription></image>
+</figure>
+<p><alert>The digit code.</alert> The paper writes just the digit <m>k</m> in place of <m>\z^k</m>. So <q><m>0,3,2,5,8,7</m></q> means: walk one unit at <m>0\dg</m>, then at <m>108\dg</m>, <m>72\dg</m>, <m>180\dg</m>, <m>288\dg</m>, <m>252\dg</m>. That walk draws the bowtie (right picture).</p>
+<p>Two cancellation rules do most of the work.</p>
+<p><ul><li><p><alert>Opposites cancel.</alert> Digits that differ by 5 point in opposite directions: <m>\z^k+\z^{k+5}=0</m>. For example <m>\z^6=-\z</m>.</p>
+</li>
+<li><p><alert>Five evenly spaced arrows cancel.</alert> <m>1+\z^2+\z^4+\z^6+\z^8=0</m>. Turning this picture by <m>72\dg</m> leaves it unchanged, and the only arrow unchanged by a <m>72\dg</m> turn is zero.</p>
+</li>
+</ul></p>
+<p><em>Example.</em> Check that the bowtie closes. Pair the digits 0 with 5, 3 with 8, and 2 with 7. Each pair is opposite, so the sum is 0. <m>\checkmark</m></p>
+<p><em>Used in:</em> Sections 2, 3, 5 and 6.</p>
+</section>
+<section xml:id="les-clock"><title>Clock arithmetic</title>
+<p><alert>Direction digits live on a clock with ten hours.</alert> After 9 comes 0. Mathematicians write <q>mod 10</q> for this.</p>
+<p><ul><li><p><m>7+5=12\equiv2\pmod{10}</m>.</p>
+</li>
+<li><p><m>1-3=-2\equiv8\pmod{10}</m>.</p>
+</li>
+<li><p>The sign <m>\equiv</m> means <q>equal on the clock</q>.</p>
+</li>
+</ul></p>
+<p>One step on this clock is a turn of <m>36\dg</m>. Positive means counterclockwise (left), negative means clockwise (right). A full turn is 10 steps.</p>
+<p><em>Used in:</em> Section 2.1, where gaps are turned into headings.</p>
+</section>
+<section xml:id="les-area"><title>Area from coordinates</title>
+<p><alert>Walk around a polygon counterclockwise, and its corner coordinates give its area.</alert> For corners <m>(x_1,y_1),\dots,(x_m,y_m)</m> the <term>shoelace formula</term> says
+<md>2\cdot\area=\sum_{i=1}^{m}\left(x_iy_{i+1}-x_{i+1}y_i\right),\qquad (x_{m+1},y_{m+1})=(x_1,y_1).</md>
+From linear algebra you may recognize each term as a <m>2\times2</m> determinant. It is twice the signed area of the triangle formed by the origin and one side.</p>
+<p><em>Example.</em> For the triangle <m>(0,0),(4,0),(1,3)</m> the terms are <m>0</m>, then <m>4\cdot3-1\cdot0=12</m>, then <m>0</m>. So the area is 6. Check: base 4, height 3, area <m>\frac12\cdot4\cdot3=6</m>. <m>\checkmark</m></p>
+<p><alert>The two tile areas</alert> come from simple pieces. Cut the bowtie at its waist into two equal trapezoids. Each has parallel sides <m>1</m> and <m>2-\tau</m> and height <m>\sin72\dg=\tau s</m>. (The waist is computed in Chapter 2.)
+<md>\area_{\text{bowtie}}=2\cdot\frac{1+(2-\tau)}{2}\cdot\tau s=(3-\tau)\tau s=(2\tau-1)s\approx1.314 .</md>
+The bobbin's area is <m>(\tau+2)s\approx2.127</m>. Dividing, the bobbin is exactly <m>\tau</m> times as big as the bowtie, because <m>\tau(2\tau-1)=2\tau^2-\tau=\tau+2</m>.</p>
+<p><em>Used in:</em> Section 5.1.</p>
+</section>
+<section xml:id="les-convex"><title>Convex shapes, interiors and disks</title>
+<p><alert>A shape is convex if the straight segment between any two of its points stays inside it.</alert> The bobbin and the decagon are convex. The bowtie is not: a segment joining the ends of its top and bottom sides on the same edge leaves the shape at the waist.</p>
+<p>The paper uses two facts about convex shapes.</p>
+<p><ol><li><p>If two points are in a convex shape, so is everything between them. This is how the proof shows that a particular point <m>Q</m> is inside a tile.</p>
+</li>
+<li><p>Two convex polygons whose interiors do not overlap can be separated by a straight line, and that line can be taken along a side of one of them. This gives a computer a finite test for overlap.</p>
+</li>
+</ol></p>
+<p><alert>Interior or boundary?</alert> A point is in the <em>interior</em> of a tile if a small disk around it stays in the tile. Neighboring tiles may share boundary points. They may not share interior points. That is the exact meaning of <q>no overlap</q>.</p>
+<p><alert>Disks as a quick safety test.</alert> If one piece fits in a disk of radius <m>r_1</m> and another in a disk of radius <m>r_2</m>, and the centers are more than <m>r_1+r_2</m> apart, then the pieces cannot touch. This replaces complicated polygons by one distance.</p>
+<p><em>Used in:</em> Lemma 1 and Theorem 3.</p>
+</section>
+<section xml:id="les-proofs"><title>How the proofs work</title>
+<p><alert>The paper uses five kinds of argument, and none of them is long.</alert></p>
+<p><ul><li><p><alert>Counterexample.</alert> To show that <q>every ring can be filled</q> is false, one unfillable ring is enough.</p>
+</li>
+<li><p><alert>Necessary versus sufficient.</alert> The area must match if a filling exists, so matching area is <em>necessary</em>. It does not guarantee a filling, so it is not <em>sufficient</em>. Having the right number of puzzle pieces does not mean they fit.</p>
+</li>
+<li><p><alert>Checking all cases.</alert> If some tile must cover a certain side, and there are only six ways to place it, rule out all six and you are done.</p>
+</li>
+<li><p><alert>Contradiction.</alert> Suppose a filling exists. Show that this forces two tiles to overlap. That is impossible, so no filling exists.</p>
+</li>
+<li><p><alert>Families.</alert> Do not check infinitely many rings one by one. Show that a change which can be repeated leaves the reason for failure untouched.</p>
+</li>
+</ul></p>
+<p>Two words for results: a <term>theorem</term> is a main result, and a <term>lemma</term> is a helper result used to prove a theorem. The small square <m>\square</m> marks the end of a proof.</p>
+<paragraphs><title>Check yourself before moving on</title>
+<p>You are ready for the paper if you can answer these without looking back.</p>
+<p><ul><li><p>Why can corners of <m>72\dg</m>, <m>144\dg</m> and <m>216\dg</m> never add up to <m>180\dg</m>?</p>
+</li>
+<li><p>What is <m>\tau^2</m> in the form <m>p+q\tau</m>?</p>
+</li>
+<li><p>Which direction does the digit 7 mean, and which digit is opposite to it?</p>
+</li>
+<li><p>What must be true of the steps of a walk that returns to its start?</p>
+</li>
+<li><p>What is the difference between touching and overlapping?</p>
+</li>
+</ul></p>
+</paragraphs>
+</section>
+</chapter>

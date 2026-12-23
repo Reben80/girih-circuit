@@ -6,7 +6,7 @@ A self-study textbook that leads from high-school geometry to the paper *When sh
 
 Seven foundation chapters (polygons, the golden ratio, vectors, complex numbers, groups, rings, tilings) come first, with definitions, proofs, examples, and problems with hints and solutions. Then the paper is explained section by section. More than twenty figures are interactive, every section ends with a quick self-check, and a ring tester lets you try to fill a ring by hand.
 
-This book is by Rebin Muhammad, written with the help of Claude, an AI model made by Anthropic.
+This book is by Rebin Muhammad, with Alexandra Veremeychik (University of Maryland) as contributing author. It was written with the help of Claude, an AI model made by Anthropic.
 
 ## What is here
 

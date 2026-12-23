@@ -12,12 +12,15 @@
 body { margin: 0; }
 .cover { position: relative; width: 8.5in; height: 11in; overflow: hidden; background: #0d1f3a; color: #f8eed6; text-align: center; }
 .cover img { position: absolute; left: 0; top: 0; width: 8.5in; }
-.panel { position: absolute; left: 0; right: 0; bottom: 0; height: 3.55in; background: #0f2a52; border-top: 0.07in solid #e3a93c; }
+.panel { position: absolute; left: 0; right: 0; bottom: 0; height: 4.2in; background: #0f2a52; border-top: 0.07in solid #e3a93c; }
 .panel::before { content: ""; position: absolute; inset: 0.09in 0 auto; border-top: 0.02in solid #e3a93c; }
-h1 { font: 0.86in/1 Cinzel; letter-spacing: 0.02em; margin: 0.66in 0 0; }
-.sub { font: italic 0.31in/1 Garamond; color: #e3a93c; margin: 0.2in 0 0; }
-.author { font: 0.3in/1 Garamond; margin: 0.52in 0 0; }
+h1 { font: 0.86in/1 Cinzel; letter-spacing: 0.02em; margin: 0.48in 0 0; }
+.sub { font: italic 0.31in/1 Garamond; color: #e3a93c; margin: 0.15in 0 0; }
+.author { font: 0.3in/1 Garamond; margin: 0.36in 0 0; }
 .place { font: 0.2in/1 Garamond; color: #b9d5dc; margin: 0.12in 0 0; }
+.role { font: italic 0.19in/1 Garamond; color: #e3a93c; margin: 0.27in 0 0; }
+.second { font-size: 0.25in; margin-top: 0.09in; }
+.second + .place { margin-top: 0.09in; }
 </style>
 </head>
 <body>
@@ -28,6 +31,9 @@ h1 { font: 0.86in/1 Cinzel; letter-spacing: 0.02em; margin: 0.66in 0 0; }
 <p class="sub">A self-study textbook</p>
 <p class="author">Dr. Rebin Muhammad</p>
 <p class="place">Montgomery College</p>
+<p class="role">Contributing Author</p>
+<p class="author second">Alexandra Veremeychik</p>
+<p class="place">University of Maryland</p>
 </div>
 </div>
 </body>

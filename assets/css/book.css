@@ -54,6 +54,7 @@
 }
 .ptx-content section.frontmatter > h1.heading,
 .ptx-content section.frontmatter > .author,
+.ptx-content section.frontmatter > .credit,
 .ptx-content section.frontmatter > .date {
   margin: 0;
   background: #0f2a52;
@@ -79,10 +80,22 @@
   padding: 7cqw 4cqw 0;
   font: 4.6cqw/1.2 "Cover Garamond", serif;
 }
-.ptx-content section.frontmatter > .author .author-name {
+.ptx-content section.frontmatter > .credit {
+  padding: 4cqw 4cqw 0;
+  font: 4cqw/1.2 "Cover Garamond", serif;
+}
+.ptx-content section.frontmatter > .credit .title {
+  margin: 0;
+  color: #e3a93c;
+  font: italic 3.2cqw/1.4 "Cover Garamond", serif;
+}
+.ptx-content section.frontmatter > .credit .author {
+  margin: 0;
+}
+.ptx-content section.frontmatter > :is(.author, .credit) .author-name {
   font: inherit;
 }
-.ptx-content section.frontmatter > .author .author-info {
+.ptx-content section.frontmatter > :is(.author, .credit) .author-info {
   color: #b9d5dc;
   font: 3.4cqw/1.4 "Cover Garamond", serif;
 }

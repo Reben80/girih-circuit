@@ -56,7 +56,7 @@ So it holds for <m>k+1</m>, and by induction for all <m>k</m>.</p></proof>
 <proof><p>If <m>q\ne q'</m>, then <m>\tau=(p'-p)/(q-q')</m> would be rational. So <m>q=q'</m>, and then <m>p=p'</m>.</p></proof>
 </theorem>
 <p>In the language of linear algebra, <m>1</m> and <m>\tau</m> are <term>linearly independent</term> over the rational numbers. The numbers <m>p+q\tau</m> form a two-dimensional vector space with basis <m>\{1,\tau\}</m>, and <m>(p,q)</m> are the coordinates. One real equation then carries the information of two rational ones.</p>
-<example xml:id="ex-count"><title>How the paper counts tiles</title><statement><p>A bowtie has area 1 in some unit, and a bobbin has area <m>\tau</m>. A region has area <m>12+17\tau</m>. How many of each tile can fill it?</p></statement>
+<example xml:id="ex-count"><title>How the paper counts tiles</title><statement><p>A bowtie has area 1 in some unit, and a bobbin has area <m>\tau</m>. A region has area <m>12+17\tau</m> and is filled by bowties and bobbins only. How many of each are there?</p></statement>
 <solution><p>With <m>u</m> bowties and <m>v</m> bobbins the area is <m>u+v\tau</m>. So <m>u+v\tau=12+17\tau</m>, and by Theorem<nbsp/><xref ref="thm-coeff" text="global"/> <m>u=12</m> and <m>v=17</m>. No other pair is possible. With tiles of area 1 and 2 there would be many answers.</p></solution>
 </example>
 <figure xml:id="fig-app-counts"><caption>Interactive: compare the area of <m>u</m> bowties and <m>v</m> bobbins with the area of a void. All areas are measured in bowties.</caption><interactive xml:id="fig-app-counts-app" iframe="interactive/counts.html" width="100%" aspect="620:520"><static><image source="figures/app-counts.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
@@ -68,7 +68,7 @@ So it holds for <m>k+1</m>, and by induction for all <m>k</m>.</p></proof>
 <choice correct="no"><statement><p>9</p></statement><feedback><p>Check the sign of <m>b</m>.</p></feedback></choice>
 <choice correct="no"><statement><p>It cannot be found from one equation</p></statement><feedback><p>It can. Since <m>\tau</m> is irrational, both coefficients must agree.</p></feedback></choice>
 </choices></exercise>
-<exercise xml:id="quiz-sec-irrational-2"><statement><p>A region has area <m>5+5\tau</m> in units of the bowtie. How many tiles fill it, if any filling exists?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p>10</p></statement><feedback><p>Right: 5 bowties and 5 bobbins.</p></feedback></choice>
+<exercise xml:id="quiz-sec-irrational-2"><statement><p>A region is filled by bowties and bobbins only. In units of the bowtie, its area is <m>5+5\tau</m>. How many tiles are there?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p>10</p></statement><feedback><p>Right: 5 bowties and 5 bobbins.</p></feedback></choice>
 <choice correct="no"><statement><p>13</p></statement><feedback><p>That is about the size of the area. Count tiles by comparing coefficients.</p></feedback></choice>
 <choice correct="no"><statement><p>Several numbers are possible</p></statement><feedback><p>Comparing coefficients leaves only one.</p></feedback></choice>
 </choices></exercise></reading-questions>

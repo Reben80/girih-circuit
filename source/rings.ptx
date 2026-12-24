@@ -32,7 +32,7 @@
 <proof><p><m>0\cdot a=(0+0)\cdot a=0\cdot a+0\cdot a</m>. Subtract <m>0\cdot a</m> from both sides to get <m>0=0\cdot a</m>. Next, <m>0=(-1)\cdot0=(-1)(1+(-1))=-1+(-1)(-1)</m>. Add 1 to both sides.</p></proof>
 </proposition>
 <p>So <q>minus times minus is plus</q> is not a convention. It is forced by the distributive law.</p>
-<reading-questions xml:id="quiz-sec-rings"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-rings-1"><statement><p>In which ring is multiplication not commutative?</p></statement><choices randomize="yes"><choice correct="no"><statement><p><m>\mathbb Z_{10}</m></p></statement><feedback><p>It inherits commutativity from the integers.</p></feedback></choice>
+<reading-questions xml:id="quiz-sec-rings"><title>Quick check</title><exercise xml:id="quiz-sec-rings-1"><statement><p>In which ring is multiplication not commutative?</p></statement><choices randomize="yes"><choice correct="no"><statement><p><m>\mathbb Z_{10}</m></p></statement><feedback><p>It inherits commutativity from the integers.</p></feedback></choice>
 <choice correct="yes"><statement><p>The <m>2\times2</m> matrices</p></statement><feedback><p>Right. In general <m>AB\ne BA</m>.</p></feedback></choice>
 <choice correct="no"><statement><p><m>\mathbb Z[i]</m></p></statement><feedback><p>Complex numbers commute.</p></feedback></choice>
 </choices></exercise>
@@ -57,7 +57,7 @@
 <paragraphs><title>Try this</title><p><ol><li><p>For which <m>n</m> is there no red square? Go through all of them.</p></li>
 <li><p>A row never contains both a green and a red square. Why?</p></li>
 </ol></p></paragraphs>
-<reading-questions xml:id="quiz-sec-fields"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-fields-1"><statement><p>Which of these is a field?</p></statement><choices randomize="yes"><choice correct="no"><statement><p><m>\mathbb Z_9</m></p></statement><feedback><p><m>3\cdot3\equiv0</m>, so 3 is a zero divisor.</p></feedback></choice>
+<reading-questions xml:id="quiz-sec-fields"><title>Quick check</title><exercise xml:id="quiz-sec-fields-1"><statement><p>Which of these is a field?</p></statement><choices randomize="yes"><choice correct="no"><statement><p><m>\mathbb Z_9</m></p></statement><feedback><p><m>3\cdot3\equiv0</m>, so 3 is a zero divisor.</p></feedback></choice>
 <choice correct="yes"><statement><p><m>\mathbb Z_{11}</m></p></statement><feedback><p>Right: 11 is prime.</p></feedback></choice>
 <choice correct="no"><statement><p><m>\mathbb Z</m></p></statement><feedback><p>2 has no inverse among the integers.</p></feedback></choice>
 </choices></exercise>
@@ -92,7 +92,7 @@ The other rules hold because they hold for real numbers. The form is unique by T
 <paragraphs><title>Try this</title><p><ol><li><p>Find a golden integer between 0 and 0.1. How large is its conjugate?</p></li>
 <li><p>Find five different units. Compare them with the Fibonacci numbers.</p></li>
 </ol></p></paragraphs>
-<reading-questions xml:id="quiz-sec-ztau"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-ztau-1"><statement><p>What is the norm of <m>3+\tau</m>?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p>11</p></statement><feedback><p>Right: <m>9+3-1=11</m>.</p></feedback></choice>
+<reading-questions xml:id="quiz-sec-ztau"><title>Quick check</title><exercise xml:id="quiz-sec-ztau-1"><statement><p>What is the norm of <m>3+\tau</m>?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p>11</p></statement><feedback><p>Right: <m>9+3-1=11</m>.</p></feedback></choice>
 <choice correct="no"><statement><p>13</p></statement><feedback><p>Check the sign of <m>q^2</m>: <m>p^2+pq-q^2</m>.</p></feedback></choice>
 <choice correct="no"><statement><p>4</p></statement><feedback><p>The norm is not the sum of the coefficients.</p></feedback></choice>
 </choices></exercise>
@@ -112,7 +112,7 @@ The other rules hold because they hold for real numbers. The form is unique by T
 <proof><p>The cross product can be multiplied out, so it is an integer combination of the numbers <m>\z^a\times\z^b=\sin(36\dg(b-a))</m>. The sine of a multiple of <m>36\dg</m> is <m>0</m>, <m>\pm s</m> or <m>\pm\tau s</m>.</p></proof>
 </proposition>
 <p>Now everything fits together. To decide on which side of a line a corner lies, a computer needs the sign of a cross product. That is <m>s\gt 0</m> times a golden integer, and Proposition<nbsp/><xref ref="prop-sign" text="global"/> decides its sign with whole numbers only.</p>
-<reading-questions xml:id="quiz-sec-zzeta"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-zzeta-1"><statement><p>How does a computer store a corner of a tiling in this book?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>As two rounded decimal numbers</p></statement><feedback><p>Rounding is what we want to avoid.</p></feedback></choice>
+<reading-questions xml:id="quiz-sec-zzeta"><title>Quick check</title><exercise xml:id="quiz-sec-zzeta-1"><statement><p>How does a computer store a corner of a tiling in this book?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>As two rounded decimal numbers</p></statement><feedback><p>Rounding is what we want to avoid.</p></feedback></choice>
 <choice correct="yes"><statement><p>As four integers</p></statement><feedback><p>Right: the coefficients of <m>1,\z,\z^2,\z^3</m>.</p></feedback></choice>
 <choice correct="no"><statement><p>As ten integers, one for each direction</p></statement><feedback><p>That would work, but one point would have many descriptions.</p></feedback></choice>
 </choices></exercise>

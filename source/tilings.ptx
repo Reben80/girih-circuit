@@ -23,7 +23,7 @@
 </theorem>
 <p>For <m>72\dg</m> we would need <m>2\cos72\dg=\tau-1</m> to be an integer, and it is not. The golden ratio is what stands in the way.</p>
 <historical><title>Crystals that should not exist</title><p>In 1982 Dan Shechtman saw a metal alloy whose diffraction pattern had ten-fold symmetry. By the theorem above it could not be an ordinary crystal. Such materials are now called quasicrystals, and Penrose tilings became a model for them. Shechtman received the Nobel Prize in Chemistry in 2011.</p></historical>
-<reading-questions xml:id="quiz-sec-tilings"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-tilings-1"><statement><p>Why are tilings by bowties and bobbins always side to side?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>Because all tiles have six sides</p></statement><feedback><p>The number of sides is not the reason.</p></feedback></choice>
+<reading-questions xml:id="quiz-sec-tilings"><title>Quick check</title><exercise xml:id="quiz-sec-tilings-1"><statement><p>Why are tilings by bowties and bobbins always side to side?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>Because all tiles have six sides</p></statement><feedback><p>The number of sides is not the reason.</p></feedback></choice>
 <choice correct="yes"><statement><p>Because their corners cannot fill <m>180\dg</m></p></statement><feedback><p>Right. So no corner sits in the middle of a side.</p></feedback></choice>
 <choice correct="no"><statement><p>Because the paper assumes it</p></statement><feedback><p>It is proved, not assumed.</p></feedback></choice>
 </choices></exercise>
@@ -49,7 +49,7 @@
 <hint><p>Color the board like a chessboard, corners dark.</p></hint>
 <solution><p>There are 5 dark squares (corners and center) and 4 light ones. The removed square is light. So 5 dark and 3 light squares remain, and dominoes cannot cover them. The area was right.</p></solution>
 </exercise>
-<reading-questions xml:id="quiz-sec-impossible"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-impossible-1"><statement><p>The area of a region matches some number of tiles. What follows?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>There is a tiling</p></statement><feedback><p>The chessboard shows that this can fail.</p></feedback></choice>
+<reading-questions xml:id="quiz-sec-impossible"><title>Quick check</title><exercise xml:id="quiz-sec-impossible-1"><statement><p>The area of a region matches some number of tiles. What follows?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>There is a tiling</p></statement><feedback><p>The chessboard shows that this can fail.</p></feedback></choice>
 <choice correct="no"><statement><p>There is no tiling</p></statement><feedback><p>Matching area is not an obstacle.</p></feedback></choice>
 <choice correct="yes"><statement><p>Nothing yet</p></statement><feedback><p>Right. The condition is necessary, not sufficient.</p></feedback></choice>
 </choices></exercise>
@@ -78,7 +78,7 @@ Invariant || Find a quantity that never changes || Theorem<nbsp/><xref ref="thm-
 <paragraphs><title>Try this</title><p><ol><li><p>Set the steps to 0, and add them one by one. After each step, every red board has one square missing or already covered.</p></li>
 <li><p>Take the largest board and remove a corner. Then remove a square in the middle. The recipe works every time.</p></li>
 </ol></p></paragraphs>
-<reading-questions xml:id="quiz-les-proofs"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-les-proofs-1"><statement><p><q>If <m>n</m> is a multiple of 10, then <m>n</m> is even.</q> What is the contrapositive?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>If <m>n</m> is even, then <m>n</m> is a multiple of 10</p></statement><feedback><p>That is the converse, and it is false.</p></feedback></choice>
+<reading-questions xml:id="quiz-les-proofs"><title>Quick check</title><exercise xml:id="quiz-les-proofs-1"><statement><p><q>If <m>n</m> is a multiple of 10, then <m>n</m> is even.</q> What is the contrapositive?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>If <m>n</m> is even, then <m>n</m> is a multiple of 10</p></statement><feedback><p>That is the converse, and it is false.</p></feedback></choice>
 <choice correct="yes"><statement><p>If <m>n</m> is odd, then <m>n</m> is not a multiple of 10</p></statement><feedback><p>Right, and it is true, like the original.</p></feedback></choice>
 <choice correct="no"><statement><p>If <m>n</m> is not a multiple of 10, then <m>n</m> is odd</p></statement><feedback><p>4 is a counterexample.</p></feedback></choice>
 </choices></exercise>
@@ -102,7 +102,7 @@ Invariant || Find a quantity that never changes || Theorem<nbsp/><xref ref="thm-
 <hint><p>Compare a first queen in column 1 with a first queen in column 4.</p></hint>
 <solution><p>The right half is the mirror image of the left half. The board has a reflection symmetry, so it is enough to search with the first queen in column 1 or 2, and to reflect the results.</p></solution>
 </exercise>
-<reading-questions xml:id="quiz-sec-search"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-search-1"><statement><p>A search finds no solution, but it skipped one possible choice. What do you know?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>There is no solution</p></statement><feedback><p>The skipped choice might lead to one.</p></feedback></choice>
+<reading-questions xml:id="quiz-sec-search"><title>Quick check</title><exercise xml:id="quiz-sec-search-1"><statement><p>A search finds no solution, but it skipped one possible choice. What do you know?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>There is no solution</p></statement><feedback><p>The skipped choice might lead to one.</p></feedback></choice>
 <choice correct="yes"><statement><p>Nothing certain</p></statement><feedback><p>Right. The search must be complete to be a proof.</p></feedback></choice>
 </choices></exercise>
 <exercise xml:id="quiz-sec-search-2"><statement><p>What is a certificate for?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>To make the search faster</p></statement><feedback><p>It is written after the search.</p></feedback></choice>

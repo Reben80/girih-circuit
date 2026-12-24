@@ -37,7 +37,7 @@ So it holds for <m>k+1</m>, and by induction for all <m>k</m>.</p></proof>
 <hint><p><m>\tau^4=(\tau+1)^2</m>.</p></hint>
 <solution><p><m>(\tau+1)^2=\tau^2+2\tau+1=2+3\tau</m>. From the theorem, <m>F_3+F_4\tau=2+3\tau</m>.</p></solution>
 </exercise>
-<reading-questions xml:id="quiz-les-golden"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-les-golden-1"><statement><p>What is <m>\tau^2-\tau</m>?</p></statement><choices randomize="yes"><choice correct="no"><statement><p><m>\tau</m></p></statement><feedback><p>Use <m>\tau^2=\tau+1</m>.</p></feedback></choice>
+<reading-questions xml:id="quiz-les-golden"><title>Quick check</title><exercise xml:id="quiz-les-golden-1"><statement><p>What is <m>\tau^2-\tau</m>?</p></statement><choices randomize="yes"><choice correct="no"><statement><p><m>\tau</m></p></statement><feedback><p>Use <m>\tau^2=\tau+1</m>.</p></feedback></choice>
 <choice correct="yes"><statement><p>1</p></statement><feedback><p>Right, because <m>\tau^2=\tau+1</m>.</p></feedback></choice>
 <choice correct="no"><statement><p><m>\tau+1</m></p></statement><feedback><p>That is <m>\tau^2</m> itself.</p></feedback></choice>
 </choices></exercise>
@@ -62,7 +62,7 @@ So it holds for <m>k+1</m>, and by induction for all <m>k</m>.</p></proof>
 <paragraphs><title>Try this</title><p><ol><li><p>Try to hit the red line exactly.</p></li>
 <li><p>Press <q>Closest other pair</q>. The two bars look equal, but they are not. This is why a measured area is not enough, and why the paper compares coefficients.</p></li>
 </ol></p></paragraphs>
-<reading-questions xml:id="quiz-sec-irrational"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-irrational-1"><statement><p><m>a+b\tau=7-2\tau</m> with whole numbers <m>a,b</m>. What is <m>a+b</m>?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p>5</p></statement><feedback><p>Right: <m>a=7</m> and <m>b=-2</m>.</p></feedback></choice>
+<reading-questions xml:id="quiz-sec-irrational"><title>Quick check</title><exercise xml:id="quiz-sec-irrational-1"><statement><p><m>a+b\tau=7-2\tau</m> with whole numbers <m>a,b</m>. What is <m>a+b</m>?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p>5</p></statement><feedback><p>Right: <m>a=7</m> and <m>b=-2</m>.</p></feedback></choice>
 <choice correct="no"><statement><p>9</p></statement><feedback><p>Check the sign of <m>b</m>.</p></feedback></choice>
 <choice correct="no"><statement><p>It cannot be found from one equation</p></statement><feedback><p>It can. Since <m>\tau</m> is irrational, both coefficients must agree.</p></feedback></choice>
 </choices></exercise>
@@ -96,7 +96,7 @@ So it holds for <m>k+1</m>, and by induction for all <m>k</m>.</p></proof>
 </proposition>
 <figure xml:id="fig-pentagon"><caption>The golden ratio in the pentagon.</caption><image source="figures/31_pentagon" width="82%"><shortdescription>A regular pentagon with its diagonals; nested pentagons formed by the diagonals.</shortdescription></image></figure>
 <historical><title>A surprise from antiquity</title><p>The nested pentagons give a proof, without algebra, that side and diagonal have no common measure. If both were whole multiples of some unit, so would be the side and diagonal of the next smaller pentagon, and the next, forever. Whole numbers cannot shrink forever. Some historians think that irrational numbers were first met in this way.</p></historical>
-<reading-questions xml:id="quiz-les-trig"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-les-trig-1"><statement><p>What is <m>\cos36\dg</m>?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p><m>\tau/2</m></p></statement><feedback><p>Right, about 0.809.</p></feedback></choice>
+<reading-questions xml:id="quiz-les-trig"><title>Quick check</title><exercise xml:id="quiz-les-trig-1"><statement><p>What is <m>\cos36\dg</m>?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p><m>\tau/2</m></p></statement><feedback><p>Right, about 0.809.</p></feedback></choice>
 <choice correct="no"><statement><p><m>(\tau-1)/2</m></p></statement><feedback><p>That is <m>\cos72\dg</m>.</p></feedback></choice>
 <choice correct="no"><statement><p><m>\tau s</m></p></statement><feedback><p>That is <m>\sin72\dg</m>.</p></feedback></choice>
 </choices></exercise>

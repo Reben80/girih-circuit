@@ -107,3 +107,140 @@
 .ptx-content section.frontmatter > .summary-links {
   margin-top: 2em;
 }
+
+/* The calculator: hidden until the button in the top bar is pressed. */
+.calc-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+#calc[hidden] {
+  display: none;
+}
+#calc {
+  position: fixed;
+  z-index: 2000;
+  right: 16px;
+  bottom: 16px;
+  box-sizing: border-box;
+  width: 330px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  padding: 12px;
+  border: 2px solid #e3a93c;
+  border-radius: 10px;
+  background: #0f2a52;
+  color: #f8eed6;
+  box-shadow: 0 8px 30px rgb(0 0 0 / 40%);
+  font: 15px/1.35 "Open Sans", system-ui, sans-serif;
+}
+#calc * {
+  box-sizing: border-box;
+}
+#calc button {
+  margin: 0;
+  border: 0;
+  border-radius: 6px;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+#calc button:focus-visible,
+#calc input:focus-visible {
+  outline: 2px solid #e3a93c;
+  outline-offset: 1px;
+}
+.calc-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.calc-head span {
+  flex: 1;
+  color: #b9d5dc;
+  font-size: 12.5px;
+}
+#calc .calc-close {
+  width: 32px;
+  height: 32px;
+  background: none;
+  font-size: 22px;
+  line-height: 1;
+}
+#calc-log {
+  max-height: 120px;
+  margin: 4px 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+  font-size: 13.5px;
+}
+#calc-log li {
+  margin: 0;
+  padding: 3px 0;
+  border-bottom: 1px solid rgb(255 255 255 / 12%);
+}
+#calc-log button {
+  display: block;
+  padding: 0;
+  background: none;
+  color: #b9d5dc;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#calc-log span {
+  overflow-wrap: anywhere;
+}
+#calc-in {
+  width: 100%;
+  margin: 0;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: #fffdf6;
+  color: #0d1f3a;
+  font: 18px/1.3 "Open Sans", system-ui, sans-serif;
+}
+#calc-out {
+  display: block;
+  margin: 0;
+  min-height: 27px;
+  padding: 4px 2px;
+  overflow-wrap: anywhere;
+}
+#calc-out.calc-error {
+  color: #ffb9a6;
+}
+.calc-keys {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+}
+#calc .calc-keys button {
+  height: 38px;
+  background: #1c447d;
+}
+#calc .calc-keys .num {
+  background: #2f6099;
+}
+#calc .calc-keys .eq {
+  background: #e3a93c;
+  color: #0d1f3a;
+  font-weight: bold;
+}
+#calc sup {
+  font-size: 0.7em;
+}
+@media (max-width: 800px) {
+  #calc {
+    right: 8px;
+    bottom: 56px;
+    max-height: calc(100vh - 72px);
+  }
+}
+@media print {
+  #calc {
+    display: none;
+  }
+}

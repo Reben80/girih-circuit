@@ -15,6 +15,7 @@ This book is by Rebin Muhammad, with Alexandra Veremeychik (University of Maryla
 | `source/` | The text, one PreTeXt file per chapter |
 | `assets/figures/` | Figures, SVG for the website and PDF for print |
 | `assets/interactive/` | The interactive figures: plain HTML and JavaScript, no build step |
+| `assets/calculator/` | The calculator in the top bar of the website |
 | `assets/tester/` | The ring tester, with a local copy of [polygon-clipping](https://github.com/mfogel/polygon-clipping) (MIT) |
 | `assets/cover/` | The cover: pattern (drawn by `scripts/cover.py`), page and fonts (Cinzel and EB Garamond, OFL) |
 | `assets/downloads/` | The PDF, and a zip with its LaTeX source and figures |
@@ -33,3 +34,5 @@ To redraw the figures: `pip install numpy shapely matplotlib`, then `python scri
 ## Publishing
 
 Each push to `main` rebuilds the website and publishes it with GitHub Pages. The files in `assets/downloads/` are not rebuilt automatically. After changing the text, build `print` and `latex` again and replace them.
+
+After changing `book.css` or `calculator.js`, raise the number after `?v=` in `project.ptx`, so that browsers load the new file.

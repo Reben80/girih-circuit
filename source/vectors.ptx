@@ -23,7 +23,7 @@ The <term>length</term> of <m>u</m> is <m>|u|=\sqrt{u_1^2+u_2^2}</m>. A vector o
 <hint><p>All four add up to <m>(0,0)</m>.</p></hint>
 <solution><p>The first three add up to <m>(3,-2)</m>, so the last step is <m>(-3,2)</m>, with length <m>\sqrt{13}</m>.</p></solution>
 </exercise>
-<reading-questions xml:id="quiz-les-vectors"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-les-vectors-1"><statement><p>When does a walk return to its start?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>When it has an even number of steps</p></statement><feedback><p>A triangle closes with 3 steps.</p></feedback></choice>
+<reading-questions xml:id="quiz-les-vectors"><title>Quick check</title><exercise xml:id="quiz-les-vectors-1"><statement><p>When does a walk return to its start?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>When it has an even number of steps</p></statement><feedback><p>A triangle closes with 3 steps.</p></feedback></choice>
 <choice correct="yes"><statement><p>When its steps add up to zero</p></statement><feedback><p>Right.</p></feedback></choice>
 <choice correct="no"><statement><p>When its last step is opposite to its first</p></statement><feedback><p>That is neither needed nor enough.</p></feedback></choice>
 </choices></exercise>
@@ -53,7 +53,7 @@ The <term>length</term> of <m>u</m> is <m>|u|=\sqrt{u_1^2+u_2^2}</m>. A vector o
 <example xml:id="ex-side"><title>Which side?</title><statement><p>Let <m>U=(0,0)</m>, <m>V=(4,1)</m> and <m>X=(2,1)</m>. Is <m>X</m> to the left of the line from <m>U</m> to <m>V</m>?</p></statement>
 <solution><p><m>(4,1)\times(2,1)=4\cdot1-1\cdot2=2\gt 0</m>, so <m>X</m> is on the left.</p></solution>
 </example>
-<reading-questions xml:id="quiz-sec-products"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-products-1"><statement><p><m>u\times v=0</m>, and neither arrow is zero. What do you know?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>They are perpendicular</p></statement><feedback><p>That is <m>u\cdot v=0</m>.</p></feedback></choice>
+<reading-questions xml:id="quiz-sec-products"><title>Quick check</title><exercise xml:id="quiz-sec-products-1"><statement><p><m>u\times v=0</m>, and neither arrow is zero. What do you know?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>They are perpendicular</p></statement><feedback><p>That is <m>u\cdot v=0</m>.</p></feedback></choice>
 <choice correct="yes"><statement><p>They lie along one line</p></statement><feedback><p>Right: the parallelogram is flat.</p></feedback></choice>
 <choice correct="no"><statement><p>They are equal</p></statement><feedback><p>They could be opposite, or have different lengths.</p></feedback></choice>
 </choices></exercise>
@@ -83,7 +83,7 @@ That is the formula for <m>m=3</m>. Now cut the polygon into triangles by diagon
 <md>2\cdot\frac{1+(2-\tau)}2\cdot\tau s=(3-\tau)\tau s=(3\tau-\tau-1)s=(2\tau-1)s .</md>
 Cut the bobbin along the line joining its two sharp corners into two equal trapezoids. The parallel sides are 1 and <m>1+2\cos36\dg=1+\tau</m>, and the height is <m>s</m>. The area is <m>2\cdot\frac{1+(1+\tau)}2\cdot s=(\tau+2)s</m>. Finally, <m>\tau(2\tau-1)=2\tau^2-\tau=\tau+2</m>.</p></proof>
 </proposition>
-<reading-questions xml:id="quiz-les-area"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-les-area-1"><statement><p>You list the corners of a polygon clockwise. What does the shoelace formula give?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>The same area</p></statement><feedback><p>Every term changes its sign.</p></feedback></choice>
+<reading-questions xml:id="quiz-les-area"><title>Quick check</title><exercise xml:id="quiz-les-area-1"><statement><p>You list the corners of a polygon clockwise. What does the shoelace formula give?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>The same area</p></statement><feedback><p>Every term changes its sign.</p></feedback></choice>
 <choice correct="yes"><statement><p>The area with a minus sign</p></statement><feedback><p>Right. The direction decides the sign.</p></feedback></choice>
 <choice correct="no"><statement><p>Zero</p></statement><feedback><p>Try it on a triangle.</p></feedback></choice>
 </choices></exercise>
@@ -108,7 +108,7 @@ Cut the bobbin along the line joining its two sharp corners into two equal trape
 <example xml:id="ex-median-num"><title>A first estimate</title><statement><p>The points <m>U</m> and <m>V</m> are <m>3.618</m> apart, and <m>X</m> is at least <m>3.451</m> from both. How close can <m>X</m> be to the midpoint of <m>UV</m>?</p></statement>
 <solution><p><m>|XM|^2\ge3.451^2-3.618^2/4\approx11.91-3.27=8.64</m>, so <m>|XM|\ge2.939</m>. This number appears in Lemma 1 of the paper.</p></solution>
 </example>
-<reading-questions xml:id="quiz-sec-median"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-median-1"><statement><p>The sides of a parallelogram are 3 and 4, and one diagonal is 5. How long is the other?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p>5</p></statement><feedback><p>Right: <m>2\cdot9+2\cdot16-25=25</m>.</p></feedback></choice>
+<reading-questions xml:id="quiz-sec-median"><title>Quick check</title><exercise xml:id="quiz-sec-median-1"><statement><p>The sides of a parallelogram are 3 and 4, and one diagonal is 5. How long is the other?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p>5</p></statement><feedback><p>Right: <m>2\cdot9+2\cdot16-25=25</m>.</p></feedback></choice>
 <choice correct="no"><statement><p><m>\sqrt{50}</m></p></statement><feedback><p>That is the root of <m>2\cdot9+2\cdot16</m>. Subtract <m>5^2</m> first.</p></feedback></choice>
 <choice correct="no"><statement><p>7</p></statement><feedback><p>That would be a flat parallelogram.</p></feedback></choice>
 </choices></exercise>

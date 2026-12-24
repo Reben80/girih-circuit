@@ -31,7 +31,7 @@
 <solution><p>Multiply top and bottom by the conjugate <m>1-2i</m>: <m>\dfrac{(3+i)(1-2i)}{5}=\dfrac{3-6i+i+2}{5}=1-i</m>.</p></solution>
 </example>
 <historical><title>Why anyone believed in them</title><p>In the sixteenth century Italian mathematicians found a formula for cubic equations. For <m>x^3=15x+4</m> it leads through <m>\sqrt{-121}</m>, although the equation has the ordinary solution <m>x=4</m>. Rafael Bombelli calculated with such roots by fixed rules and got the right answer. The picture as a plane came more than two hundred years later, with Wessel, Argand and Gauss.</p></historical>
-<reading-questions xml:id="quiz-sec-complex-def"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-complex-def-1"><statement><p>What is <m>(1+2i)(1-2i)</m>?</p></statement><choices randomize="yes"><choice correct="no"><statement><p><m>-3</m></p></statement><feedback><p>Remember that <m>-4i^2=+4</m>.</p></feedback></choice>
+<reading-questions xml:id="quiz-sec-complex-def"><title>Quick check</title><exercise xml:id="quiz-sec-complex-def-1"><statement><p>What is <m>(1+2i)(1-2i)</m>?</p></statement><choices randomize="yes"><choice correct="no"><statement><p><m>-3</m></p></statement><feedback><p>Remember that <m>-4i^2=+4</m>.</p></feedback></choice>
 <choice correct="yes"><statement><p>5</p></statement><feedback><p>Right: a number times its conjugate is the square of its length.</p></feedback></choice>
 <choice correct="no"><statement><p><m>1-4i</m></p></statement><feedback><p>The mixed terms cancel.</p></feedback></choice>
 </choices></exercise>
@@ -66,7 +66,7 @@
 <hint><p>For the second part, move the point <m>1</m> to the origin first, turn, and move back.</p></hint>
 <solution><p>About the origin: <m>i(2+i)=-1+2i</m>. About 1: <m>1+i(2+i-1)=1+i(1+i)=1+i-1=i</m>.</p></solution>
 </exercise>
-<reading-questions xml:id="quiz-les-complex"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-les-complex-1"><statement><p>What does multiplying by <m>-1</m> do to an arrow?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>It reflects it in the horizontal axis</p></statement><feedback><p>That is conjugation.</p></feedback></choice>
+<reading-questions xml:id="quiz-les-complex"><title>Quick check</title><exercise xml:id="quiz-les-complex-1"><statement><p>What does multiplying by <m>-1</m> do to an arrow?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>It reflects it in the horizontal axis</p></statement><feedback><p>That is conjugation.</p></feedback></choice>
 <choice correct="yes"><statement><p>It turns it by <m>180\dg</m></p></statement><feedback><p>Right: <m>-1</m> has length 1 and angle <m>180\dg</m>.</p></feedback></choice>
 <choice correct="no"><statement><p>It shrinks it</p></statement><feedback><p><m>|-1|=1</m>, so the length does not change.</p></feedback></choice>
 </choices></exercise>
@@ -95,7 +95,7 @@
 <li><p>Compare <m>n=7</m> and <m>n=8</m>. In which case are all roots except 1 primitive?</p></li>
 </ol></p></paragraphs>
 <p>In pictures: turning the regular <m>n</m>-gon by one step leaves it unchanged, so its sum of arrows is unchanged too. The only arrow that a rotation leaves unchanged is zero.</p>
-<reading-questions xml:id="quiz-sec-roots"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-roots-1"><statement><p>How many sixth roots of unity are primitive?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p>2</p></statement><feedback><p>Right: only the first and the fifth power, at <m>60\dg</m> and <m>300\dg</m>.</p></feedback></choice>
+<reading-questions xml:id="quiz-sec-roots"><title>Quick check</title><exercise xml:id="quiz-sec-roots-1"><statement><p>How many sixth roots of unity are primitive?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p>2</p></statement><feedback><p>Right: only the first and the fifth power, at <m>60\dg</m> and <m>300\dg</m>.</p></feedback></choice>
 <choice correct="no"><statement><p>3</p></statement><feedback><p>Those at <m>120\dg</m> and <m>240\dg</m> are already third roots of unity.</p></feedback></choice>
 <choice correct="no"><statement><p>5</p></statement><feedback><p><m>-1</m>, for example, is already a square root of unity.</p></feedback></choice>
 </choices></exercise>
@@ -131,7 +131,7 @@ So the sum equals <m>(b_0-b_4)+(b_1+b_4)\z+(b_2-b_4)\z^2+(b_3+b_4)\z^3</m>. If t
 <hint><p>Cancel digits that differ by 5. What is left?</p></hint>
 <solution><p>(a) Cancel 0 with 5, 1 with 6, 3 with 8. It closes. (b) Nothing cancels, but these are the five even digits. It closes. (c) Cancel 1 with 6 twice. The digits 2 and 4 are left, so it does not close.</p></solution>
 </exercise>
-<reading-questions xml:id="quiz-sec-ten"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-ten-1"><statement><p>Which digit cancels a step in direction 3?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>7</p></statement><feedback><p><m>3+7=10</m>, but opposite directions differ by 5.</p></feedback></choice>
+<reading-questions xml:id="quiz-sec-ten"><title>Quick check</title><exercise xml:id="quiz-sec-ten-1"><statement><p>Which digit cancels a step in direction 3?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>7</p></statement><feedback><p><m>3+7=10</m>, but opposite directions differ by 5.</p></feedback></choice>
 <choice correct="yes"><statement><p>8</p></statement><feedback><p>Right: <m>8=3+5</m>.</p></feedback></choice>
 <choice correct="no"><statement><p>6</p></statement><feedback><p>Opposite directions differ by 5.</p></feedback></choice>
 </choices></exercise>

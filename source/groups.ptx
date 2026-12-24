@@ -27,7 +27,7 @@
 <hint><p>The opposite digit is 5 steps away.</p></hint>
 <solution><p>(a) 3. (b) 6. (c) 9. (d) 1.</p></solution>
 </exercise>
-<reading-questions xml:id="quiz-les-clock"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-les-clock-1"><statement><p>What is <m>4-7</m> on the ten-hour clock?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>3</p></statement><feedback><p>That is <m>7-4</m>.</p></feedback></choice>
+<reading-questions xml:id="quiz-les-clock"><title>Quick check</title><exercise xml:id="quiz-les-clock-1"><statement><p>What is <m>4-7</m> on the ten-hour clock?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>3</p></statement><feedback><p>That is <m>7-4</m>.</p></feedback></choice>
 <choice correct="yes"><statement><p>7</p></statement><feedback><p>Right: <m>-3\equiv7</m>.</p></feedback></choice>
 <choice correct="no"><statement><p>13</p></statement><feedback><p>The answer must be between 0 and 9.</p></feedback></choice>
 </choices></exercise>
@@ -62,7 +62,7 @@
 <proof><p>If <m>e</m> and <m>f</m> are identities, then <m>e=e*f=f</m>. If <m>a*b=a*c</m>, combine both sides on the left with an inverse <m>a'</m> of <m>a</m>: <m>a'*(a*b)=(a'*a)*b=b</m>, and in the same way the other side is <m>c</m>. So <m>b=c</m>. In particular, if <m>b</m> and <m>c</m> are both inverses of <m>a</m>, then <m>a*b=e=a*c</m>, so <m>b=c</m>.</p></proof>
 </proposition>
 <p>The last statement is why no element is repeated in a row of a group table. Such a table is a Latin square, like a finished sudoku without the boxes.</p>
-<reading-questions xml:id="quiz-sec-groups"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-groups-1"><statement><p>Which of these is a group?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>The odd integers with addition</p></statement><feedback><p>The sum of two odd numbers is even.</p></feedback></choice>
+<reading-questions xml:id="quiz-sec-groups"><title>Quick check</title><exercise xml:id="quiz-sec-groups-1"><statement><p>Which of these is a group?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>The odd integers with addition</p></statement><feedback><p>The sum of two odd numbers is even.</p></feedback></choice>
 <choice correct="yes"><statement><p>The even integers with addition</p></statement><feedback><p>Right. The identity is 0, and <m>-a</m> is even if <m>a</m> is.</p></feedback></choice>
 <choice correct="no"><statement><p>The integers with multiplication</p></statement><feedback><p>2 has no integer inverse.</p></feedback></choice>
 </choices></exercise>
@@ -93,7 +93,7 @@
 <hint><p>Lagrange.</p></hint>
 <solution><p>No, 4 does not divide 10. No, the only divisors of 7 are 1 and 7.</p></solution>
 </exercise>
-<reading-questions xml:id="quiz-sec-subgroups"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-subgroups-1"><statement><p>What is the order of 6 in <m>(\mathbb Z_{10},+)</m>?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>2</p></statement><feedback><p><m>6+6\equiv2</m>, not 0.</p></feedback></choice>
+<reading-questions xml:id="quiz-sec-subgroups"><title>Quick check</title><exercise xml:id="quiz-sec-subgroups-1"><statement><p>What is the order of 6 in <m>(\mathbb Z_{10},+)</m>?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>2</p></statement><feedback><p><m>6+6\equiv2</m>, not 0.</p></feedback></choice>
 <choice correct="yes"><statement><p>5</p></statement><feedback><p>Right: <m>10/\gcd(6,10)=5</m>.</p></feedback></choice>
 <choice correct="no"><statement><p>10</p></statement><feedback><p>6 visits only even hours.</p></feedback></choice>
 </choices></exercise>
@@ -114,7 +114,7 @@
 </ol></p></paragraphs>
 <p>This is why the paper can write digits in place of arrows. Turning by <m>36\dg</m> is adding 1. All questions about headings become arithmetic modulo 10.</p>
 <example xml:id="ex-log"><title>A famous homomorphism</title><p>The logarithm satisfies <m>\log(ab)=\log a+\log b</m>. It is an isomorphism from the positive real numbers with multiplication to all real numbers with addition. Slide rules were built on this fact.</p></example>
-<reading-questions xml:id="quiz-sec-iso"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-iso-1"><statement><p>Under the map <m>k\mapsto\z^k</m>, what corresponds to adding 5?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>Multiplying by 5</p></statement><feedback><p>The image of 5 is <m>\z^5</m>.</p></feedback></choice>
+<reading-questions xml:id="quiz-sec-iso"><title>Quick check</title><exercise xml:id="quiz-sec-iso-1"><statement><p>Under the map <m>k\mapsto\z^k</m>, what corresponds to adding 5?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>Multiplying by 5</p></statement><feedback><p>The image of 5 is <m>\z^5</m>.</p></feedback></choice>
 <choice correct="yes"><statement><p>Multiplying by <m>-1</m></p></statement><feedback><p>Right, because <m>\z^5=-1</m>.</p></feedback></choice>
 <choice correct="no"><statement><p>Conjugation</p></statement><feedback><p>That corresponds to <m>k\mapsto-k</m>.</p></feedback></choice>
 </choices></exercise>
@@ -147,7 +147,7 @@
 <example xml:id="ex-necklace"><title>Necklaces</title><statement><p>How many different bracelets can be made from 6 beads, each black or white, if turning and flipping do not count as different?</p></statement>
 <solution><p><m>D_6</m> has 12 elements. A turn by <m>k</m> beads fixes <m>2^{\gcd(k,6)}</m> colorings, so the six turns fix <m>64+2+4+8+4+2=84</m>. Three reflections have an axis through two beads and fix <m>2^4=16</m> each. The other three pass between beads and fix <m>2^3=8</m> each. The average is <m>(84+48+24)/12=13</m>.</p></solution>
 </example>
-<reading-questions xml:id="quiz-sec-symmetry"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-symmetry-1"><statement><p>How many symmetries does a square have?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>4</p></statement><feedback><p>Those are the turns. There are reflections too.</p></feedback></choice>
+<reading-questions xml:id="quiz-sec-symmetry"><title>Quick check</title><exercise xml:id="quiz-sec-symmetry-1"><statement><p>How many symmetries does a square have?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>4</p></statement><feedback><p>Those are the turns. There are reflections too.</p></feedback></choice>
 <choice correct="yes"><statement><p>8</p></statement><feedback><p>Right: 4 turns and 4 reflections.</p></feedback></choice>
 <choice correct="no"><statement><p>16</p></statement><feedback><p><m>D_n</m> has <m>2n</m> elements.</p></feedback></choice>
 </choices></exercise>

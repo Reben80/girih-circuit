@@ -11,7 +11,7 @@
 <li><p>Then try the ring of 14. Where do red dots appear?</p></li>
 <li><p>Look for a filling of the 11-decagon ring. When you are stuck, press <q>Can this be completed?</q>.</p></li>
 </ol></p></paragraphs>
-<reading-questions xml:id="quiz-paper-section-1"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-paper-section-1-1"><statement><p>What does the paper claim?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>No ring of decagons can be filled</p></statement><feedback><p>Most small rings can.</p></feedback></choice>
+<reading-questions xml:id="quiz-paper-section-1"><title>Quick check</title><exercise xml:id="quiz-paper-section-1-1"><statement><p>What does the paper claim?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>No ring of decagons can be filled</p></statement><feedback><p>Most small rings can.</p></feedback></choice>
 <choice correct="yes"><statement><p>Under exactly stated rules, some rings cannot be filled</p></statement><feedback><p>Right.</p></feedback></choice>
 <choice correct="no"><statement><p>Every way of joining decagons leads to failures</p></statement><feedback><p>Only one way of joining is studied.</p></feedback></choice>
 </choices></exercise></reading-questions>
@@ -129,7 +129,7 @@ In clock arithmetic, the new heading is the old one plus <m>3-g</m>:
 <image source="figures/06_filled" width="100%"><shortdescription>Three rings whose voids are completely tiled by orange bowties and green bobbins.</shortdescription></image>
 </figure>
 </subsection>
-<reading-questions xml:id="quiz-paper-section-2"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-paper-section-2-1"><statement><p>A ring has 12 decagons. What do its gaps add up to?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>12</p></statement><feedback><p>That is the number of decagons.</p></feedback></choice>
+<reading-questions xml:id="quiz-paper-section-2"><title>Quick check</title><exercise xml:id="quiz-paper-section-2-1"><statement><p>A ring has 12 decagons. What do its gaps add up to?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>12</p></statement><feedback><p>That is the number of decagons.</p></feedback></choice>
 <choice correct="yes"><statement><p>26</p></statement><feedback><p>Right: <m>3\cdot12-10=26</m>.</p></feedback></choice>
 <choice correct="no"><statement><p>38</p></statement><feedback><p>That is the number of sides of the void, <m>4\cdot12-10</m>.</p></feedback></choice>
 </choices></exercise>
@@ -185,7 +185,7 @@ Putting <m>H</m> before <m>E</m> gives the ring of 14. Putting <m>H</m> before <
 To see this, move everything to the left. Since <m>-\z^6=\z</m> and <m>-\z^8=\z^3</m>, we get <m>\z+\z^3+\z^5+\z^7+\z^9</m>, five evenly spaced arrows, which add to 0.</p>
 <p><alert>Table 1 in the paper</alert> lists, for decagons <m>t</m> steps apart, the smallest squared center distance divided by 5. The smallest entry is <m>4-\tau</m>. It occurs between decagons 0 and 7, the two that face each other. Multiplying by 5 gives <m>20-5\tau=d^2</m>. So Lemma 1 applies with nothing to spare, and both rings are clean.</p>
 </subsection>
-<reading-questions xml:id="quiz-paper-section-3"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-paper-section-3-1"><statement><p>What does Lemma 1 give?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p>A distance between centers that guarantees a clean ring</p></statement><feedback><p>Right.</p></feedback></choice>
+<reading-questions xml:id="quiz-paper-section-3"><title>Quick check</title><exercise xml:id="quiz-paper-section-3-1"><statement><p>What does Lemma 1 give?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p>A distance between centers that guarantees a clean ring</p></statement><feedback><p>Right.</p></feedback></choice>
 <choice correct="no"><statement><p>A test that every clean ring must pass</p></statement><feedback><p>The lemma is sufficient, not necessary.</p></feedback></choice>
 </choices></exercise>
 <exercise xml:id="quiz-paper-section-3-2"><statement><p>Why does <m>\HE</m> close?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>Because it has an even number of steps</p></statement><feedback><p>That is not enough.</p></feedback></choice>
@@ -234,7 +234,7 @@ That is less than 0.4 of a side length. A narrow slot!</p>
 <assemblage><title>The coincidence behind the theorem</title>
 <p>The waist, if it is the side next to <m>AB</m>, climbs exactly <m>s/\tau</m>. The passage is exactly <m>s/\tau</m> high. The tile reaches the ceiling with nothing to spare, and its other side then carries it past.</p>
 </assemblage>
-<reading-questions xml:id="quiz-paper-section-4"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-paper-section-4-1"><statement><p>How many ways are there to put a tile on side <m>AB</m>?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>2</p></statement><feedback><p>There are two kinds of tile, but each has several positions.</p></feedback></choice>
+<reading-questions xml:id="quiz-paper-section-4"><title>Quick check</title><exercise xml:id="quiz-paper-section-4-1"><statement><p>How many ways are there to put a tile on side <m>AB</m>?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>2</p></statement><feedback><p>There are two kinds of tile, but each has several positions.</p></feedback></choice>
 <choice correct="yes"><statement><p>6</p></statement><feedback><p>Right: three for each kind.</p></feedback></choice>
 <choice correct="no"><statement><p>12</p></statement><feedback><p>A half turn gives the same position again.</p></feedback></choice>
 </choices></exercise>
@@ -280,7 +280,7 @@ Here <m>1^{k+1}</m> means the digit 1 repeated <m>k+1</m> times, not a power.</p
 </row>
 </tabular>
 </subsection>
-<reading-questions xml:id="quiz-paper-section-5"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-paper-section-5-1"><statement><p>Why does stretching the ring not repair it?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p>The passage between decagon 0 and the facing decagon does not change</p></statement><feedback><p>Right.</p></feedback></choice>
+<reading-questions xml:id="quiz-paper-section-5"><title>Quick check</title><exercise xml:id="quiz-paper-section-5-1"><statement><p>Why does stretching the ring not repair it?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p>The passage between decagon 0 and the facing decagon does not change</p></statement><feedback><p>Right.</p></feedback></choice>
 <choice correct="no"><statement><p>The area becomes wrong</p></statement><feedback><p>The area stays right for every <m>k</m>.</p></feedback></choice>
 <choice correct="no"><statement><p>The ring no longer closes</p></statement><feedback><p>It does: the two new steps are opposite.</p></feedback></choice>
 </choices></exercise>
@@ -378,7 +378,7 @@ Here <m>1^{k+1}</m> means the digit 1 repeated <m>k+1</m> times, not a power.</p
 <p>Two observations are worth remembering. Failures are rare: 3 of 282 is about 1%, and 83 of 3,302 is about 2.5%. And the clean rings with fewer than 12 decagons number <m>1+1+1+5+8+32+69=117</m>, all of which fill.</p>
 <p><em>How sure are we?</em> A second program, sharing no code with the first, reproduced every number for <m>n=5</m> to 12. For <m>n=13</m> and 14 it reproduced the closed, overlapping and clean counts. A third program, written for this book, then reproduced the filled and unfillable counts for 13 and 14. So every number in the table has been found at least twice. Figure<nbsp/><xref ref="fig-small" text="global"/> shows the smallest rings filled, and Section<nbsp/><xref ref="deeper-what-the-census-looks-like" text="global"/> looks at the failures.</p>
 </subsection>
-<reading-questions xml:id="quiz-paper-section-6"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-paper-section-6-1"><statement><p>What is the smallest number of decagons in an unfillable ring?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p>12</p></statement><feedback><p>Right. There are exactly three such rings.</p></feedback></choice>
+<reading-questions xml:id="quiz-paper-section-6"><title>Quick check</title><exercise xml:id="quiz-paper-section-6-1"><statement><p>What is the smallest number of decagons in an unfillable ring?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p>12</p></statement><feedback><p>Right. There are exactly three such rings.</p></feedback></choice>
 <choice correct="no"><statement><p>14</p></statement><feedback><p>That is the smallest one with a blocked side.</p></feedback></choice>
 <choice correct="no"><statement><p>5</p></statement><feedback><p>That is the smallest ring of all, and it can be filled.</p></feedback></choice>
 </choices></exercise>
@@ -404,7 +404,7 @@ Here <m>1^{k+1}</m> means the digit 1 repeated <m>k+1</m> times, not a power.</p
 <paragraphs><title>Try this</title><p>Follow every green button. When all six are blocked, go back and take the next one. When no green button is left at the root, you have proved that the ring cannot be filled. Point at a red button to see what that tile hits.</p></paragraphs>
 <p>Figure<nbsp/><xref ref="fig-path" text="global"/> follows path 12. Place a bowtie by option 1 on side 11. Then place a second bowtie by option 2 on side 38. Now side 40, in the red circle, is stuck: all six tiles overlap decagon 10. All nine positions are drawn in Figure<nbsp/><xref ref="fig-cert9" text="global"/>.</p>
 <p><alert>Why a certificate is better than <q>the computer says no</q>.</alert> Anyone can check these nine entries with a short program, or even by hand with paper tiles. They do not need to trust the search that found them.</p>
-<reading-questions xml:id="quiz-paper-section-7"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-paper-section-7-1"><statement><p>In a certificate, what does a dead end mean?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p>All six tiles on the chosen side overlap something</p></statement><feedback><p>Right.</p></feedback></choice>
+<reading-questions xml:id="quiz-paper-section-7"><title>Quick check</title><exercise xml:id="quiz-paper-section-7-1"><statement><p>In a certificate, what does a dead end mean?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p>All six tiles on the chosen side overlap something</p></statement><feedback><p>Right.</p></feedback></choice>
 <choice correct="no"><statement><p>The search ran out of time</p></statement><feedback><p>A certificate has no such entries.</p></feedback></choice>
 <choice correct="no"><statement><p>The tiles placed so far overlap each other</p></statement><feedback><p>Such a tile is never placed.</p></feedback></choice>
 </choices></exercise></reading-questions>
@@ -442,7 +442,7 @@ Here <m>1^{k+1}</m> means the digit 1 repeated <m>k+1</m> times, not a power.</p
 </row>
 </tabular>
 <p><alert>What remains open.</alert> Nobody has shown how often rings fail for large <m>n</m>. Does the fraction of unfillable rings keep growing? A different way of joining the decagons would also need its own study.</p>
-<reading-questions xml:id="quiz-paper-section-8"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-paper-section-8-1"><statement><p>What is the evidence that a ring <em>can</em> be filled?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>A certificate with dead ends</p></statement><feedback><p>That shows the opposite.</p></feedback></choice>
+<reading-questions xml:id="quiz-paper-section-8"><title>Quick check</title><exercise xml:id="quiz-paper-section-8-1"><statement><p>What is the evidence that a ring <em>can</em> be filled?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>A certificate with dead ends</p></statement><feedback><p>That shows the opposite.</p></feedback></choice>
 <choice correct="yes"><statement><p>The filling itself</p></statement><feedback><p>Right. Anyone can check it.</p></feedback></choice>
 <choice correct="no"><statement><p>The area</p></statement><feedback><p>That is not enough.</p></feedback></choice>
 </choices></exercise></reading-questions>

@@ -33,7 +33,7 @@
 <hint><p>The turns add up to <m>360\dg</m>.</p></hint>
 <solution><p>The last turn is <m>360\dg-288\dg=72\dg</m>. All steps and all turns are equal, so the shape is a regular pentagon.</p></solution>
 </exercise>
-<reading-questions xml:id="quiz-les-angles"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-les-angles-1"><statement><p>What is the angle sum of a polygon with 8 sides?</p></statement><choices randomize="yes"><choice correct="no"><statement><p><m>1440\dg</m></p></statement><feedback><p>That is <m>8\cdot180\dg</m>. Subtract 2 from the number of sides first.</p></feedback></choice>
+<reading-questions xml:id="quiz-les-angles"><title>Quick check</title><exercise xml:id="quiz-les-angles-1"><statement><p>What is the angle sum of a polygon with 8 sides?</p></statement><choices randomize="yes"><choice correct="no"><statement><p><m>1440\dg</m></p></statement><feedback><p>That is <m>8\cdot180\dg</m>. Subtract 2 from the number of sides first.</p></feedback></choice>
 <choice correct="yes"><statement><p><m>1080\dg</m></p></statement><feedback><p>Right: <m>(8-2)\cdot180\dg=1080\dg</m>.</p></feedback></choice>
 <choice correct="no"><statement><p><m>360\dg</m></p></statement><feedback><p>That is the sum of the turning angles.</p></feedback></choice>
 </choices></exercise>
@@ -54,7 +54,7 @@
 </example>
 <p>In turning angles, the bowtie turns by <m>108\dg,108\dg,-36\dg,108\dg,108\dg,-36\dg</m>, and the bobbin by <m>108\dg,36\dg,36\dg,108\dg,36\dg,36\dg</m>. Every turn is a multiple of <m>36\dg</m>. So if one side of a tile points in a direction that is a multiple of <m>36\dg</m>, then all its sides do. This is why ten directions are enough for the whole paper.</p>
 <historical><title>The girih tiles</title><p><em>Girih</em> is a Persian word for <q>knot</q>. It names the interlaced star-and-polygon patterns of medieval Islamic architecture. In 2007 Peter Lu and Paul Steinhardt described a set of five equal-sided tiles that can produce many of these patterns: the decagon, the pentagon, a rhombus, the bobbin and the bowtie. You will see all five in Figure<nbsp/><xref ref="fig-penrose" text="global"/>.</p></historical>
-<reading-questions xml:id="quiz-sec-three-tiles"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-three-tiles-1"><statement><p>Which tile is not convex?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>The bobbin</p></statement><feedback><p>Its angles are <m>72\dg</m> and <m>144\dg</m>, all less than <m>180\dg</m>.</p></feedback></choice>
+<reading-questions xml:id="quiz-sec-three-tiles"><title>Quick check</title><exercise xml:id="quiz-sec-three-tiles-1"><statement><p>Which tile is not convex?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>The bobbin</p></statement><feedback><p>Its angles are <m>72\dg</m> and <m>144\dg</m>, all less than <m>180\dg</m>.</p></feedback></choice>
 <choice correct="yes"><statement><p>The bowtie</p></statement><feedback><p>Right. It has two corners of <m>216\dg</m>.</p></feedback></choice>
 <choice correct="no"><statement><p>The decagon</p></statement><feedback><p>All its angles are <m>144\dg</m>.</p></feedback></choice>
 </choices></exercise>
@@ -83,7 +83,7 @@
 <hint><p>Compare with <m>2\cdot1.618</m>.</p></hint>
 <solution><p><m>2\cdot1.618=3.236</m>. At distance 3.3 they cannot touch. At distance 3.2 the test says nothing: the disks overlap, but the decagons may or may not. The test is sufficient, not necessary.</p></solution>
 </exercise>
-<reading-questions xml:id="quiz-les-convex"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-les-convex-1"><statement><p>Two tiles share a whole side and nothing else. Do they overlap?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>Yes, they have common points</p></statement><feedback><p>Common boundary points are allowed. Overlapping means common interior points.</p></feedback></choice>
+<reading-questions xml:id="quiz-les-convex"><title>Quick check</title><exercise xml:id="quiz-les-convex-1"><statement><p>Two tiles share a whole side and nothing else. Do they overlap?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>Yes, they have common points</p></statement><feedback><p>Common boundary points are allowed. Overlapping means common interior points.</p></feedback></choice>
 <choice correct="yes"><statement><p>No, they only touch</p></statement><feedback><p>Right. The shared points are on the boundary of both.</p></feedback></choice>
 </choices></exercise>
 <exercise xml:id="quiz-les-convex-2"><statement><p>Two disks around two pieces overlap. What follows?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>The pieces overlap</p></statement><feedback><p>The disks are larger than the pieces, so the pieces may be apart.</p></feedback></choice>
@@ -109,7 +109,7 @@ Here <m>n\ge3</m>, so <m>n-2</m> is a positive divisor of 4: it is 1, 2 or 4. So
 <proof><p>The corners are <m>72\dg</m>, <m>144\dg=2\cdot72\dg</m> and <m>216\dg=3\cdot72\dg</m>. Any sum of them is a multiple of <m>72\dg</m>. Now <m>360=5\cdot72</m>, while <m>180/72=2.5</m> is not a whole number.</p></proof>
 </proposition>
 <p>Remember this proposition. It is the reason why, in the paper, tiles must meet side to side with corners matched. It becomes Lemma 2.</p>
-<reading-questions xml:id="quiz-sec-corners"><title>Quick check</title><introduction><p>Choose an answer. On the website, a button tells you at once whether it is right.</p></introduction><exercise xml:id="quiz-sec-corners-1"><statement><p>Which angle can be filled with corners of <m>72\dg</m>, <m>144\dg</m> and <m>216\dg</m>?</p></statement><choices randomize="yes"><choice correct="no"><statement><p><m>180\dg</m></p></statement><feedback><p>It is not a multiple of <m>72\dg</m>.</p></feedback></choice>
+<reading-questions xml:id="quiz-sec-corners"><title>Quick check</title><exercise xml:id="quiz-sec-corners-1"><statement><p>Which angle can be filled with corners of <m>72\dg</m>, <m>144\dg</m> and <m>216\dg</m>?</p></statement><choices randomize="yes"><choice correct="no"><statement><p><m>180\dg</m></p></statement><feedback><p>It is not a multiple of <m>72\dg</m>.</p></feedback></choice>
 <choice correct="yes"><statement><p><m>288\dg</m></p></statement><feedback><p>Right: <m>288=4\cdot72</m>.</p></feedback></choice>
 <choice correct="no"><statement><p><m>324\dg</m></p></statement><feedback><p><m>324/72=4.5</m> is not whole.</p></feedback></choice>
 </choices></exercise>

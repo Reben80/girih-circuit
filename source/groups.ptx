@@ -20,9 +20,11 @@
 <example xml:id="ex-lastdigit"><title>The last digit of a huge number</title><statement><p>What is the last digit of <m>7^{2026}</m>?</p></statement>
 <solution><p>The last digit is the remainder modulo 10. Now <m>7^2=49\equiv-1</m>, so <m>7^4\equiv1</m>. Since <m>2026=4\cdot506+2</m>, we get <m>7^{2026}\equiv7^2\equiv9</m>. The last digit is 9.</p></solution>
 </example>
+<warning xml:id="note-exponents-do-not-wrap"><title>Exponents do not wrap around</title><p>Modulo 10 you may replace a number by its remainder in sums and products, but not in an exponent. <m>11\equiv1</m>, but <m>2^{11}=2048\equiv8</m> and <m>2^1=2</m>. The exponents of 2 have their own clock. After the first step its last digits repeat every 4 steps: 2, 4, 8, 6.</p></warning>
 <figure xml:id="fig-clock"><caption>The clock <m>\mathbb Z_{10}</m>. One step is a turn of <m>36\dg</m>.</caption><image source="figures/36_clock" width="95%"><shortdescription>A clock with ten hours showing 7 plus 5 equals 2, the opposite pair 0 and 5, and the pentagon 0, 2, 4, 6, 8.</shortdescription></image></figure>
 <p>In this book the clock with ten hours holds the direction digits. One step is a turn of <m>36\dg</m>, positive for left and negative for right. A walker with heading 9 who turns left by 2 has heading <m>9+2\equiv1</m>.</p>
 <historical><title>Check digits</title><p>Every book number (ISBN-13) ends with a check digit. Multiply the 13 digits by <m>1,3,1,3,\dots,1</m> and add. The total must be <m>\equiv0\pmod{10}</m>. A single wrong digit always breaks this rule, because both 1 and 3 have inverses modulo 10. You will see what that means in the next chapter.</p></historical>
+<insight xml:id="note-secrets-kept-by-remainders"><title>Secrets kept by remainders</title><p>RSA, a method that protects messages on the internet, works by raising numbers to powers modulo a very large <m>n</m>. Ron Rivest, Adi Shamir and Leonard Adleman published it in 1977. Clifford Cocks had found the same method in 1973 at a British intelligence agency. This was kept secret until 1997.</p></insight>
 <exercise xml:id="chk-clock"><statement><p>On the ten-hour clock find (a) <m>8+5</m>, (b) <m>2-6</m>, (c) the digit opposite to 4, (d) the heading after a left turn of 2 from heading 9.</p></statement>
 <hint><p>The opposite digit is 5 steps away.</p></hint>
 <solution><p>(a) 3. (b) 6. (c) 9. (d) 1.</p></solution>
@@ -62,6 +64,7 @@
 <proof><p>If <m>e</m> and <m>f</m> are identities, then <m>e=e*f=f</m>. If <m>a*b=a*c</m>, combine both sides on the left with an inverse <m>a'</m> of <m>a</m>: <m>a'*(a*b)=(a'*a)*b=b</m>, and in the same way the other side is <m>c</m>. So <m>b=c</m>. In particular, if <m>b</m> and <m>c</m> are both inverses of <m>a</m>, then <m>a*b=e=a*c</m>, so <m>b=c</m>.</p></proof>
 </proposition>
 <p>The last statement is why no element is repeated in a row of a group table. Such a table is a Latin square, like a finished sudoku without the boxes.</p>
+<historical xml:id="note-a-letter-before-a"><title>A letter before a duel</title><p>Évariste Galois used the word <em>group</em> in its new sense around 1830, to understand which equations can be solved by roots. In May 1832, on the night before a duel, he wrote down his ideas in a long letter to a friend. He was shot and died soon after, at the age of 20. His papers were printed in 1846. The general definition that you read above took several more decades.</p></historical>
 <reading-questions xml:id="quiz-sec-groups"><title>Quick check</title><exercise xml:id="quiz-sec-groups-1"><statement><p>Which of these is a group?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>The odd integers with addition</p></statement><feedback><p>The sum of two odd numbers is even.</p></feedback></choice>
 <choice correct="yes"><statement><p>The even integers with addition</p></statement><feedback><p>Right. The identity is 0, and <m>-a</m> is even if <m>a</m> is.</p></feedback></choice>
 <choice correct="no"><statement><p>The integers with multiplication</p></statement><feedback><p>2 has no integer inverse.</p></feedback></choice>
@@ -85,6 +88,7 @@
 <li><p>With <m>n=12</m>, find a step that visits exactly 4 hours.</p></li>
 <li><p>Choose <m>n=11</m> or <m>n=13</m>. What is special about prime numbers?</p></li>
 </ol></p></paragraphs>
+<insight xml:id="note-twelve-notes"><title>Twelve notes</title><p>A piano has 12 notes in each octave, so notes behave like <m>\mathbb Z_{12}</m>. Go up in steps of 7, which musicians call a fifth, and you meet all 12 notes before you return. This is the circle of fifths. It works because <m>\gcd(7,12)=1</m>. Steps of 4 give only three notes. By Proposition<nbsp/><xref ref="prop-order" text="global"/>, only the steps 1, 5, 7 and 11 reach everything.</p></insight>
 <theorem xml:id="thm-lagrange"><title>Lagrange</title><statement><p>If <m>H</m> is a subgroup of a finite group <m>G</m>, then the order of <m>H</m> divides the order of <m>G</m>.</p></statement>
 <proof><p>For <m>a</m> in <m>G</m>, let <m>a*H</m> be the set of all <m>a*h</m> with <m>h</m> in <m>H</m>. Such a set is called a <term>coset</term>. By Proposition<nbsp/><xref ref="prop-unique" text="global"/> different <m>h</m> give different <m>a*h</m>, so every coset has as many elements as <m>H</m>. Every <m>a</m> lies in the coset <m>a*H</m>. Two cosets that share an element are equal: if <m>a*h=b*k</m>, then <m>a=b*k*h^{-1}</m>, so every <m>a*h'</m> lies in <m>b*H</m>, and the other way around. So <m>G</m> is cut into cosets of equal size <m>|H|</m>, and <m>|H|</m> divides <m>|G|</m>.</p></proof>
 </theorem>
@@ -114,6 +118,7 @@
 </ol></p></paragraphs>
 <p>This is why the paper can write digits in place of arrows. Turning by <m>36\dg</m> is adding 1. All questions about headings become arithmetic modulo 10.</p>
 <example xml:id="ex-log"><title>A famous homomorphism</title><p>The logarithm satisfies <m>\log(ab)=\log a+\log b</m>. It is an isomorphism from the positive real numbers with multiplication to all real numbers with addition. Slide rules were built on this fact.</p></example>
+<insight xml:id="note-an-isomorphism-that-went"><title>An isomorphism that went to the Moon</title><p>A slide rule adds two lengths, and its scales are marked with logarithms, so it multiplies. William Oughtred built the first one around 1622. For more than 300 years engineers carried it in the pocket. Slide rules even flew to the Moon with the Apollo astronauts.</p></insight>
 <reading-questions xml:id="quiz-sec-iso"><title>Quick check</title><exercise xml:id="quiz-sec-iso-1"><statement><p>Under the map <m>k\mapsto\z^k</m>, what corresponds to adding 5?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>Multiplying by 5</p></statement><feedback><p>The image of 5 is <m>\z^5</m>.</p></feedback></choice>
 <choice correct="yes"><statement><p>Multiplying by <m>-1</m></p></statement><feedback><p>Right, because <m>\z^5=-1</m>.</p></feedback></choice>
 <choice correct="no"><statement><p>Conjugation</p></statement><feedback><p>That corresponds to <m>k\mapsto-k</m>.</p></feedback></choice>
@@ -131,6 +136,7 @@
 <li><p>How many times must you press <q>Turn</q> to get back? And <q>Flip</q>?</p></li>
 </ol></p></paragraphs>
 <example xml:id="ex-tile-sym"><title>Symmetries of the tiles</title><p>The decagon has the group <m>D_{10}</m>, with 20 elements. The bowtie and the bobbin each have four symmetries: do nothing, a half turn, and two reflections. Each has six sides, and the half turn swaps opposite sides. So a bowtie can be put on a given side in <m>6/2=3</m> different positions, and so can a bobbin. This is the number six in the main proof of the paper.</p></example>
+<insight xml:id="note-the-walls-of-the"><title>The walls of the Alhambra</title><p>A pattern that repeats in two directions has one of exactly 17 possible kinds of symmetry group. One often reads that all 17 appear in the Alhambra, the medieval palace in Granada. Branko Grünbaum checked and counted 13. The palace changed modern art too: after a visit in 1936, M. C. Escher filled sheets with tilings of lizards, birds and fish.</p></insight>
 <p>Now we use symmetry to count. A group <m>G</m> <term>acts</term> on a set when each element of <m>G</m> moves the members of the set, the identity moves nothing, and doing <m>h</m> and then <m>g</m> is the same as doing <m>g*h</m>. The <term>orbit</term> of <m>x</m> is the set of all places where <m>x</m> can be moved. The <term>stabilizer</term> of <m>x</m> is the subgroup of elements that leave <m>x</m> where it is.</p>
 <theorem xml:id="thm-orbit"><title>Orbit and stabilizer</title><statement><p>If a finite group <m>G</m> acts on a set, then for every <m>x</m>
 <md>\big(\text{size of the orbit of }x\big)\cdot\big(\text{order of the stabilizer of }x\big)=|G| .</md></p></statement>
@@ -147,6 +153,7 @@
 <example xml:id="ex-necklace"><title>Necklaces</title><statement><p>How many different bracelets can be made from 6 beads, each black or white, if turning and flipping do not count as different?</p></statement>
 <solution><p><m>D_6</m> has 12 elements. A turn by <m>k</m> beads fixes <m>2^{\gcd(k,6)}</m> colorings, so the six turns fix <m>64+2+4+8+4+2=84</m>. Three reflections have an axis through two beads and fix <m>2^4=16</m> each. The other three pass between beads and fix <m>2^3=8</m> each. The average is <m>(84+48+24)/12=13</m>.</p></solution>
 </example>
+<historical xml:id="note-the-lemma-that-is"><title>The lemma that is not Burnside's</title><p>William Burnside wrote this result down in 1897 and named Frobenius as its source. Cauchy had known it already in 1845. The name of Burnside stayed anyway, and some authors now call it <q>the lemma that is not Burnside's</q>.</p></historical>
 <reading-questions xml:id="quiz-sec-symmetry"><title>Quick check</title><exercise xml:id="quiz-sec-symmetry-1"><statement><p>How many symmetries does a square have?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>4</p></statement><feedback><p>Those are the turns. There are reflections too.</p></feedback></choice>
 <choice correct="yes"><statement><p>8</p></statement><feedback><p>Right: 4 turns and 4 reflections.</p></feedback></choice>
 <choice correct="no"><statement><p>16</p></statement><feedback><p><m>D_n</m> has <m>2n</m> elements.</p></feedback></choice>

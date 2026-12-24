@@ -2,7 +2,7 @@
 
 A self-study textbook that leads from high-school geometry to the paper *When short-span girih circuits fail to tile* by Dr. Rebin Muhammad (Montgomery College), written in [PreTeXt](https://pretextbook.org).
 
-**Read it online:** https://reben80.github.io/girih-study-guide/
+**Read it online:** https://reben80.github.io/girih-circuit/
 
 Seven foundation chapters (polygons, the golden ratio, vectors, complex numbers, groups, rings, tilings) come first, with definitions, proofs, examples, and problems with hints and solutions. Then the paper is explained section by section. More than twenty figures are interactive, every section ends with a quick self-check, and a ring tester lets you try to fill a ring by hand.
 

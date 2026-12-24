@@ -7,4 +7,16 @@
 <section xml:id="list-definitions"><title>Definitions</title><list-of elements="definition"/></section>
 <section xml:id="list-theorems"><title>Theorems, propositions and corollaries</title><list-of elements="theorem lemma proposition corollary"/></section>
 </appendix>
+<appendix xml:id="side-note-sources"><title>Sources of the side notes</title>
+<p>The boxes with history, uses and surprises are short. If one of them made you curious, start here.</p>
+<p><dl>
+<li><title>Polygons</title><p><url href="https://en.wikipedia.org/wiki/Topkapi_Scroll">The Topkapi Scroll</url>, <url href="https://en.wikipedia.org/wiki/Honeycomb_conjecture">Honeycomb conjecture</url>, <url href="https://www.quantamagazine.org/pentagon-tiling-proof-solves-century-old-math-problem-20170711/">Pentagon tilings and Marjorie Rice</url>.</p></li>
+<li><title>The golden ratio</title><p><url href="https://en.wikipedia.org/wiki/Fibonacci_sequence">Fibonacci numbers in India</url>, <url href="https://plus.maths.org/content/myths-maths-golden-ratio">Myths about the golden ratio</url>.</p></li>
+<li><title>Vectors</title><p><url href="https://en.wikipedia.org/wiki/Quaternion">Quaternions</url>, <url href="https://en.wikipedia.org/wiki/Planimeter">Planimeter</url>, <url href="https://en.wikipedia.org/wiki/Shoelace_formula">Shoelace formula</url>.</p></li>
+<li><title>Complex numbers</title><p><url href="https://en.wikipedia.org/wiki/Imaginary_number">Imaginary number</url>, <url href="https://en.wikipedia.org/wiki/Heptadecagon">Gauss and the 17-gon</url>, <url href="https://en.wikipedia.org/wiki/Fast_Fourier_transform">Fast Fourier transform</url>.</p></li>
+<li><title>Groups</title><p><url href="https://en.wikipedia.org/wiki/RSA_cryptosystem">RSA</url>, <url href="https://en.wikipedia.org/wiki/%C3%89variste_Galois">Évariste Galois</url>, <url href="https://en.wikipedia.org/wiki/Slide_rule">Slide rule</url>, <url href="https://en.wikipedia.org/wiki/Burnside%27s_lemma">Burnside's lemma</url>, <url href="https://www.cube20.org/">God's number is 20</url>.</p></li>
+<li><title>Rings</title><p><url href="https://mathshistory.st-andrews.ac.uk/HistTopics/Ring_theory/">The development of ring theory</url>, <url href="https://www-users.cse.umn.edu/~arnold/disasters/patriot.html">The Patriot missile failure</url>.</p></li>
+<li><title>Tilings and proofs</title><p><url href="https://www.quantamagazine.org/hobbyist-finds-maths-elusive-einstein-tile-20230404/">The hat tiling</url>, <url href="https://en.wikipedia.org/wiki/Icosahedrite">Natural quasicrystals</url>, <url href="https://en.wikipedia.org/wiki/Mutilated_chessboard_problem">Mutilated chessboard problem</url>, <url href="https://en.wikipedia.org/wiki/Mathematical_induction">Mathematical induction</url>, <url href="https://en.wikipedia.org/wiki/Eight_queens_puzzle">Eight queens puzzle</url>, <url href="https://en.wikipedia.org/wiki/Boolean_Pythagorean_triples_problem">Boolean Pythagorean triples problem</url>, <url href="https://en.wikipedia.org/wiki/Four_color_theorem">Four color theorem</url>.</p></li>
+</dl></p>
+</appendix>
 </backmatter>

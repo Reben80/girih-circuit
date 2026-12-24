@@ -189,6 +189,7 @@ Any point of that open interval can play the part of <m>Q</m>. So the passage of
 At the end, <m>F(0,h,z)</m> is 1 if <m>h=10</m> and <m>z=0</m>, and 0 otherwise.</p>
 <p><m>F(n,0,0)</m> must equal the number of marked rings in the list. If a ring with symmetry has fewer than <m>2n</m> different codes, only its different codes are counted. For <m>n=12</m> the total is 5,994 codes in 303 classes.</p>
 <p><em>Where 5,994 comes from.</em> A ring of 12 with no symmetry has <m>2\cdot12=24</m> different codes: 12 starting points and 2 reading directions. There are 204 such rings. Another 84 have 12 codes, and 15 have only 6. The sum is <m>204\cdot24+84\cdot12+15\cdot6=5{,}994</m>, and <m>204+84+15=303</m>.</p>
+<insight xml:id="note-twenty-moves-for-a"><title>Twenty moves for a cube</title><p>Counting up to symmetry also helped to solve a famous toy. The Rubik's Cube has 43,252,003,274,489,856,000 positions. In 2010 a team of four showed that each of them can be solved in at most 20 moves. Symmetry removed a large part of the work, and the rest took about 35 years of computer time, spread over many machines.</p></insight>
 </section>
 <section xml:id="deeper-what-the-census-looks-like"><title>What the census looks like</title>
 <p><alert>The small rings are few enough to see all at once.</alert> Figure<nbsp/><xref ref="fig-small" text="global"/> shows a filling of every clean ring with 5 to 9 decagons.</p>
@@ -305,6 +306,7 @@ Adding up over all steps, any cross product is <m>s\,(p+q\tau)</m> with whole <m
 <p><em>A count that comes for free.</em> Suppose the filling has <m>N</m> tiles and <m>I</m> inner sides. The tiles have <m>6N</m> sides in all. Each inner side is used twice, and each of the <m>4n-10</m> void sides once:
 <md>6N=(4n-10)+2I,\qquad\text{so}\qquad I=3N-2n+5 .</md>
 For the ring of five, <m>N=4</m> gives <m>I=7</m>. Count them in the picture.</p>
+<insight xml:id="note-hard-to-find-easy"><title>Hard to find, easy to check</title><p>A finished sudoku can be checked in a minute, even if it took an hour to solve. Fillings are like this too. The program that finds one may be long and complicated, but the program that checks it is short. So you do not have to trust the first program at all.</p></insight>
 </section>
 <section xml:id="deeper-what-has-been-checked-and-how"><title>What has been checked, and how</title>
 <tabular top="medium" bottom="medium"><col halign="left" width="40%"/><col halign="left" width="16%"/><col halign="left" width="44%"/><row header="yes" bottom="minor"><cell><p>Claim</p>

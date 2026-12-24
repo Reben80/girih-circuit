@@ -24,6 +24,7 @@
 <li><p>The <term>Gaussian integers</term> <m>\mathbb Z[i]=\{a+bi: a,b\in\mathbb Z\}</m>.</p></li>
 <li><p>The <term>golden integers</term> <m>\mathbb Z[\tau]=\{p+q\tau: p,q\in\mathbb Z\}</m>. We study them below.</p></li>
 </ul></p></example>
+<historical xml:id="note-where-rings-come-from"><title>Where rings come from</title><p>David Hilbert used the word <em>Zahlring</em>, <q>number ring</q>, in the 1890s. Rings of numbers and rings of polynomials were then separate subjects. Around 1921 Emmy Noether treated them together, using only the rules that they share. As a woman she had been refused a paid position for years. Today the modern way of doing algebra is seen as largely her work.</p></historical>
 <example xml:id="ex-nonrings"><title>Not rings</title><p><ul><li><p>The whole numbers <m>0,1,2,\dots</m>: there is no subtraction.</p></li>
 <li><p>The even integers, with the definition used here: there is no 1.</p></li>
 <li><p>The numbers <m>\{a+b\sqrt[3]2:a,b\in\mathbb Z\}</m>: the product <m>\sqrt[3]2\cdot\sqrt[3]2=\sqrt[3]4</m> is not of this form.</p></li>
@@ -52,6 +53,7 @@
 <hint><p>Try small multiples of 5.</p></hint>
 <solution><p><m>5\cdot5=25\equiv1\pmod{12}</m>, so the inverse is 5. <m>5\cdot8=40\equiv1\pmod{13}</m>, so it is 8. Since <m>\gcd(3,12)=3</m>, 3 has no inverse in <m>\mathbb Z_{12}</m>.</p></solution>
 </exercise>
+<warning xml:id="note-cancel-only-units"><title>Cancel only units</title><p>From <m>2x=2y</m> we are used to conclude <m>x=y</m>. Modulo 10 this is wrong: <m>2\cdot3\equiv2\cdot8</m>, but <m>3\not\equiv8</m>. You may cancel a factor only if it is a unit, such as 3 or 7.</p></warning>
 <example xml:id="ex-qsqrt5"><title>A field between the rational and the real numbers</title><p>The numbers <m>p+q\tau</m> with <em>rational</em> <m>p,q</m> form a field, written <m>\mathbb Q(\sqrt5)</m>. To divide by <m>p+q\tau</m>, multiply top and bottom by its conjugate, as in Example<nbsp/><xref ref="ex-inverse" text="global"/>.</p></example>
 <figure xml:id="fig-app-table"><caption>Interactive: the multiplication table of <m>\mathbb Z_n</m>. Green marks a product 1, red marks a product 0 of two nonzero numbers.</caption><interactive xml:id="fig-app-table-app" iframe="interactive/table.html" width="100%" aspect="620:520"><static><image source="figures/app-table.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
 <paragraphs><title>Try this</title><p><ol><li><p>For which <m>n</m> is there no red square? Go through all of them.</p></li>
@@ -92,6 +94,7 @@ The other rules hold because they hold for real numbers. The form is unique by T
 <paragraphs><title>Try this</title><p><ol><li><p>Find a golden integer between 0 and 0.1. How large is its conjugate?</p></li>
 <li><p>Find five different units. Compare them with the Fibonacci numbers.</p></li>
 </ol></p></paragraphs>
+<historical xml:id="note-when-prime-factors-are"><title>When prime factors are not unique</title><p>In 1847 Gabriel Lamé announced a proof of Fermat's Last Theorem. It used rings built from roots of unity, and it took for granted that numbers there split into primes in only one way, as whole numbers do. Ernst Kummer had shown three years earlier that this can fail. The golden integers are one of the good rings: there the splitting is unique.</p></historical>
 <reading-questions xml:id="quiz-sec-ztau"><title>Quick check</title><exercise xml:id="quiz-sec-ztau-1"><statement><p>What is the norm of <m>3+\tau</m>?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p>11</p></statement><feedback><p>Right: <m>9+3-1=11</m>.</p></feedback></choice>
 <choice correct="no"><statement><p>13</p></statement><feedback><p>Check the sign of <m>q^2</m>: <m>p^2+pq-q^2</m>.</p></feedback></choice>
 <choice correct="no"><statement><p>4</p></statement><feedback><p>The norm is not the sum of the coefficients.</p></feedback></choice>
@@ -111,6 +114,7 @@ The other rules hold because they hold for real numbers. The form is unique by T
 <proposition xml:id="prop-cross-golden"><title>Cross products are golden</title><statement><p>If <m>z</m> and <m>w</m> are in <m>\mathbb Z[\z]</m>, their cross product is <m>s\cdot(p+q\tau)</m> with integers <m>p,q</m>.</p></statement>
 <proof><p>The cross product can be multiplied out, so it is an integer combination of the numbers <m>\z^a\times\z^b=\sin(36\dg(b-a))</m>. The sine of a multiple of <m>36\dg</m> is <m>0</m>, <m>\pm s</m> or <m>\pm\tau s</m>.</p></proof>
 </proposition>
+<insight xml:id="note-when-a-tenth-is"><title>When a tenth is not a tenth</title><p>Computers store numbers in binary, and there 0.1 has infinitely many digits, so it is rounded. In the Gulf War of 1991 the clock of a Patriot defense system counted tenths of a second in this way. After about 100 hours it was wrong by 0.34 seconds. The system missed an incoming missile, and 28 soldiers died. This is one reason to calculate exactly whenever an answer must be certain.</p></insight>
 <p>Now everything fits together. To decide on which side of a line a corner lies, a computer needs the sign of a cross product. That is <m>s\gt 0</m> times a golden integer, and Proposition<nbsp/><xref ref="prop-sign" text="global"/> decides its sign with whole numbers only.</p>
 <reading-questions xml:id="quiz-sec-zzeta"><title>Quick check</title><exercise xml:id="quiz-sec-zzeta-1"><statement><p>How does a computer store a corner of a tiling in this book?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>As two rounded decimal numbers</p></statement><feedback><p>Rounding is what we want to avoid.</p></feedback></choice>
 <choice correct="yes"><statement><p>As four integers</p></statement><feedback><p>Right: the coefficients of <m>1,\z,\z^2,\z^3</m>.</p></feedback></choice>

@@ -30,7 +30,9 @@
 <example xml:id="ex-cdiv"><title>Division</title><statement><p>Write <m>\dfrac{3+i}{1+2i}</m> in the form <m>x+iy</m>.</p></statement>
 <solution><p>Multiply top and bottom by the conjugate <m>1-2i</m>: <m>\dfrac{(3+i)(1-2i)}{5}=\dfrac{3-6i+i+2}{5}=1-i</m>.</p></solution>
 </example>
+<warning xml:id="note-roots-of-negative-numbers"><title>Roots of negative numbers</title><p>For positive numbers <m>\sqrt a\,\sqrt b=\sqrt{ab}</m>. For negative numbers this fails: <m>\sqrt{-1}\,\sqrt{-1}=i\cdot i=-1</m>, but <m>\sqrt{(-1)(-1)}=\sqrt1=1</m>. Write <m>\sqrt{-5}</m> as <m>i\sqrt5</m> first, and then calculate.</p></warning>
 <historical><title>Why anyone believed in them</title><p>In the sixteenth century Italian mathematicians found a formula for cubic equations. For <m>x^3=15x+4</m> it leads through <m>\sqrt{-121}</m>, although the equation has the ordinary solution <m>x=4</m>. Rafael Bombelli calculated with such roots by fixed rules and got the right answer. The picture as a plane came more than two hundred years later, with Wessel, Argand and Gauss.</p></historical>
+<insight xml:id="note-an-insult-that-stayed"><title>An insult that stayed</title><p>The word <em>imaginary</em> comes from René Descartes, who used it in 1637, and it was not meant kindly. The name stayed, although complex numbers are no more imaginary than negative ones. Engineers calculate with them every day.</p></insight>
 <reading-questions xml:id="quiz-sec-complex-def"><title>Quick check</title><exercise xml:id="quiz-sec-complex-def-1"><statement><p>What is <m>(1+2i)(1-2i)</m>?</p></statement><choices randomize="yes"><choice correct="no"><statement><p><m>-3</m></p></statement><feedback><p>Remember that <m>-4i^2=+4</m>.</p></feedback></choice>
 <choice correct="yes"><statement><p>5</p></statement><feedback><p>Right: a number times its conjugate is the square of its length.</p></feedback></choice>
 <choice correct="no"><statement><p><m>1-4i</m></p></statement><feedback><p>The mixed terms cancel.</p></feedback></choice>
@@ -66,6 +68,7 @@
 <hint><p>For the second part, move the point <m>1</m> to the origin first, turn, and move back.</p></hint>
 <solution><p>About the origin: <m>i(2+i)=-1+2i</m>. About 1: <m>1+i(2+i-1)=1+i(1+i)=1+i-1=i</m>.</p></solution>
 </exercise>
+<insight xml:id="note-turning-a-photo"><title>Turning a photo</title><p>When you turn a photo by a quarter turn to the left, the point <m>(x,y)</m> goes to <m>(-y,x)</m>. This is multiplication by <m>i</m>, since <m>i(x+iy)=-y+ix</m>. No sine or cosine is needed: swap the coordinates and change one sign.</p></insight>
 <reading-questions xml:id="quiz-les-complex"><title>Quick check</title><exercise xml:id="quiz-les-complex-1"><statement><p>What does multiplying by <m>-1</m> do to an arrow?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>It reflects it in the horizontal axis</p></statement><feedback><p>That is conjugation.</p></feedback></choice>
 <choice correct="yes"><statement><p>It turns it by <m>180\dg</m></p></statement><feedback><p>Right: <m>-1</m> has length 1 and angle <m>180\dg</m>.</p></feedback></choice>
 <choice correct="no"><statement><p>It shrinks it</p></statement><feedback><p><m>|-1|=1</m>, so the length does not change.</p></feedback></choice>
@@ -86,6 +89,7 @@
 <li><p><m>n=4</m>: the roots are <m>1,i,-1,-i</m>.</p></li>
 <li><p><m>n=5</m>: the real part of the first root is <m>\cos72\dg=\frac{\tau-1}2</m>. The golden ratio hides in the pentagon again.</p></li>
 </ul></p></example>
+<historical xml:id="note-seventeen"><title>Seventeen</title><p>Which regular polygons can be drawn with straightedge and compass alone? The Greeks knew how to do 3, 4, 5 and 6 sides. On 30 March 1796, at the age of 18, Carl Friedrich Gauss saw that 17 sides are possible too. He reached this by studying the 17th roots of unity. It is the first entry in his mathematical diary.</p></historical>
 <theorem xml:id="thm-root-sum"><title>They add up to zero</title><statement><p>For <m>n\ge2</m>, <m>1+\omega+\omega^2+\dots+\omega^{n-1}=0</m>.</p></statement>
 <proof><p>Call the sum <m>S</m>. Multiplying by <m>\omega</m> moves every root to the next one, so <m>\omega S=S</m>, that is, <m>(\omega-1)S=0</m>. Since <m>\omega\ne1</m>, we get <m>S=0</m>.</p></proof>
 </theorem>
@@ -95,6 +99,7 @@
 <li><p>Compare <m>n=7</m> and <m>n=8</m>. In which case are all roots except 1 primitive?</p></li>
 </ol></p></paragraphs>
 <p>In pictures: turning the regular <m>n</m>-gon by one step leaves it unchanged, so its sum of arrows is unchanged too. The only arrow that a rotation leaves unchanged is zero.</p>
+<insight xml:id="note-roots-of-unity-in"><title>Roots of unity in your phone</title><p>Phones and computers split sounds and pictures into waves, for example when they store music in a small file. The method behind this multiplies by roots of unity, and it is fast because so many of them cancel or repeat. James Cooley and John Tukey published it in 1965. Later it turned out that Gauss had used the same idea around 1805, to compute the paths of asteroids.</p></insight>
 <reading-questions xml:id="quiz-sec-roots"><title>Quick check</title><exercise xml:id="quiz-sec-roots-1"><statement><p>How many sixth roots of unity are primitive?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p>2</p></statement><feedback><p>Right: only the first and the fifth power, at <m>60\dg</m> and <m>300\dg</m>.</p></feedback></choice>
 <choice correct="no"><statement><p>3</p></statement><feedback><p>Those at <m>120\dg</m> and <m>240\dg</m> are already third roots of unity.</p></feedback></choice>
 <choice correct="no"><statement><p>5</p></statement><feedback><p><m>-1</m>, for example, is already a square root of unity.</p></feedback></choice>
@@ -131,6 +136,7 @@ So the sum equals <m>(b_0-b_4)+(b_1+b_4)\z+(b_2-b_4)\z^2+(b_3+b_4)\z^3</m>. If t
 <hint><p>Cancel digits that differ by 5. What is left?</p></hint>
 <solution><p>(a) Cancel 0 with 5, 1 with 6, 3 with 8. It closes. (b) Nothing cancels, but these are the five even digits. It closes. (c) Cancel 1 with 6 twice. The digits 2 and 4 are left, so it does not close.</p></solution>
 </exercise>
+<warning xml:id="note-the-order-of-the"><title>The order of the digits</title><p>If you mix the digits of a closed word, the walk still closes, because sums do not depend on order. But the shape changes. The digits of the bowtie, <c>032587</c>, in the order <c>023578</c> give a convex hexagon. So <q>it closes</q> says nothing yet about what the shape looks like, or whether it crosses itself.</p></warning>
 <reading-questions xml:id="quiz-sec-ten"><title>Quick check</title><exercise xml:id="quiz-sec-ten-1"><statement><p>Which digit cancels a step in direction 3?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>7</p></statement><feedback><p><m>3+7=10</m>, but opposite directions differ by 5.</p></feedback></choice>
 <choice correct="yes"><statement><p>8</p></statement><feedback><p>Right: <m>8=3+5</m>.</p></feedback></choice>
 <choice correct="no"><statement><p>6</p></statement><feedback><p>Opposite directions differ by 5.</p></feedback></choice>

@@ -18,7 +18,7 @@
     <equations level="1"/>
   </numbering>
   <html>
-    <baseurl href="https://reben80.github.io/girih-study-guide/"/>
+    <baseurl href="https://reben80.github.io/girih-circuit/"/>
   </html>
   <latex print="no" sides="one">
     <cover front="cover/cover.pdf"/>

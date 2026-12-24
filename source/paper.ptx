@@ -11,6 +11,7 @@
 <li><p>Then try the ring of 14. Where do red dots appear?</p></li>
 <li><p>Look for a filling of the 11-decagon ring. When you are stuck, press <q>Can this be completed?</q>.</p></li>
 </ol></p></paragraphs>
+<historical xml:id="note-a-tower-with-ten"><title>A tower with ten sides</title><p>The Gunbad-i Kabud, a tomb tower in Maragha in Iran, was built in 1196–97. Its walls are covered with a large pattern of pentagons and decagons. Lu and Steinhardt used it as an early example of a wall that can be laid out with girih tiles.</p></historical>
 <reading-questions xml:id="quiz-paper-section-1"><title>Quick check</title><exercise xml:id="quiz-paper-section-1-1"><statement><p>What does the paper claim?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>No ring of decagons can be filled</p></statement><feedback><p>Most small rings can.</p></feedback></choice>
 <choice correct="yes"><statement><p>Under exactly stated rules, some rings cannot be filled</p></statement><feedback><p>Right.</p></feedback></choice>
 <choice correct="no"><statement><p>Every way of joining decagons leads to failures</p></statement><feedback><p>Only one way of joining is studied.</p></feedback></choice>
@@ -234,6 +235,7 @@ That is less than 0.4 of a side length. A narrow slot!</p>
 <assemblage><title>The coincidence behind the theorem</title>
 <p>The waist, if it is the side next to <m>AB</m>, climbs exactly <m>s/\tau</m>. The passage is exactly <m>s/\tau</m> high. The tile reaches the ceiling with nothing to spare, and its other side then carries it past.</p>
 </assemblage>
+<insight xml:id="note-one-reason-is-enough"><title>One reason is enough</title><p>To show that something can be done, you give one example. To show that it cannot be done, you must exclude every attempt, and there may be millions. The proof here is short because it finds one side where all attempts meet. Looking for such a place is a good habit in any impossibility problem.</p></insight>
 <reading-questions xml:id="quiz-paper-section-4"><title>Quick check</title><exercise xml:id="quiz-paper-section-4-1"><statement><p>How many ways are there to put a tile on side <m>AB</m>?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>2</p></statement><feedback><p>There are two kinds of tile, but each has several positions.</p></feedback></choice>
 <choice correct="yes"><statement><p>6</p></statement><feedback><p>Right: three for each kind.</p></feedback></choice>
 <choice correct="no"><statement><p>12</p></statement><feedback><p>A half turn gives the same position again.</p></feedback></choice>
@@ -404,6 +406,7 @@ Here <m>1^{k+1}</m> means the digit 1 repeated <m>k+1</m> times, not a power.</p
 <paragraphs><title>Try this</title><p>Follow every green button. When all six are blocked, go back and take the next one. When no green button is left at the root, you have proved that the ring cannot be filled. Point at a red button to see what that tile hits.</p></paragraphs>
 <p>Figure<nbsp/><xref ref="fig-path" text="global"/> follows path 12. Place a bowtie by option 1 on side 11. Then place a second bowtie by option 2 on side 38. Now side 40, in the red circle, is stuck: all six tiles overlap decagon 10. All nine positions are drawn in Figure<nbsp/><xref ref="fig-cert9" text="global"/>.</p>
 <p><alert>Why a certificate is better than <q>the computer says no</q>.</alert> Anyone can check these nine entries with a short program, or even by hand with paper tiles. They do not need to trust the search that found them.</p>
+<historical xml:id="note-a-proof-of-200"><title>A proof of 200 terabytes</title><p>Can you color the numbers 1, 2, 3, … red and blue so that no <m>a^2+b^2=c^2</m> has all three numbers in one color? Up to 7824 you can. Up to 7825 you cannot. Marijn Heule, Oliver Kullmann and Victor Marek proved this by computer in 2016, and their proof fills 200 terabytes. Like the certificates here, it is a list of cases that another program can check. Ours has nine nodes.</p></historical>
 <reading-questions xml:id="quiz-paper-section-7"><title>Quick check</title><exercise xml:id="quiz-paper-section-7-1"><statement><p>In a certificate, what does a dead end mean?</p></statement><choices randomize="yes"><choice correct="yes"><statement><p>All six tiles on the chosen side overlap something</p></statement><feedback><p>Right.</p></feedback></choice>
 <choice correct="no"><statement><p>The search ran out of time</p></statement><feedback><p>A certificate has no such entries.</p></feedback></choice>
 <choice correct="no"><statement><p>The tiles placed so far overlap each other</p></statement><feedback><p>Such a tile is never placed.</p></feedback></choice>
@@ -442,6 +445,7 @@ Here <m>1^{k+1}</m> means the digit 1 repeated <m>k+1</m> times, not a power.</p
 </row>
 </tabular>
 <p><alert>What remains open.</alert> Nobody has shown how often rings fail for large <m>n</m>. Does the fraction of unfillable rings keep growing? A different way of joining the decagons would also need its own study.</p>
+<historical xml:id="note-the-first-famous-computer"><title>The first famous computer proof</title><p>In 1976 Kenneth Appel and Wolfgang Haken proved that four colors are enough for every map. A computer had to go through 1,834 cases. Many mathematicians were uneasy, because no person could read the whole argument. In 2005 Georges Gonthier and Benjamin Werner had the proof checked again, step by step, by a program made for checking proofs.</p></historical>
 <reading-questions xml:id="quiz-paper-section-8"><title>Quick check</title><exercise xml:id="quiz-paper-section-8-1"><statement><p>What is the evidence that a ring <em>can</em> be filled?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>A certificate with dead ends</p></statement><feedback><p>That shows the opposite.</p></feedback></choice>
 <choice correct="yes"><statement><p>The filling itself</p></statement><feedback><p>Right. Anyone can check it.</p></feedback></choice>
 <choice correct="no"><statement><p>The area</p></statement><feedback><p>That is not enough.</p></feedback></choice>

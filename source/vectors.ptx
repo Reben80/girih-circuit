@@ -23,6 +23,7 @@ The <term>length</term> of <m>u</m> is <m>|u|=\sqrt{u_1^2+u_2^2}</m>. A vector o
 <hint><p>All four add up to <m>(0,0)</m>.</p></hint>
 <solution><p>The first three add up to <m>(3,-2)</m>, so the last step is <m>(-3,2)</m>, with length <m>\sqrt{13}</m>.</p></solution>
 </exercise>
+<historical xml:id="note-a-word-for-something"><title>A word for something that carries</title><p><em>Vector</em> is Latin for <q>carrier</q>. William Rowan Hamilton gave the word its mathematical meaning in the 1840s. The rule for adding arrows is much older. It is already in the <em>Mechanics</em> of Heron of Alexandria, from the first century.</p></historical>
 <reading-questions xml:id="quiz-les-vectors"><title>Quick check</title><exercise xml:id="quiz-les-vectors-1"><statement><p>When does a walk return to its start?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>When it has an even number of steps</p></statement><feedback><p>A triangle closes with 3 steps.</p></feedback></choice>
 <choice correct="yes"><statement><p>When its steps add up to zero</p></statement><feedback><p>Right.</p></feedback></choice>
 <choice correct="no"><statement><p>When its last step is opposite to its first</p></statement><feedback><p>That is neither needed nor enough.</p></feedback></choice>
@@ -53,6 +54,7 @@ The <term>length</term> of <m>u</m> is <m>|u|=\sqrt{u_1^2+u_2^2}</m>. A vector o
 <example xml:id="ex-side"><title>Which side?</title><statement><p>Let <m>U=(0,0)</m>, <m>V=(4,1)</m> and <m>X=(2,1)</m>. Is <m>X</m> to the left of the line from <m>U</m> to <m>V</m>?</p></statement>
 <solution><p><m>(4,1)\times(2,1)=4\cdot1-1\cdot2=2\gt 0</m>, so <m>X</m> is on the left.</p></solution>
 </example>
+<historical xml:id="note-carved-into-a-bridge"><title>Carved into a bridge</title><p>On 16 October 1843 Hamilton was walking along a canal in Dublin when he saw how to multiply quaternions, a kind of number with four parts. He cut the rule <m>i^2=j^2=k^2=ijk=-1</m> into the stone of the bridge. In 1878 William Clifford separated this product into two. They are now called the dot product and the cross product.</p></historical>
 <reading-questions xml:id="quiz-sec-products"><title>Quick check</title><exercise xml:id="quiz-sec-products-1"><statement><p><m>u\times v=0</m>, and neither arrow is zero. What do you know?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>They are perpendicular</p></statement><feedback><p>That is <m>u\cdot v=0</m>.</p></feedback></choice>
 <choice correct="yes"><statement><p>They lie along one line</p></statement><feedback><p>Right: the parallelogram is flat.</p></feedback></choice>
 <choice correct="no"><statement><p>They are equal</p></statement><feedback><p>They could be opposite, or have different lengths.</p></feedback></choice>
@@ -78,6 +80,7 @@ That is the formula for <m>m=3</m>. Now cut the polygon into triangles by diagon
 <li><p>Press <q>Put O inside</q>. Now no term is negative, and the area is the same. Why may <m>O</m> be any point?</p></li>
 </ol></p></paragraphs>
 <p>Canceling along shared sides is an idea to remember. It returns at the end of the book, as the proof that a checked filling has no gaps.</p>
+<insight xml:id="note-measuring-land-by-walking"><title>Measuring land by walking around it</title><p>The shoelace formula finds an area from the boundary alone. There is an instrument that does the same, the <em>planimeter</em>. You trace the outline of a region on a map, and a small wheel shows the area. Jakob Amsler built the famous version in 1854. The formula itself was described by Albrecht Meister in 1769.</p></insight>
 <proposition xml:id="prop-tile-areas"><title>Areas of the tiles</title><statement><p>With <m>s=\sin36\dg</m>, the bowtie has area <m>(2\tau-1)s\approx1.314</m> and the bobbin has area <m>(\tau+2)s\approx2.127</m>. The bobbin is exactly <m>\tau</m> times as large as the bowtie.</p></statement>
 <proof><p>Cut the bowtie at its waist into two equal trapezoids. The waist has length <m>1-2\cos72\dg=2-\tau</m>, and the height is <m>\sin72\dg=\tau s</m>. So the area is
 <md>2\cdot\frac{1+(2-\tau)}2\cdot\tau s=(3-\tau)\tau s=(3\tau-\tau-1)s=(2\tau-1)s .</md>
@@ -101,6 +104,7 @@ Cut the bobbin along the line joining its two sharp corners into two equal trape
 <md>|XM|^2=\frac{|XU|^2+|XV|^2}2-\frac{|UV|^2}4 .</md></p></statement>
 <proof><p>Use the parallelogram law with <m>u=U-X</m> and <m>v=V-X</m>. Then <m>u+v=2(M-X)</m> and <m>u-v=U-V</m>. So <m>4|XM|^2+|UV|^2=2|XU|^2+2|XV|^2</m>. Divide by 4.</p></proof>
 </corollary>
+<insight xml:id="note-is-the-door-frame"><title>Is the door frame square?</title><p>A carpenter measures both diagonals of a frame whose opposite sides are equal. If the diagonals are equal, the corners are right angles. Here is the reason: from <m>|u+v|=|u-v|</m> it follows that <m>u\cdot v=0</m>. No angle has to be measured.</p></insight>
 <figure xml:id="fig-app-median"><caption>Interactive: drag <m>X</m>, <m>U</m> and <m>V</m>. The formula and the measurement always agree.</caption><interactive xml:id="fig-app-median-app" iframe="interactive/median.html" width="100%" aspect="620:520"><static><image source="figures/app-median.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
 <paragraphs><title>Try this</title><p><ol><li><p>Pull <m>U</m> and <m>V</m> apart, and keep <m>X</m> about equally far from both. What happens to the red median?</p></li>
 <li><p>Can you make the median 0? Where is <m>X</m> then?</p></li>

@@ -57,10 +57,10 @@ def f_compass():
     save(f,'02_directions')
 def f_golden():
     f,a=plt.subplots(1,2,figsize=(12,4.8));ax=a[0]
-    A=0j;B=1+0j;C=T*cmath.exp(1j*2*math.pi/5);D=B+(C-B)*(1/T)/1  # BD=1/tau
+    A=0j;B=1+0j;C=T*cmath.exp(1j*2*math.pi/5);D=B+(C-B)/T**2  # BC=tau, so BD=1/tau and CD=1
     poly(ax,[A,B,C],'#eef4fa',lw=1.6);ax.plot([A.real,D.real],[A.imag,D.imag],color=RED,lw=2)
-    for z,t in((A-.09-.05j,'A'),(B+.09-.05j,'B'),(C+.08j,'C'),(D+.12+.03j,'D')): txt(ax,z,t,fontsize=14,weight='bold')
-    txt(ax,.5-.09j,'1');txt(ax,C/2-.12,'x');txt(ax,(D+C)/2+.1,'1');txt(ax,(B+D)/2+.2,'x − 1');txt(ax,D/2+.05+.1j,'1',color=RED)
+    for z,t in((A-.09-.05j,'A'),(B+.09-.05j,'B'),(C+.08j,'C'),(D+.11+.03j,'D')): txt(ax,z,t,fontsize=14,weight='bold')
+    txt(ax,.5-.09j,'1');txt(ax,C/2-.12,'x');txt(ax,(D+C)/2+.1,'1');txt(ax,(B+D)/2+.17,'x − 1');txt(ax,D*.62+.1*Z[1]*1j,'1',color=RED)
     for v,u,w,l,r in((A,B,D,'36°',.36),(A,D,C,'36°',.45),(B,C,A,'72°',.2),(C,A,B,'36°',.42)):
         d=(u-v)/abs(u-v)+(w-v)/abs(w-v);txt(ax,v+d/abs(d)*r,l,fontsize=9,color=MUT)
     fin(ax,-.4,1.6,-.25,1.7);ax.set_title('Golden triangle: x/1 = 1/(x − 1), so x = τ',fontsize=13)
@@ -134,11 +134,11 @@ def f_clear():
     R2=(3+T)**.5/2
     for c in(0j,L+0j): poly(ax,[c+T*z for z in Z],DEC);ax.add_patch(Circle((c.real,0),T,fc='none',ec='#2c6fa8',ls='--',lw=1.5));ax.plot(c.real,0,'o',color=INK,ms=4)
     q=walk(BT);q=[v+T-q[5] for v in q];poly(ax,q,CON);ax.add_patch(Circle((L/2,0),R2,fc='none',ec=RED,ls='--',lw=1.5));ax.plot(L/2,0,'o',color=RED,ms=4)
-    txt(ax,-.1+.25j,'disk τ ≈ 1.618',fontsize=10);txt(ax,L/2+1.27j,'disk R ≈ 1.075',color=RED,fontsize=10);fin(ax,-1.8,5.5,-1.8,1.8);ax.set_title('Put every piece inside a disk',fontsize=13)
-    ax=a[1];U,V,X=0j,3.6+0j,2.6+2.6j;M=(U+V)/2
+    txt(ax,-.1+.25j,'disk τ ≈ 1.618',fontsize=10);txt(ax,L/2+1.27j,'disk R ≈ 1.0745',color=RED,fontsize=10);fin(ax,-1.8,5.5,-1.8,1.8);ax.set_title('Put every piece inside a disk',fontsize=13)
+    ax=a[1];U,V,X=0j,L+0j,1.95+3.1j;M=(U+V)/2
     for x,y,c in((U,V,INK),(X,U,INK),(X,V,INK),(X,M,RED)): ax.plot([x.real,y.real],[x.imag,y.imag],color=c,lw=2)
     for z,t in((U-.2,'U'),(V+.2,'V'),(X+.2j,'X'),(M-.22j,'M')): txt(ax,z,t,fontsize=14)
-    txt(ax,.9+1.4j,'≥ d',fontsize=12);txt(ax,3.45+1.4j,'≥ d',fontsize=12);txt(ax,2.0+1.2j,'?',color=RED,fontsize=15);txt(ax,.9-.2j,'L/2');txt(ax,2.8-.2j,'L/2');fin(ax,-.5,4.2,-.5,3);ax.set_title('Median: |XM|² = ½(|XU|² + |XV|²) − L²/4',fontsize=13);save(f,'09_clearance')
+    txt(ax,.62+1.6j,'≥ d',fontsize=12);txt(ax,3.15+1.6j,'≥ d',fontsize=12);txt(ax,2.05+1.4j,'?',color=RED,fontsize=15);txt(ax,.9-.2j,'L/2');txt(ax,2.8-.2j,'L/2');fin(ax,-.5,4.2,-.5,3.5);ax.set_title('Median: |XM|² = ½(|XU|² + |XV|²) − L²/4',fontsize=13);save(f,'09_clearance')
 def f_family():
     f,a=plt.subplots(3,1,figsize=(11,11))
     for ax,k in zip(a,(0,1,3)):
@@ -344,7 +344,7 @@ def f_turning():
         ax.add_patch(Arc((v.real,v.imag),1,1,theta1=t0,theta2=t0+t,color=RED,lw=2));txt(ax,v+.78*cmath.exp(1j*math.radians(t0+t/2)),f'{t:.0f}°',color=RED,fontsize=11)
     fin(ax,-1.4,5,-.7,3.8);ax.set_title('Walking once around: the red turns add to 360°',fontsize=13);save(f,'27_turning')
 def f_convex():
-    f,a=plt.subplots(1,2,figsize=(9.6,4.4));ax=a[0];p=walk(BB);poly(ax,p,BOB);u,v=.1+.3j+0j,.9+1.6j;c=cen(p);u,v=c-.9+.1j,c+.5+.45j;seg(ax,u,v,color=INK,lw=2);dot(ax,u);dot(ax,v);fin(ax,-1.1,2.1,-.2,1.6);ax.set_title('Convex: every segment stays inside',fontsize=12)
+    f,a=plt.subplots(1,2,figsize=(9.6,4.4));ax=a[0];p=walk(BB);poly(ax,p,BOB);u,v=.1+.3j+0j,.9+1.6j;c=cen(p);u,v=c-.7+.1j,c+.45+.3j;seg(ax,u,v,color=INK,lw=2);dot(ax,u);dot(ax,v);fin(ax,-1.2,2.1,-.2,1.6);ax.set_title('Convex: every segment stays inside',fontsize=12)
     ax=a[1];p=walk(BT);poly(ax,p,BOW);u,v=.12+.1j,.12+1.8j;seg(ax,u,v,color=RED,lw=2);dot(ax,u);dot(ax,v);fin(ax,-1,2,-.15,2.05);ax.set_title('Not convex: this segment leaves',fontsize=12);save(f,'28_convex')
 def f_separate():
     f,ax=plt.subplots(figsize=(6,4));q=[T*z*cmath.rect(1,math.pi/10)-1.15 for z in Z];poly(ax,q,DEC);r=[z*.8+cmath.rect(1.4,0) -.75-.2j for z in walk(BB,1)];

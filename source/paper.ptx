@@ -148,7 +148,7 @@ In clock arithmetic, the new heading is the old one plus <m>3-g</m>:
 <figure xml:id="fig-clearance"><caption>Left: every piece is placed inside a disk. Right: the median formula gives the distance to a midpoint.</caption>
 <image source="figures/09_clearance" width="88%"><shortdescription>Two decagons and a bowtie, each inside a dashed disk; a triangle XUV with the median from X to the midpoint M of UV.</shortdescription></image>
 </figure>
-<p><em>The idea.</em> Put each decagon in a disk of radius <m>\tau</m> and each connector in a disk of radius <m>R\approx1.075</m>. Then compare center distances with sums of radii.</p>
+<p><em>The idea.</em> Put each decagon in a disk of radius <m>\tau</m> and each connector in a disk of radius <m>R\approx1.0745</m>. Then compare center distances with sums of radii.</p>
 <tabular top="medium" bottom="medium"><col halign="left"/><col halign="left"/><col halign="left"/><col halign="left"/><row header="yes" bottom="minor"><cell>Pair of pieces</cell>
 <cell>Centers at least</cell>
 <cell>Needed</cell>

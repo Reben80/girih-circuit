@@ -244,3 +244,79 @@
     display: none;
   }
 }
+
+/* The button that enlarges a figure stands beside the figure (above it on a small screen), not on it. */
+.ptx-content .ptx-image-expand-button {
+  top: 0;
+  right: auto;
+  left: calc(100% + 2px);
+}
+@media (max-width: 800px) {
+  .ptx-content .ptx-image-expand-button {
+    top: auto;
+    bottom: calc(100% - 2px);
+    left: auto;
+    right: 0;
+  }
+}
+
+/* Reminders: a dotted line under a word or symbol that is explained elsewhere, and the box it opens. */
+.gc-reminder {
+  position: relative;
+  z-index: 1;   /* a formula next to it can cover the word with an empty box */
+  cursor: help;
+  text-decoration: underline dotted #1d6fa5 1.5px;
+  text-underline-offset: 0.22em;
+}
+.process-math.gc-reminder {
+  text-decoration: none;
+  border-bottom: 1.5px dotted #1d6fa5;
+}
+.gc-reminder:hover,
+.gc-reminder[aria-expanded="true"] {
+  background: #e3f0f8;
+}
+#gc-reminder-box {
+  position: absolute;
+  z-index: 900;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(340px, calc(100vw - 16px));
+  padding: 0.55em 0.8em;
+  background: #fff;
+  color: #1f2d3a;
+  border: 1px solid #1d6fa5;
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 20%);
+  font: 0.95rem/1.45 var(--font-body, sans-serif);
+}
+#gc-reminder-box[hidden] {
+  display: none;
+}
+#gc-reminder-box p {
+  margin: 0;
+}
+#gc-reminder-box p + p {
+  margin-top: 0.4em;
+}
+#gc-reminder-box a {
+  color: #1d6fa5;
+  white-space: nowrap;
+}
+:root.dark-mode .gc-reminder:hover,
+:root.dark-mode .gc-reminder[aria-expanded="true"] {
+  background: #24465c;
+}
+:root.dark-mode #gc-reminder-box {
+  background: #1e2a33;
+  color: #e6edf2;
+}
+:root.dark-mode #gc-reminder-box a {
+  color: #8cc7ec;
+}
+@media print {
+  .gc-reminder {
+    text-decoration: none;
+    border-bottom: 0 !important;
+  }
+}

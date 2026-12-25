@@ -24,11 +24,12 @@
 <proof><p>There are <m>n</m> turns, so they add up to <m>n\cdot180\dg</m> minus the sum of the interior angles. By Theorem<nbsp/><xref ref="thm-angle-sum" text="global"/> this is <m>n\cdot180\dg-(n-2)\cdot180\dg=360\dg</m>.</p></proof>
 </theorem>
 <figure xml:id="fig-turning"><caption>Two ways to count angles: cut into triangles, or add up the turns.</caption><image source="figures/27_turning" width="92%"><shortdescription>A pentagon cut into three triangles, and the same pentagon with its five turning angles marked in red.</shortdescription></image></figure>
+<p>Do the turns really add up to one full turn, even when the polygon has a dent? In Figure<nbsp/><xref ref="fig-app-polygon" text="global"/> you can test it. Drag the corners into any shape you like, and watch the sum of the turns below the picture. The single turns change all the time. Notice what does not change.</p>
 <figure xml:id="fig-app-polygon"><caption>Interactive: drag the red corners. Red turns go left, blue turns go right.</caption><interactive xml:id="fig-app-polygon-app" iframe="interactive/polygon.html" width="100%" aspect="620:520"><static><image source="figures/app-polygon.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
 <paragraphs><title>Try this</title><p><ol><li><p>Drag the corners and watch the sum of the turns. Can you change it?</p></li>
 <li><p>Press <q>Make a dent</q>. One turn is now negative. What is the interior angle at that corner?</p></li>
 </ol></p></paragraphs>
-<p>The second form is the one the paper uses. A ring of decagons is a closed walk, so its turns must also add up to one full turn.</p>
+<p>The second form is the one the paper uses. A ring of decagons, the closed chain of tiles that the paper studies, is a closed walk, so its turns must also add up to one full turn.</p>
 <exercise xml:id="chk-turn"><statement><p>A closed walk makes left turns of <m>72\dg</m>, <m>72\dg</m>, <m>72\dg</m>, <m>72\dg</m> and one more turn. How large is the last turn? What shape is this if all steps have length 1?</p></statement>
 <hint><p>The turns add up to <m>360\dg</m>.</p></hint>
 <solution><p>The last turn is <m>360\dg-288\dg=72\dg</m>. All steps and all turns are equal, so the shape is a regular pentagon.</p></solution>
@@ -69,6 +70,7 @@
 <definition xml:id="def-convex"><title>Convex</title><statement><p>A set in the plane is <term>convex</term> if, for any two of its points, the whole segment between them lies in the set.</p></statement></definition>
 <p>The bobbin and the decagon are convex. The bowtie is not, because of its two corners of <m>216\dg</m>. A polygon is convex exactly when all its interior angles are at most <m>180\dg</m>.</p>
 <figure xml:id="fig-convex"><caption>Left and middle: convex and not convex. Right: two convex pieces separated by a line along a side.</caption><image source="figures/28_convex" width="95%"><shortdescription>A bobbin containing a segment, a bowtie with a segment that leaves it at the waist, and a decagon and a bobbin with a dashed line between them.</shortdescription></image></figure>
+<p>Here is a way to be sure that two pieces do not overlap: find a straight line with one piece on each side. For convex pieces that do not overlap, you never have to search far, because a side of one of the two always gives such a line. In Figure<nbsp/><xref ref="fig-app-separate" text="global"/>, drag the tile around the decagon and watch the line jump from side to side. The paper's computer checks use this test for every pair of pieces.</p>
 <figure xml:id="fig-app-separate"><caption>Interactive: drag the tile. When the pieces do not overlap, a side of one of them gives a separating line.</caption><interactive xml:id="fig-app-separate-app" iframe="interactive/separate.html" width="100%" aspect="620:520"><static><image source="figures/app-separate.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
 <paragraphs><title>Try this</title><p><ol><li><p>Slide the tile along the decagon, as close as possible without overlap. Which side gives the line?</p></li>
 <li><p>Press <q>Change tile</q>. The bowtie is not convex, so it needs two lines, one for each half.</p></li>
@@ -103,6 +105,7 @@ This can be rewritten as <m>(m-2)(n-2)=4</m>: multiply out to check.
 Here <m>n\ge3</m>, so <m>n-2</m> is a positive divisor of 4: it is 1, 2 or 4. So <m>n</m> is 3, 4 or 6.</p></proof>
 </theorem>
 <figure xml:id="fig-regular"><caption>The three regular tilings. The red corner shows the sum <m>360\dg</m>.</caption><image source="figures/29_regular_tilings" width="92%"><shortdescription>Tilings by triangles, squares and hexagons with one corner marked in each.</shortdescription></image></figure>
+<p>The same bookkeeping works for the corners of our tiles. In Figure<nbsp/><xref ref="fig-app-corners" text="global"/> you place corners of <m>72\dg</m>, <m>144\dg</m> and <m>216\dg</m> around a point until the angle is full. Look for a pattern in the numbers. It decides whether a tile may end in the middle of another tile's side, and the next proposition gives the answer.</p>
 <figure xml:id="fig-app-corners"><caption>Interactive: fill the angle at a point with the corners of the tiles.</caption><interactive xml:id="fig-app-corners-app" iframe="interactive/corners.html" width="100%" aspect="620:520"><static><image source="figures/app-corners.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
 <paragraphs><title>Try this</title><p><ol><li><p>Find all ways to fill <m>360\dg</m>, if the order does not matter.</p></li>
 <li><p>Press <q>On a straight side</q>, and try to fill <m>180\dg</m>.</p></li>

@@ -55,6 +55,7 @@
 </exercise>
 <warning xml:id="note-cancel-only-units"><title>Cancel only units</title><p>From <m>2x=2y</m> we are used to conclude <m>x=y</m>. Modulo 10 this is wrong: <m>2\cdot3\equiv2\cdot8</m>, but <m>3\not\equiv8</m>. You may cancel a factor only if it is a unit, such as 3 or 7.</p></warning>
 <example xml:id="ex-qsqrt5"><title>A field between the rational and the real numbers</title><p>The numbers <m>p+q\tau</m> with <em>rational</em> <m>p,q</m> form a field, written <m>\mathbb Q(\sqrt5)</m>. To divide by <m>p+q\tau</m>, multiply top and bottom by its conjugate, as in Example<nbsp/><xref ref="ex-inverse" text="global"/>.</p></example>
+<p>Which numbers have an inverse modulo <m>n</m>? A multiplication table shows all answers at once. In Figure<nbsp/><xref ref="fig-app-table" text="global"/> you choose <m>n</m>. A green square marks a pair with product 1, so both numbers are units. A red square marks a pair of zero divisors. Notice for which <m>n</m> the red squares disappear: exactly then <m>\mathbb Z_n</m> is a field.</p>
 <figure xml:id="fig-app-table"><caption>Interactive: the multiplication table of <m>\mathbb Z_n</m>. Green marks a product 1, red marks a product 0 of two nonzero numbers.</caption><interactive xml:id="fig-app-table-app" iframe="interactive/table.html" width="100%" aspect="620:520"><static><image source="figures/app-table.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
 <paragraphs><title>Try this</title><p><ol><li><p>For which <m>n</m> is there no red square? Go through all of them.</p></li>
 <li><p>A row never contains both a green and a red square. Why?</p></li>
@@ -90,6 +91,7 @@ The other rules hold because they hold for real numbers. The form is unique by T
 <example xml:id="ex-sign"><title>A close call</title><statement><p>Is <m>5-3\tau</m> positive?</p></statement>
 <solution><p><m>A=10-3=7</m> and <m>q=-3</m>. Since <m>49\gt 45</m>, the sign is that of <m>A</m>. So <m>5-3\tau\gt 0</m>. Its value is about <m>0.146</m>.</p></solution>
 </example>
+<p>Golden integers behave in an unusual way. A number like <m>5-3\tau</m> looks big, with coefficients 5 and 3, but it is close to 0. In Figure<nbsp/><xref ref="fig-app-golden" text="global"/> you choose <m>p</m> and <m>q</m> and see where <m>p+q\tau</m> lies, together with its conjugate and its norm. Notice that when the number is very close to 0, its conjugate is large. The reason is that their product, the norm, is a whole number.</p>
 <figure xml:id="fig-app-golden"><caption>Interactive: choose <m>x=p+q\tau</m> and see its conjugate, its norm and its sign.</caption><interactive xml:id="fig-app-golden-app" iframe="interactive/golden.html" width="100%" aspect="620:520"><static><image source="figures/app-golden.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
 <paragraphs><title>Try this</title><p><ol><li><p>Find a golden integer between 0 and 0.1. How large is its conjugate?</p></li>
 <li><p>Find five different units. Compare them with the Fibonacci numbers.</p></li>

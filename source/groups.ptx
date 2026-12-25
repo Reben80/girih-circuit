@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <chapter xml:id="groups"><title>Modular arithmetic and groups</title>
-<introduction><p>Directions live on a clock with ten hours. That clock is an example of a <em>group</em>, one of the central ideas of algebra. Groups also describe symmetry, and symmetry tells us when two gap codes name the same ring.</p>
+<introduction><p>Directions live on a clock with ten hours. That clock is an example of a <em>group</em>, one of the central ideas of algebra. Groups also describe symmetry, and symmetry tells us when two gap codes, the lists of digits that describe rings of decagons, name the same ring.</p>
 <p>In this chapter you will learn to</p>
 <p><ul><li><p>calculate modulo <m>n</m> and say why it is safe;</p></li>
 <li><p>recognize a group, and see many famous ones;</p></li>
@@ -22,7 +22,7 @@
 </example>
 <warning xml:id="note-exponents-do-not-wrap"><title>Exponents do not wrap around</title><p>Modulo 10 you may replace a number by its remainder in sums and products, but not in an exponent. <m>11\equiv1</m>, but <m>2^{11}=2048\equiv8</m> and <m>2^1=2</m>. The exponents of 2 have their own clock. After the first step its last digits repeat every 4 steps: 2, 4, 8, 6.</p></warning>
 <figure xml:id="fig-clock"><caption>The clock <m>\mathbb Z_{10}</m>. One step is a turn of <m>36\dg</m>.</caption><image source="figures/36_clock" width="95%"><shortdescription>A clock with ten hours showing 7 plus 5 equals 2, the opposite pair 0 and 5, and the pentagon 0, 2, 4, 6, 8.</shortdescription></image></figure>
-<p>In this book the clock with ten hours holds the direction digits. One step is a turn of <m>36\dg</m>, positive for left and negative for right. A walker with heading 9 who turns left by 2 has heading <m>9+2\equiv1</m>.</p>
+<p>In this book the clock with ten hours holds the direction digits. One step is a turn of <m>36\dg</m>, positive for left and negative for right. The direction in which a walker goes is called the heading. A walker with heading 9 who turns left by 2 has heading <m>9+2\equiv1</m>.</p>
 <historical><title>Check digits</title><p>Every book number (ISBN-13) ends with a check digit. Multiply the 13 digits by <m>1,3,1,3,\dots,1</m> and add. The total must be <m>\equiv0\pmod{10}</m>. A single wrong digit always breaks this rule, because both 1 and 3 have inverses modulo 10. You will see what that means in the next chapter.</p></historical>
 <insight xml:id="note-secrets-kept-by-remainders"><title>Secrets kept by remainders</title><p>RSA, a method that protects messages on the internet, works by raising numbers to powers modulo a very large <m>n</m>. Ron Rivest, Adi Shamir and Leonard Adleman published it in 1977. Clifford Cocks had found the same method in 1973 at a British intelligence agency. This was kept secret until 1997.</p></insight>
 <exercise xml:id="chk-clock"><statement><p>On the ten-hour clock find (a) <m>8+5</m>, (b) <m>2-6</m>, (c) the digit opposite to 4, (d) the heading after a left turn of 2 from heading 9.</p></statement>
@@ -83,6 +83,7 @@
 <proposition xml:id="prop-order"><title>Orders on a clock</title><statement><p>In <m>(\mathbb Z_n,+)</m> the order of <m>a</m> is <m>n/\gcd(a,n)</m>.</p></statement>
 <proof><p><m>ka\equiv0</m> means that <m>n</m> divides <m>ka</m>. Let <m>g=\gcd(a,n)</m>. Then <m>n</m> divides <m>ka</m> exactly when <m>n/g</m> divides <m>k\cdot(a/g)</m>. Since <m>n/g</m> and <m>a/g</m> have no common factor, this means that <m>n/g</m> divides <m>k</m>. The smallest such <m>k</m> is <m>n/g</m>.</p></proof>
 </proposition>
+<p>What does this mean on the clock? Start at 0 and always go forward by the same step <m>a</m>. Sometimes you visit every hour before you return to 0, and sometimes you miss some. Figure<nbsp/><xref ref="fig-app-clock" text="global"/> draws the path. Notice how the number of hours that you visit depends on the common factors of <m>a</m> and <m>n</m>, as the proposition says.</p>
 <figure xml:id="fig-app-clock"><caption>Interactive: start at 0 and keep adding <m>a</m> on a clock with <m>n</m> hours.</caption><interactive xml:id="fig-app-clock-app" iframe="interactive/clock.html" width="100%" aspect="620:520"><static><image source="figures/app-clock.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
 <paragraphs><title>Try this</title><p><ol><li><p>With <m>n=10</m>, find all steps <m>a</m> that visit every hour.</p></li>
 <li><p>With <m>n=12</m>, find a step that visits exactly 4 hours.</p></li>
@@ -112,6 +113,7 @@
 <theorem xml:id="thm-iso10"><title>The clock and the compass</title><statement><p>The map <m>f(k)=\z^k</m> is an isomorphism from <m>(\mathbb Z_{10},+)</m> to the group of tenth roots of unity with multiplication.</p></statement>
 <proof><p>First, <m>f</m> makes sense: if <m>k\equiv l\pmod{10}</m>, then <m>k=l+10m</m> and <m>\z^k=\z^l(\z^{10})^m=\z^l</m>. Next, <m>f(k+l)=\z^{k+l}=\z^k\z^l=f(k)f(l)</m>. Finally, the ten powers <m>\z^0,\dots,\z^9</m> are different and are all the tenth roots of unity (Theorem<nbsp/><xref ref="thm-roots" text="global"/>).</p></proof>
 </theorem>
+<p>An isomorphism says that two calculations are really one. In Figure<nbsp/><xref ref="fig-app-iso" text="global"/> you choose two digits <m>a</m> and <m>b</m>. On one side they are added as hours on the clock. On the other side the arrows <m>\z^a</m> and <m>\z^b</m> are multiplied. Notice that both sides always point to the same place.</p>
 <figure xml:id="fig-app-iso"><caption>Interactive: the same calculation twice, by adding hours and by multiplying arrows.</caption><interactive xml:id="fig-app-iso-app" iframe="interactive/iso.html" width="100%" aspect="620:520"><static><image source="figures/app-iso.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
 <paragraphs><title>Try this</title><p><ol><li><p>Set <m>b=5</m>. What does multiplying by <m>\z^5</m> do to every arrow?</p></li>
 <li><p>For <m>a=3</m>, find the <m>b</m> that brings you to 0 on the clock. Where are you on the compass?</p></li>
@@ -130,6 +132,7 @@
 <section xml:id="sec-symmetry"><title>Symmetry and counting</title>
 <definition xml:id="def-symmetry"><title>Symmetry group</title><statement><p>A <term>symmetry</term> of a plane figure is a motion of the plane (a turn, a shift, a reflection, or a combination of these) that puts the figure back onto itself. The symmetries of a figure form a group: do one motion after the other. The symmetry group of a regular <m>n</m>-gon is the <term>dihedral group</term> <m>D_n</m>. It has <m>2n</m> elements, <m>n</m> turns and <m>n</m> reflections.</p></statement></definition>
 <figure xml:id="fig-dihedral"><caption>The ten elements of <m>D_5</m>. Top: five turns. Bottom: five reflections, each with its axis.</caption><image source="figures/38_dihedral" width="90%"><shortdescription>Ten labelled pentagons showing where each corner goes under the five rotations and five reflections.</shortdescription></image></figure>
+<p>You know how to combine two symmetries: do one, and then the other. But does the order matter? In Figure<nbsp/><xref ref="fig-app-symmetry" text="global"/> you turn and flip a polygon with labelled corners. The labels show you which symmetry you have reached. Do the same two moves in both orders and compare.</p>
 <figure xml:id="fig-app-symmetry"><caption>Interactive: turn and flip a labelled polygon.</caption><interactive xml:id="fig-app-symmetry-app" iframe="interactive/symmetry.html" width="100%" aspect="620:520"><static><image source="figures/app-symmetry.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
 <paragraphs><title>Try this</title><p><ol><li><p>Press <q>Show r, then m</q> and <q>Show m, then r</q>. The results differ, so <m>D_5</m> is not commutative.</p></li>
 <li><p>What do you get from m, r, m, r? Does it depend on the number of corners?</p></li>

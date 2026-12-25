@@ -68,7 +68,7 @@ def f_golden():
     for z in p: ax.plot([0,z.real],[0,z.imag],color='#8fb3d1',lw=.9)
     poly(ax,[0j,p[0],p[1]],'#9cc6ea',lw=1.6);txt(ax,(p[0]+p[1])/2+.15+.08j,'1',fontsize=13);txt(ax,p[0]/2-.12j,'τ',fontsize=14);txt(ax,.62*cmath.exp(1j*math.pi/10),'36°',fontsize=10)
     m=(p[2]+p[3])/2;ax.plot([0,m.real],[0,m.imag],color=RED,lw=2);txt(ax,m*.62+.14,'ρ',color=RED,fontsize=15)
-    fin(ax,-1.9,2,-1.75,1.75);ax.set_title('Decagon = 10 golden triangles, radius τ, apothem ρ',fontsize=13);save(f,'03_golden')
+    fin(ax,-1.9,2,-1.75,1.75);ax.set_title('Decagon: 10 golden triangles',fontsize=13);save(f,'03_golden')
 def f_joint():
     f,ax=plt.subplots(figsize=(10,5));p=walk(BT);c0=(c72-T)+1j*T*s;c1=(1-c72+T)+1j*T*s
     poly(ax,[c0+T*z for z in Z],DEC);poly(ax,[c1+T*z for z in Z],DEC);poly(ax,p,BOW)

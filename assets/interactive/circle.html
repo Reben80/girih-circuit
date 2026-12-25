@@ -24,7 +24,7 @@ function draw() {
   for (let i = 0; i < n; i++) st.line(arc[i], arc[i + 1], 'var(--mut)', 0.4);
   st.text([x / 2, y >= 0 ? -0.11 : 0.11], 'cos', 3.6, 'var(--red)'); st.text([x + (x >= 0 ? 0.17 : -0.17), y / 2], 'sin', 3.6, 'var(--blue)');
   const e = d % 36 === 0, k = d / 36 % 10;
-  $('m1').innerHTML = `cos ${d}° = <b>${num(x, 4)}</b>${e ? ', exactly ' + CO[k] : ''}`; $('m2').innerHTML = `sin ${d}° = <b>${num(y, 4)}</b>${e ? ', exactly ' + SI[k] : ''}` + (e ? '' : '. Multiples of 36° have exact values.');
+  $('m1').innerHTML = `cos ${d}° = <b>${num(x, 4)}</b>${e ? ', exactly ' + CO[k] : ''}`; $('m2').innerHTML = `sin ${d}° = <b>${num(y, 4)}</b>` + (!e ? '. Multiples of 36° have exact values.' : k === 1 ? '. This number is called <b>s</b>.' : ', exactly ' + SI[k] + (SI[k] === '0' ? '' : ', where s = sin 36° ≈ 0.5878'));
 }
 $('a').oninput = draw; draw();
 </script>

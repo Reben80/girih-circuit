@@ -41,7 +41,7 @@ So <m>Q</m> lies strictly between the two ends of the slice. One end belongs to 
 <p><alert>A cross-check.</alert> The areas of overlap with decagon 7 for the six placements come to about 0.99, 0.29, 0.27 for the bowtie and 1.09, 1.61, 1.24 for the bobbin. None is close to zero.</p>
 </section>
 <section xml:id="deep-single-side"><title>When does one side settle the matter?</title>
-<p><alert>The proof of Theorem 3 works for a whole interval of positions, not only for the shift <m>\delta</m>.</alert></p>
+<p><alert>The proof of Theorem 3 works for a whole interval of positions, not only for the paper's sideways shift <m>\delta</m>.</alert></p>
 <p><em>The common slice.</em> At height <m>a</m>, measure across from the middle of <m>AB</m>. The six slices in Figure<nbsp/><xref ref="fig-anatomy" text="global"/> all contain the interval from <m>-(2-\tau)</m> to <m>2-\tau</m>, that is, from <m>-0.382</m> to <m>0.382</m>. This is the slice of bowtie position 1, because
 <md>\frac12-\frac{1}{2\tau^3}=\frac12-\frac{2\tau-3}{2}=2-\tau .</md>
 Every point strictly inside this interval is an interior point of all six tiles.</p>

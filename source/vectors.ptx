@@ -42,6 +42,7 @@ The <term>length</term> of <m>u</m> is <m>|u|=\sqrt{u_1^2+u_2^2}</m>. A vector o
 <md>\begin{aligned}u\cdot v\amp =|u||v|(\cos\alpha\cos\beta+\sin\alpha\sin\beta)=|u||v|\cos(\beta-\alpha),\\u\times v\amp =|u||v|(\cos\alpha\sin\beta-\sin\alpha\cos\beta)=|u||v|\sin(\beta-\alpha).\end{aligned}</md></p></proof>
 </theorem>
 <figure xml:id="fig-cross"><caption>The dot product, the cross product, and the idea of the shoelace formula.</caption><image source="figures/32_dot_cross" width="95%"><shortdescription>A projection of v on u; a parallelogram spanned by u and v; a quadrilateral joined to a point O outside it.</shortdescription></image></figure>
+<p>The two formulas are easy to calculate, but what do the numbers mean? In Figure<nbsp/><xref ref="fig-app-vectors" text="global"/> you drag two arrows and see both products change. Watch two moments: when <m>u\cdot v</m> becomes 0, and when <m>u\times v</m> changes its sign. The first tells you that the arrows are perpendicular. The second tells you that <m>v</m> has moved to the other side of <m>u</m>.</p>
 <figure xml:id="fig-app-vectors"><caption>Interactive: drag the tips of <m>u</m> and <m>v</m>.</caption><interactive xml:id="fig-app-vectors-app" iframe="interactive/vectors.html" width="100%" aspect="620:520"><static><image source="figures/app-vectors.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
 <paragraphs><title>Try this</title><p><ol><li><p>Make <m>u\cdot v</m> as close to 0 as you can. What is the angle?</p></li>
 <li><p>Move <m>v</m> across the line of <m>u</m>. What happens to the sign of <m>u\times v</m>?</p></li>
@@ -74,6 +75,7 @@ That is the formula for <m>m=3</m>. Now cut the polygon into triangles by diagon
 <example xml:id="ex-shoe"><title>A triangle</title><statement><p>Find the area of the triangle <m>(0,0),(4,0),(1,3)</m>.</p></statement>
 <solution><p>The terms are <m>0</m>, then <m>4\cdot3-1\cdot0=12</m>, then <m>0</m>. The area is 6. Check: <m>\frac12\cdot4\cdot3=6</m>.</p></solution>
 </example>
+<p>Why does adding cross products give an area? Each term is twice the signed area of a triangle with one corner at <m>O</m>. In Figure<nbsp/><xref ref="fig-app-area" text="global"/> you add these triangles one at a time. Notice that some of them reach outside the polygon, and that the negative ones take away exactly this extra part.</p>
 <figure xml:id="fig-app-area"><caption>Interactive: the shoelace formula, one term at a time. Drag the corners.</caption><interactive xml:id="fig-app-area-app" iframe="interactive/polygon.html?mode=area" width="100%" aspect="620:520"><static><image source="figures/app-area.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
 <paragraphs><title>Try this</title><p><ol><li><p>Move the slider to 0, then add the terms one by one. Each term is a triangle from <m>O</m>. Green triangles count plus, red ones count minus.</p></li>
 <li><p>At the end the red part is exactly the part of the green triangles that lies outside the polygon. Which corners give the red terms?</p></li>
@@ -105,6 +107,7 @@ Cut the bobbin along the line joining its two sharp corners into two equal trape
 <proof><p>Use the parallelogram law with <m>u=U-X</m> and <m>v=V-X</m>. Then <m>u+v=2(M-X)</m> and <m>u-v=U-V</m>. So <m>4|XM|^2+|UV|^2=2|XU|^2+2|XV|^2</m>. Divide by 4.</p></proof>
 </corollary>
 <insight xml:id="note-is-the-door-frame"><title>Is the door frame square?</title><p>A carpenter measures both diagonals of a frame whose opposite sides are equal. If the diagonals are equal, the corners are right angles. Here is the reason: from <m>|u+v|=|u-v|</m> it follows that <m>u\cdot v=0</m>. No angle has to be measured.</p></insight>
+<p>The formula finds the distance to a midpoint without knowing where the midpoint is: the three side lengths are enough. In Figure<nbsp/><xref ref="fig-app-median" text="global"/> you can move all three points and compare the formula with a direct measurement. Notice what makes the median short: <m>U</m> and <m>V</m> move far apart while <m>X</m> stays close to both. The paper has to exclude this case, because a short median could mean that a decagon and a connector collide.</p>
 <figure xml:id="fig-app-median"><caption>Interactive: drag <m>X</m>, <m>U</m> and <m>V</m>. The formula and the measurement always agree.</caption><interactive xml:id="fig-app-median-app" iframe="interactive/median.html" width="100%" aspect="620:520"><static><image source="figures/app-median.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
 <paragraphs><title>Try this</title><p><ol><li><p>Pull <m>U</m> and <m>V</m> apart, and keep <m>X</m> about equally far from both. What happens to the red median?</p></li>
 <li><p>Can you make the median 0? Where is <m>X</m> then?</p></li>
@@ -151,7 +154,7 @@ Cut the bobbin along the line joining its two sharp corners into two equal trape
 <exercise><statement><p>Two segments <m>UV</m> and <m>WZ</m> have midpoints <m>M</m> and <m>N</m>. Show that
 <md>\begin{aligned}|MN|^2={}\amp \tfrac14\left(|UW|^2+|UZ|^2+|VW|^2+|VZ|^2\right)\\\amp -\tfrac14\left(|UV|^2+|WZ|^2\right).\end{aligned}</md></p></statement>
 <hint><p>Apply the median formula three times: to <m>N</m> and <m>UV</m>, then to <m>U</m> and <m>WZ</m>, then to <m>V</m> and <m>WZ</m>.</p></hint>
-<solution><p>First, <m>|MN|^2=\frac12(|NU|^2+|NV|^2)-\frac14|UV|^2</m>. Next, <m>|NU|^2=\frac12(|UW|^2+|UZ|^2)-\frac14|WZ|^2</m>, and the same with <m>V</m>. Put these in. The two terms <m>-\frac14|WZ|^2</m> are averaged, which gives <m>-\frac14|WZ|^2</m>. The paper uses this for two connectors.</p></solution>
+<solution><p>First, <m>|MN|^2=\frac12(|NU|^2+|NV|^2)-\frac14|UV|^2</m>. Next, <m>|NU|^2=\frac12(|UW|^2+|UZ|^2)-\frac14|WZ|^2</m>, and the same with <m>V</m>. Put these in. The two terms <m>-\frac14|WZ|^2</m> are averaged, which gives <m>-\frac14|WZ|^2</m>. The paper uses this for two connectors, the bowties that join the decagons.</p></solution>
 </exercise>
 </exercisegroup>
 </exercises>

@@ -23,7 +23,7 @@
 <image source="figures/04_joint" width="78%"><shortdescription>Two decagons plugged into the two notches of a bowtie, with the distance tau plus 2 between their centers.</shortdescription></image>
 </figure>
 <p>The decagon's corner is <m>144\dg</m> and the bowtie's corner at the notch is <m>216\dg</m>. They add to <m>360\dg</m>, so the fit is perfect. Each decagon shares <alert>two</alert> sides with the bowtie (red). The bowtie's top and bottom sides stay free, and one of them faces the void.</p>
-<p><alert>Coordinates.</alert> Put <m>V_0</m> at <m>(0,0)</m> and <m>V_1</m> at <m>(1,0)</m>. Going from <m>V_1</m> in direction 3 (<m>108\dg</m>) reaches <m>V_2</m>. Since <m>\cos108\dg=-c</m> and <m>\sin108\dg=\sin72\dg=\tau s</m>,
+<p><alert>Coordinates.</alert> Put <m>V_0</m> at <m>(0,0)</m> and <m>V_1</m> at <m>(1,0)</m>. Going from <m>V_1</m> in direction 3 (<m>108\dg</m>) reaches <m>V_2</m>. Recall <m>s=\sin36\dg\approx0.588</m> and <m>c=\cos72\dg\approx0.309</m>. Since <m>\cos108\dg=-c</m> and <m>\sin108\dg=\sin72\dg=\tau s</m>,
 <md>V_2=(1-c,\ \tau s),\qquad V_5=(c,\ \tau s).</md>
 The waist is the distance between them: <m>1-2c=1-(\tau-1)=2-\tau\approx0.382</m>.</p>
 <p><alert>The center distance.</alert> Walk from one center to the next: out to the corner (<m>\tau</m>), across the waist (<m>2-\tau</m>), in to the other center (<m>\tau</m>).
@@ -120,6 +120,7 @@ In clock arithmetic, the new heading is the old one plus <m>3-g</m>:
 </ol></p>
 <p>For <m>n=14</m> the gaps should add to 32, and the void should have 46 sides. Add the gap row to check the first.</p>
 <p><alert>The second condition: closing up.</alert> The right total turn is not enough. The steps between centers must also add to zero, so <m>\z^{j_0}+\z^{j_1}+\cdots=0</m>. In the example, pair 0 with 5 (twice), 1 with 6 (three times), 3 with 8, and 4 with 9. Everything cancels. <m>\checkmark</m></p>
+<p>A code of digits says nothing to the eye. In Figure<nbsp/><xref ref="fig-app-ring" text="global"/> you type a gap code and see the ring that it describes. The figure also checks the two conditions for you: the total of the gaps, and whether the steps close up. Notice that a code can pass the first check and still fail the second.</p>
 <figure xml:id="fig-app-ring"><caption>Interactive: type a gap code and see its ring.</caption><interactive xml:id="fig-app-ring-app" iframe="interactive/ring.html" width="100%" aspect="620:560"><static><image source="figures/app-ring.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
 <paragraphs><title>Try this</title><p><ol><li><p>Try <c>121212</c> and <c>111113</c>. The first has the wrong total. The second has the right total but does not close.</p></li>
 <li><p>Find a gap code with 7 digits that closes. Its digits must add up to <m>3\cdot7-10=11</m>.</p></li>
@@ -209,7 +210,7 @@ To see this, move everything to the left. Since <m>-\z^6=\z</m> and <m>-\z^8=\z^
 <p><alert>Step 1. Locate decagon 7.</alert> Adding the seven steps of <m>H</m> gives the center of decagon 7 relative to decagon 0:
 <md>C_7=\left(\tfrac{7-4\tau}{2},\ (1+3\tau)s\right)\approx(0.264,\ 3.441).</md>
 So decagon 7 is almost straight above decagon 0, shifted right by <m>\delta\approx0.264</m>.</p>
-<p><alert>Step 2. Measure the passage.</alert> The top side <m>AB</m> of decagon 0 is at height <m>\rho</m>. The bottom side <m>CD</m> of decagon 7 is at height <m>(1+3\tau)s-\rho</m>. The space between them is
+<p><alert>Step 2. Measure the passage.</alert> The top side <m>AB</m> of decagon 0 is at height <m>\rho\approx1.539</m>, the distance from the center of a decagon to the middle of a side. The bottom side <m>CD</m> of decagon 7 is at height <m>(1+3\tau)s-\rho</m>. The space between them is
 <md>a=(1+3\tau)s-2\tau^2s=(\tau-1)s=\frac{s}{\tau}\approx0.363 .</md>
 That is less than 0.4 of a side length. A narrow slot!</p>
 <p><alert>Step 3. Mark the point <m>Q</m>.</alert> Let <m>Q</m> be straight above the middle of <m>AB</m>, at height <m>a</m>. The side <m>CD</m> is <m>AB</m> shifted right by 0.264. That is less than half a side, so <m>Q</m> is still on <m>CD</m>, and not at an end. Just above <m>Q</m> is the inside of decagon 7.</p>
@@ -217,6 +218,7 @@ That is less than 0.4 of a side length. A narrow slot!</p>
 <figure xml:id="fig-six"><caption>The six possible tiles on side <m>AB</m>. The hatched part overlaps decagon 7, and the red dot is <m>Q</m>.</caption>
 <image source="figures/08_six_placements" width="90%"><shortdescription>Three bowtie and three bobbin placements standing on side AB; in each the tile covers the point Q and overlaps decagon 7.</shortdescription></image>
 </figure>
+<p>The figure above shows the six tiles standing still, in the passage of the paper. In Figure<nbsp/><xref ref="fig-app-passage" text="global"/> you can move decagon 7 and see what the proof depends on. The red area is where a tile runs into decagon 7. As long as every tile has some red area, nothing fits on side <m>AB</m>. Notice how much higher the passage must become before the first tile fits.</p>
 <figure xml:id="fig-app-passage"><caption>Interactive: the six tiles in the passage. The red area lies in decagon 7.</caption><interactive xml:id="fig-app-passage-app" iframe="interactive/passage.html" width="100%" aspect="620:560"><static><image source="figures/app-passage.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
 <paragraphs><title>Try this</title><p><ol><li><p>Go through the six tiles. Which one overlaps decagon 7 the least?</p></li>
 <li><p>Make the passage higher until some tile fits. The height is about 0.951, which is <m>\sin72\dg</m>. Which tile fits first?</p></li>
@@ -402,6 +404,7 @@ Here <m>1^{k+1}</m> means the digit 1 repeated <m>k+1</m> times, not a power.</p
 <figure xml:id="fig-path"><caption>Following path 12 of the certificate. The red circle marks the side being examined.</caption>
 <image source="figures/15_path12" width="100%"><shortdescription>The ring 121243121243 shown three times: empty, with one bowtie placed, and with two bowties placed; the next side is circled each time.</shortdescription></image>
 </figure>
+<p>You can also do the whole proof yourself. In Figure<nbsp/><xref ref="fig-app-certificate" text="global"/> the ring of 12 is waiting, with one side marked. A side can take one of six tiles. The red buttons are tiles that hit something, and the green buttons are tiles that still fit. Choose a green one, and the figure takes you to the next side. Notice how soon you always get stuck.</p>
 <figure xml:id="fig-app-certificate"><caption>Interactive: go through the certificate yourself.</caption><interactive xml:id="fig-app-certificate-app" iframe="interactive/certificate.html" width="100%" aspect="620:620"><static><image source="figures/app-certificate.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
 <paragraphs><title>Try this</title><p>Follow every green button. When all six are blocked, go back and take the next one. When no green button is left at the root, you have proved that the ring cannot be filled. Point at a red button to see what that tile hits.</p></paragraphs>
 <p>Figure<nbsp/><xref ref="fig-path" text="global"/> follows path 12. Place a bowtie by option 1 on side 11. Then place a second bowtie by option 2 on side 38. Now side 40, in the red circle, is stuck: all six tiles overlap decagon 10. All nine positions are drawn in Figure<nbsp/><xref ref="fig-cert9" text="global"/>.</p>

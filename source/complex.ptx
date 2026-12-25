@@ -52,7 +52,7 @@
 <md>\begin{aligned}\amp (\cos\alpha+i\sin\alpha)(\cos\beta+i\sin\beta)\\\amp =(\cos\alpha\cos\beta-\sin\alpha\sin\beta)+i(\sin\alpha\cos\beta+\cos\alpha\sin\beta)\\\amp =\cos(\alpha+\beta)+i\sin(\alpha+\beta).\end{aligned}</md></p></proof>
 </theorem>
 <p>So multiplying by a unit arrow <m>e^{i\beta}</m> is a rotation by <m>\beta</m>. Multiplying by <m>i=e^{i\pi/2}</m> is a quarter turn, and two quarter turns give <m>i^2=-1</m>, a half turn. The mysterious rule <m>i^2=-1</m> is a statement about turning.</p>
-<figure xml:id="fig-cplane"><caption>Left: modulus, angle and conjugate. Middle: multiplying by <m>w</m> turns and stretches the blue triangle into the orange one. Right: powers of one number turn by the same angle each time.</caption><image source="figures/33_complex_plane" width="95%"><shortdescription>A complex number and its mirror image; two similar triangles; a spiral of thirteen points.</shortdescription></image></figure>
+<figure xml:id="fig-cplane"><caption>Left: modulus, angle and conjugate. Right: multiplying by <m>w</m> turns and stretches the blue triangle into the orange one.</caption><image source="figures/33_complex_plane" width="85%"><shortdescription>A complex number and its mirror image; two similar triangles.</shortdescription></image></figure>
 <p>Multiplication looks like a calculation with four products. The theorem says that it is simpler than that: lengths are multiplied, and angles are added. In Figure<nbsp/><xref ref="fig-app-multiply" text="global"/> you drag <m>z</m> and <m>w</m> and watch the product <m>zw</m>. Keep an eye on the angles. When <m>w</m> has length 1, multiplying by <m>w</m> is nothing but a turn, and this is how the paper turns its steps.</p>
 <figure xml:id="fig-app-multiply"><caption>Interactive: drag <m>z</m> and <m>w</m>. The dashed circle is the unit circle.</caption><interactive xml:id="fig-app-multiply-app" iframe="interactive/multiply.html" width="100%" aspect="620:520"><static><image source="figures/app-multiply.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
 <paragraphs><title>Try this</title><p><ol><li><p>Put <m>w</m> on the unit circle. Now <m>zw</m> is <m>z</m>, turned but not stretched.</p></li>
@@ -61,6 +61,8 @@
 </ol></p></paragraphs>
 <corollary xml:id="cor-demoivre"><title>De Moivre's formula</title><statement><p>For every whole number <m>k</m>, <m>(\cos\theta+i\sin\theta)^k=\cos k\theta+i\sin k\theta</m>.</p></statement>
 </corollary>
+<p>In words: each time you multiply by the same number, you turn by the same angle <m>\theta</m>. If the number has length 1, its powers stay on the unit circle. If it is a little longer, each step also stretches, and the powers form a spiral as in Figure<nbsp/><xref ref="fig-powers" text="global"/>.</p>
+<figure xml:id="fig-powers"><caption>The powers of a number <m>z</m> with length 1.12 and angle <m>36\dg</m>. The dashed circle has radius 1. After ten steps the direction is the same as at the start.</caption><image source="figures/50_powers" width="50%"><shortdescription>Twelve points labelled 1, z, z squared and so on, on a spiral that turns 36 degrees at each step.</shortdescription></image></figure>
 <example xml:id="ex-double"><title>Trigonometry for free</title><statement><p>Use the case <m>k=2</m> to find formulas for <m>\cos2\theta</m> and <m>\sin2\theta</m>.</p></statement>
 <solution><p><m>(\cos\theta+i\sin\theta)^2=(\cos^2\theta-\sin^2\theta)+i(2\sin\theta\cos\theta)</m>. Compare real and imaginary parts: <m>\cos2\theta=\cos^2\theta-\sin^2\theta</m> and <m>\sin2\theta=2\sin\theta\cos\theta</m>.</p></solution>
 </example>
@@ -116,6 +118,8 @@
 <definition xml:id="def-zeta"><title>Zeta and the digit code</title><statement><p>Throughout the book,
 <md>\z=e^{i\pi/5}=\cos36\dg+i\sin36\dg .</md>
 It is a primitive tenth root of unity. The arrow <m>\z^k</m> points at <m>36k\dg</m>. We often write only the digit <m>k</m> for the step <m>\z^k</m>, and a word of digits for a walk.</p></statement></definition>
+<p>By Theorem<nbsp/><xref ref="thm-rotation" text="global"/>, multiplying by <m>\z</m> turns an arrow by <m>36\dg</m> and does not change its length (Figure<nbsp/><xref ref="fig-turn" text="global"/>). So the digit goes up by 1 with every multiplication.</p>
+<figure xml:id="fig-turn"><caption>Multiplying <m>z</m> by <m>\z</m> turns it by <m>36\dg</m>.</caption><image source="figures/47_turn" width="50%"><shortdescription>An arrow z and the same arrow turned by 36 degrees.</shortdescription></image></figure>
 <figure xml:id="fig-directions"><caption>Left: the ten directions. Right: the outline of a bowtie as a walk of six steps.</caption><image source="figures/02_directions" width="88%"><shortdescription>Ten arrows from one point numbered 0 to 9 at multiples of 36 degrees; a bowtie outline drawn with arrows labelled 0, 3, 2, 5, 8, 7.</shortdescription></image></figure>
 <example xml:id="ex-bowtie-word"><title>The bowtie</title><statement><p>The word <m>0,3,2,5,8,7</m> means: walk one unit at <m>0\dg</m>, then at <m>108\dg</m>, <m>72\dg</m>, <m>180\dg</m>, <m>288\dg</m>, <m>252\dg</m>. Show that the walk closes.</p></statement>
 <solution><p>Digits that differ by 5 are opposite, because <m>\z^5=-1</m>. The pairs are 0 and 5, 3 and 8, 2 and 7. All steps cancel.</p></solution>

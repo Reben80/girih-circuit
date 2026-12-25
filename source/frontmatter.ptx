@@ -4,8 +4,8 @@
 <p><alert>The answer:</alert> a ring of tiles can leave a hole with exactly the right area for whole tiles, and the hole can still be impossible to tile.</p>
 <p>Imagine regular ten-sided tiles (<term>decagons</term>) placed in a closed ring. Between each pair of neighbors sits a <term>bowtie</term> that locks them together. The ring surrounds an empty region, called the <term>void</term>. We are allowed to fill the void with two shapes only, the <term>bowtie</term> and the <term>bobbin</term>, as many of each as we like. No gaps, no overlaps, no cutting.</p>
 <p><alert>The question:</alert> can every such ring be filled?</p>
-<figure xml:id="fig-ring14"><caption>Left: a ring of 14 decagons and its void (green). Right: the narrow passage between decagons 0 and 7, enlarged.</caption>
-<image source="figures/07_ring14" width="100%"><shortdescription>A closed ring of 14 numbered decagons joined by bowties around an empty region, and a close-up of the narrow slot between side AB of decagon 0 and side CD of decagon 7, with the point Q on CD.</shortdescription></image>
+<figure xml:id="fig-ring14"><caption>Left: a ring of 14 decagons and its void (green). Right: the narrow passage between decagons 0 and 7, enlarged. <m>AB</m> is the top side of decagon 0.</caption>
+<image source="figures/07_ring14" width="100%"><shortdescription>A closed ring of 14 numbered decagons joined by bowties around an empty region, and a close-up of the narrow slot between side AB of decagon 0 and the side of decagon 7 above it.</shortdescription></image>
 </figure>
 <p>The paper proves three things.</p>
 <p><ol><li><p><alert>No, not every ring.</alert> The ring of 14 decagons in Figure<nbsp/><xref ref="fig-ring14" text="global"/> cannot be filled. Its void has exactly the area of 12 bowties and 17 bobbins, so area alone does not reveal the problem. The problem is the narrow passage between decagons 0 and 7. Every tile placed on side <m>AB</m> pokes into decagon 7.</p>

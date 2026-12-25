@@ -21,7 +21,7 @@
 <solution><p>The last digit is the remainder modulo 10. Now <m>7^2=49\equiv-1</m>, so <m>7^4\equiv1</m>. Since <m>2026=4\cdot506+2</m>, we get <m>7^{2026}\equiv7^2\equiv9</m>. The last digit is 9.</p></solution>
 </example>
 <warning xml:id="note-exponents-do-not-wrap"><title>Exponents do not wrap around</title><p>Modulo 10 you may replace a number by its remainder in sums and products, but not in an exponent. <m>11\equiv1</m>, but <m>2^{11}=2048\equiv8</m> and <m>2^1=2</m>. The exponents of 2 have their own clock. After the first step its last digits repeat every 4 steps: 2, 4, 8, 6.</p></warning>
-<figure xml:id="fig-clock"><caption>The clock <m>\mathbb Z_{10}</m>. One step is a turn of <m>36\dg</m>.</caption><image source="figures/36_clock" width="95%"><shortdescription>A clock with ten hours showing 7 plus 5 equals 2, the opposite pair 0 and 5, and the pentagon 0, 2, 4, 6, 8.</shortdescription></image></figure>
+<figure xml:id="fig-clock"><caption>The clock <m>\mathbb Z_{10}</m>. Start at 7 and go 5 steps on: you arrive at 2.</caption><image source="figures/36_clock" width="42%"><shortdescription>A clock with ten hours showing that 7 plus 5 equals 2.</shortdescription></image></figure>
 <p>In this book the clock with ten hours holds the direction digits. One step is a turn of <m>36\dg</m>, positive for left and negative for right. The direction in which a walker goes is called the heading. A walker with heading 9 who turns left by 2 has heading <m>9+2\equiv1</m>.</p>
 <historical><title>Check digits</title><p>Every book number (ISBN-13) ends with a check digit. Multiply the 13 digits by <m>1,3,1,3,\dots,1</m> and add. The total must be <m>\equiv0\pmod{10}</m>. A single wrong digit always breaks this rule, because both 1 and 3 have inverses modulo 10. You will see what that means in the next chapter.</p></historical>
 <insight xml:id="note-secrets-kept-by-remainders"><title>Secrets kept by remainders</title><p>RSA, a method that protects messages on the internet, works by raising numbers to powers modulo a very large <m>n</m>. Ron Rivest, Adi Shamir and Leonard Adleman published it in 1977. Clifford Cocks had found the same method in 1973 at a British intelligence agency. This was kept secret until 1997.</p></insight>
@@ -79,7 +79,8 @@
 <li><p>2 has order 5. It generates <m>\{0,2,4,6,8\}</m>, the directions of a regular pentagon.</p></li>
 <li><p>1, 3, 7 and 9 have order 10. Each generates the whole group, so <m>\mathbb Z_{10}</m> is cyclic.</p></li>
 </ul></p>
-<p>The two small subgroups are the two ways of canceling from Theorem<nbsp/><xref ref="thm-vanish" text="global"/>: opposite pairs and pentagons.</p></example>
+<p>The two small subgroups are the two ways of canceling from Theorem<nbsp/><xref ref="thm-vanish" text="global"/>: opposite pairs and pentagons (Figure<nbsp/><xref ref="fig-subgroups" text="global"/>).</p></example>
+<figure xml:id="fig-subgroups"><caption>The two small subgroups of <m>\mathbb Z_{10}</m>.</caption><image source="figures/49_subgroups" width="80%"><shortdescription>A clock with ten hours, once with the opposite pair 0 and 5, and once with the pentagon 0, 2, 4, 6, 8.</shortdescription></image></figure>
 <proposition xml:id="prop-order"><title>Orders on a clock</title><statement><p>In <m>(\mathbb Z_n,+)</m> the order of <m>a</m> is <m>n/\gcd(a,n)</m>.</p></statement>
 <proof><p><m>ka\equiv0</m> means that <m>n</m> divides <m>ka</m>. Let <m>g=\gcd(a,n)</m>. Then <m>n</m> divides <m>ka</m> exactly when <m>n/g</m> divides <m>k\cdot(a/g)</m>. Since <m>n/g</m> and <m>a/g</m> have no common factor, this means that <m>n/g</m> divides <m>k</m>. The smallest such <m>k</m> is <m>n/g</m>.</p></proof>
 </proposition>

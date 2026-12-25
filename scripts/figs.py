@@ -100,15 +100,21 @@ def f_five():
         sol,_=fill(void(R),vlist(R));draw(ax,R,tiles=sol);ax.set_title(f'{t}, gap code {g}',fontsize=12);print(g,sum(x[0]=='T' for x in sol),sum(x[0]=='B' for x in sol))
     save(f,'06_filled')
 def f_ring14():
-    f,a=plt.subplots(1,2,figsize=(14,6),gridspec_kw=dict(width_ratios=[1.5,1]));ax=a[0];draw(ax,Rm,fs=11,hl=(0,7));ax.set_title('Ring of 14 decagons, gap code 43212134321213',fontsize=13)
-    ax=a[1];poly(ax,vpts(void(Rm)),VOID,ec='none')
+    f,a=plt.subplots(1,2,figsize=(14,6),gridspec_kw=dict(width_ratios=[1.5,1]));ax=a[0];draw(ax,Rm,fs=11,hl=(0,7));ax.set_title('A ring of 14 decagons',fontsize=13)
+    passage(a[1],False);save(f,'07_ring14')
+def f_passage(): f,ax=plt.subplots(figsize=(7,5));passage(ax,True);save(f,'52_passage')
+def passage(ax,detail):
+    poly(ax,vpts(void(Rm)),VOID,ec='none')
     for i in(0,7): poly(ax,Rm['D'][i],'#ffd9d9')
     A=-.5+1j*rho;B=.5+1j*rho;dl=(7-4*T)/2+1j*s/T
-    ax.plot([A.real,B.real],[A.imag]*2,color=INK,lw=4);ax.plot([(A+dl).real,(B+dl).real],[(A+dl).imag]*2,color=INK,lw=4)
-    Q=1j*(rho+s/T);ax.plot([0,0],[rho,Q.imag],'--',color=RED);ax.plot(0,Q.imag,'o',color=RED,ms=8)
-    for z,t in((A-.07j,'A'),(B-.07j,'B'),(A+dl+.07j,'C'),(B+dl+.07j,'D')): txt(ax,z,t,fontsize=14)
-    txt(ax,Q+.08j,'Q',color=RED,fontsize=14);txt(ax,.24+1j*(rho+.18),'a ≈ 0.363',color=RED,fontsize=11);txt(ax,1j*(rho-.2),'decagon 0');txt(ax,.26+1j*(rho+.6),'decagon 7')
-    ax.set_xlim(-1,1.3);ax.set_ylim(rho-.35,rho+.8);ax.set_aspect('equal');ax.set_xticks([]);ax.set_yticks([]);ax.set_title('The narrow passage, enlarged',fontsize=13);save(f,'07_ring14')
+    ax.plot([A.real,B.real],[A.imag]*2,color=INK,lw=4)
+    if detail: ax.plot([(A+dl).real,(B+dl).real],[(A+dl).imag]*2,color=INK,lw=4)
+    Q=1j*(rho+s/T)
+    if detail: ax.plot([0,0],[rho,Q.imag],'--',color=RED);ax.plot(0,Q.imag,'o',color=RED,ms=8)
+    for z,t in((A-.07j,'A'),(B-.07j,'B'),(A+dl+.07j,'C'),(B+dl+.07j,'D'))[:4 if detail else 2]: txt(ax,z,t,fontsize=14)
+    if detail: txt(ax,Q+.08j,'Q',color=RED,fontsize=14);txt(ax,.24+1j*(rho+.18),'a ≈ 0.363',color=RED,fontsize=11)
+    txt(ax,1j*(rho-.2),'decagon 0');txt(ax,.26+1j*(rho+.6),'decagon 7')
+    ax.set_xlim(-1,1.3);ax.set_ylim(rho-.35,rho+.8);ax.set_aspect('equal');ax.set_xticks([]);ax.set_yticks([]);ax.set_title('The narrow passage, enlarged',fontsize=13)
 def f_six():
     f,a=plt.subplots(2,3,figsize=(13,7.6));A=-.5+1j*rho
     for r in range(2):
@@ -181,10 +187,11 @@ def f_tree():
         ax.text(x,y,('Root' if not k else 'Path '+k)+f'\nside {ed[k]}'+('\nall 6 blocked' if k in dead else ''),ha='center',va='center',fontsize=11,zorder=3,bbox=dict(boxstyle='round,pad=.45',fc='#ffe1e1' if k in dead else DEC,ec=RED if k in dead else '#2c6fa8',lw=1.4))
     ax.set_xlim(-.5,10.7);ax.set_ylim(.6,3.35);ax.axis('off');save(f,'14_tree')
 def f_vec():
-    f,a=plt.subplots(1,2,figsize=(12,4.6));ax=a[0];u=2+.6j;v=.7+1.5j
-    arrow(ax,0j,u);arrow(ax,u,u+v,c='#2c6fa8');arrow(ax,0j,u+v,c=RED);txt(ax,u/2-.2j,'u',fontsize=15);txt(ax,u+v/2+.2,'v',fontsize=15);txt(ax,(u+v)/2-.35+.05j,'u + v',fontsize=14,color=RED);fin(ax,-.3,3.4,-.4,2.4);ax.set_title('Add steps head to tail',fontsize=13)
-    ax=a[1];z=1.7*cmath.exp(1j*.35);w=z*Z[1]
-    arrow(ax,0j,z);arrow(ax,0j,w,c=RED);ax.add_patch(Arc((0,0),1.6,1.6,theta1=math.degrees(.35),theta2=math.degrees(.35)+36,color=RED));txt(ax,z*1.1,'z',fontsize=15);txt(ax,w*1.12,'ζz',fontsize=15,color=RED);txt(ax,1.02*cmath.exp(1j*(.35+math.pi/10)),'36°',color=RED);ax.axhline(0,color='#c5d0d8',lw=.8,zorder=0);ax.axvline(0,color='#c5d0d8',lw=.8,zorder=0);fin(ax,-.4,2.2,-.3,2.0);ax.set_title('Multiplying by ζ turns an arrow by 36°',fontsize=13);save(f,'16_vectors')
+    f,ax=plt.subplots(figsize=(6,4.6));u=2+.6j;v=.7+1.5j
+    arrow(ax,0j,u);arrow(ax,u,u+v,c='#2c6fa8');arrow(ax,0j,u+v,c=RED);txt(ax,u/2-.2j,'u',fontsize=15);txt(ax,u+v/2+.2,'v',fontsize=15);txt(ax,(u+v)/2-.35+.05j,'u + v',fontsize=14,color=RED);fin(ax,-.3,3.4,-.4,2.4);ax.set_title('Add steps head to tail',fontsize=13);save(f,'16_vectors')
+def f_turn():
+    f,ax=plt.subplots(figsize=(6,4.6));z=1.7*cmath.exp(1j*.35);w=z*Z[1]
+    arrow(ax,0j,z);arrow(ax,0j,w,c=RED);ax.add_patch(Arc((0,0),1.6,1.6,theta1=math.degrees(.35),theta2=math.degrees(.35)+36,color=RED));txt(ax,z*1.1,'z',fontsize=15);txt(ax,w*1.12,'ζz',fontsize=15,color=RED);txt(ax,1.02*cmath.exp(1j*(.35+math.pi/10)),'36°',color=RED);ax.axhline(0,color='#c5d0d8',lw=.8,zorder=0);ax.axvline(0,color='#c5d0d8',lw=.8,zorder=0);fin(ax,-.4,2.2,-.3,2.0);ax.set_title('Multiplying by ζ turns an arrow by 36°',fontsize=13);save(f,'47_turn')
 # ---- figures for the harder sections ----
 SMALL=['11111', '112112', '1122113', '11141114', '11222114', '11231123', '12131213', '12221222', '111412115', '111421124', '112222115', '112231124', '112321133', '113131214', '113221223', '122221313']
 UNF13=['1113431212415', '1113521221415', '1131243121244', '1131252122144', '1131341221253', '1131342121343', '1132125212135', '1132143121253', '1132152122153', '1212522131243', '1221252131225']
@@ -337,10 +344,11 @@ def f_turning():
         ax.add_patch(Arc((v.real,v.imag),1,1,theta1=t0,theta2=t0+t,color=RED,lw=2));txt(ax,v+.78*cmath.exp(1j*math.radians(t0+t/2)),f'{t:.0f}°',color=RED,fontsize=11)
     fin(ax,-1.4,5,-.7,3.8);ax.set_title('Walking once around: the red turns add to 360°',fontsize=13);save(f,'27_turning')
 def f_convex():
-    f,a=plt.subplots(1,3,figsize=(14,4.4));ax=a[0];p=walk(BB);poly(ax,p,BOB);u,v=.1+.3j+0j,.9+1.6j;c=cen(p);u,v=c-.9+.1j,c+.5+.45j;seg(ax,u,v,color=INK,lw=2);dot(ax,u);dot(ax,v);fin(ax,-1.1,2.1,-.2,1.6);ax.set_title('Convex: every segment stays inside',fontsize=12)
-    ax=a[1];p=walk(BT);poly(ax,p,BOW);u,v=.12+.1j,.12+1.8j;seg(ax,u,v,color=RED,lw=2);dot(ax,u);dot(ax,v);fin(ax,-1,2,-.15,2.05);ax.set_title('Not convex: this segment leaves',fontsize=12)
-    ax=a[2];q=[T*z*.62-1.15 for z in Z];poly(ax,q,DEC);r=[z*.8+cmath.rect(1.4,0) -.75-.2j for z in walk(BB,1)];
-    e=max(z.real for z in q);r=[z*1 for z in walk(BB,2)];sh=e+.12-min(z.real for z in r);r=[z+sh-.6j for z in r];poly(ax,r,BOB);xx=e+.06;ax.plot([xx,xx],[-1.2,1.6],color=RED,lw=2,ls='--');fin(ax,-2.4,2.3,-1.25,1.65);ax.set_title('A separating line: no overlap',fontsize=12);save(f,'28_convex')
+    f,a=plt.subplots(1,2,figsize=(9.6,4.4));ax=a[0];p=walk(BB);poly(ax,p,BOB);u,v=.1+.3j+0j,.9+1.6j;c=cen(p);u,v=c-.9+.1j,c+.5+.45j;seg(ax,u,v,color=INK,lw=2);dot(ax,u);dot(ax,v);fin(ax,-1.1,2.1,-.2,1.6);ax.set_title('Convex: every segment stays inside',fontsize=12)
+    ax=a[1];p=walk(BT);poly(ax,p,BOW);u,v=.12+.1j,.12+1.8j;seg(ax,u,v,color=RED,lw=2);dot(ax,u);dot(ax,v);fin(ax,-1,2,-.15,2.05);ax.set_title('Not convex: this segment leaves',fontsize=12);save(f,'28_convex')
+def f_separate():
+    f,ax=plt.subplots(figsize=(6,4));q=[T*z*cmath.rect(1,math.pi/10)-1.15 for z in Z];poly(ax,q,DEC);r=[z*.8+cmath.rect(1.4,0) -.75-.2j for z in walk(BB,1)];
+    e=max(z.real for z in q);seg(ax,e-1j/2,e+1j/2,color=INK,lw=3.5);r=[z*1 for z in walk(BB,2)];sh=e+.3-min(z.real for z in r);r=[z+sh-.6j for z in r];poly(ax,r,BOB);ax.plot([e,e],[-1.9,1.9],color=RED,lw=2,ls='--');fin(ax,-2.9,3.1,-1.95,1.95);ax.set_title('A separating line: no overlap',fontsize=12);save(f,'51_separate')
 def f_regular():
     f,a=plt.subplots(1,3,figsize=(14,4.7));cols=(DEC,BOW,BOB)
     for ax,n in zip(a,(3,4,6)):
@@ -390,22 +398,30 @@ def f_pent():
         q=reg(5,abs(q[0])/T**2,-cmath.phase(q[0]) if 0 else cmath.phase(q[0])+math.pi)
     fin(ax,-1.2,1.2,-1.1,1.15);ax.set_title('The diagonals make a smaller pentagon, forever',fontsize=13);save(f,'31_pentagon')
 def f_cross():
-    f,a=plt.subplots(1,3,figsize=(15,4.6));u,v=3+.6j,1.1+2j;ax=a[0];pr=(v*u.conjugate()).real/abs(u)**2*u
+    f,a=plt.subplots(1,2,figsize=(11,4.6));u,v=3+.6j,1.1+2j;ax=a[0];pr=(v*u.conjugate()).real/abs(u)**2*u
     arrow(ax,0j,u);arrow(ax,0j,v,c=BLUE);seg(ax,v,pr,color=MUT,ls='--');seg(ax,0j,pr,color=RED,lw=4,alpha=.7);txt(ax,u+.18,'u',fontsize=15);txt(ax,v+.18j,'v',fontsize=15);txt(ax,.45+.38j,'θ',fontsize=13);txt(ax,pr/2-.27j,'|v| cos θ',color=RED,fontsize=12);fin(ax,-.4,3.6,-.6,2.6);ax.set_title('Dot product: u · v = |u||v| cos θ',fontsize=13)
-    ax=a[1];poly(ax,[0j,u,u+v,v],'#fdebcb',ec=MUT,lw=1);arrow(ax,0j,u);arrow(ax,0j,v,c=BLUE);txt(ax,(u+v)/2,'area = u × v',fontsize=13);txt(ax,u+.18,'u',fontsize=15);txt(ax,v+.18j,'v',fontsize=15);fin(ax,-.4,4.4,-.4,3);ax.set_title('Cross product: signed area',fontsize=13)
-    ax=a[2];p=[1+.6j,3.6+.9j,3+2.6j,1.4+2.3j]
-    poly(ax,p,DEC,lw=1.6)
-    for i,z in enumerate(p): seg(ax,0j,z,color=MUT,ls='--',lw=1.1)
-    poly(ax,[0j,p[0],p[1]],'#f3b0b0',ec='none',alpha=.55);dot(ax,0j);txt(ax,-.12-.15j,'O',fontsize=13);txt(ax,2.0+.33j,'−',color=RED,fontsize=20);txt(ax,2.4+1.6j,'+',color=BLUE,fontsize=20);fin(ax,-.4,4,-.4,2.9);ax.set_title('Shoelace: triangles from O, with signs',fontsize=13);save(f,'32_dot_cross')
+    ax=a[1];poly(ax,[0j,u,u+v,v],'#fdebcb',ec=MUT,lw=1);arrow(ax,0j,u);arrow(ax,0j,v,c=BLUE);txt(ax,(u+v)/2,'area = u × v',fontsize=13);txt(ax,u+.18,'u',fontsize=15);txt(ax,v+.18j,'v',fontsize=15);fin(ax,-.4,4.4,-.4,3);ax.set_title('Cross product: signed area',fontsize=13);save(f,'32_dot_cross')
+def f_shoelace():
+    f,a=plt.subplots(1,3,figsize=(15,4.6));p=[2+1j,5+2j,4+4j,1+3j]
+    def tri(ax,i,c,e,t,z): poly(ax,[0j,p[i],p[(i+1)%4]],c,ec=e,lw=1.6,alpha=.8);txt(ax,z,t,color=e,fontsize=14,weight='bold')
+    tri(a[0],1,'#d3efda',GRN,'+6',3.1+2.35j);tri(a[0],2,'#d3efda',GRN,'+4',1.75+2.5j);a[0].set_title('Add: 6 + 4 = 10',fontsize=14)
+    tri(a[1],0,'#f8d0d0',RED,'−0.5',4.15+1.0j);tri(a[1],3,'#f8d0d0',RED,'−2.5',1.0+1.45j);a[1].set_title('Take away: 0.5 + 2.5 = 3',fontsize=14)
+    poly(a[2],p,DEC,ec='none');txt(a[2],3+2.5j,'7',fontsize=20,weight='bold');a[2].set_title('Left over: 10 − 3 = 7',fontsize=14)
+    for ax in a:
+        poly(ax,p,'none',lw=2.2);dot(ax,0j);txt(ax,-.2-.25j,'O',fontsize=13)
+        for z,t,o in zip(p,('(2, 1)','(5, 2)','(4, 4)','(1, 3)'),(.4-.5j,.2-.35j,.1+.3j,-.35+.3j)): dot(ax,z,ms=5);txt(ax,z+o,t,fontsize=11,color=MUT)
+        fin(ax,-.6,5.7,-.6,4.6)
+    save(f,'48_shoelace')
 def f_cplane():
-    f,a=plt.subplots(1,3,figsize=(15.5,5));z=2+1.5j;ax=a[0];axes(ax);arrow(ax,0j,z);seg(ax,2+0j,z,color=MUT,ls='--');seg(ax,1.5j,z,color=MUT,ls='--');dot(ax,z);dot(ax,z.conjugate(),RED);arrow(ax,0j,z.conjugate(),c=RED);txt(ax,z+.45+.12j,'z = x + iy',fontsize=13);txt(ax,z.conjugate()+.45-.15j,'z̄ = x − iy',fontsize=13,color=RED);txt(ax,.8+.95j,'|z|',fontsize=13);txt(ax,2.15-.2j,'x',fontsize=13);txt(ax,-.2+1.5j,'iy',fontsize=13);ax.add_patch(Arc((0,0),1.2,1.2,theta1=0,theta2=math.degrees(cmath.phase(z)),color=BLUE,lw=2));txt(ax,.85+.25j,'θ',color=BLUE,fontsize=14);fin(ax,-.7,3.4,-2,2.1);ax.set_title('Modulus, angle and conjugate',fontsize=13)
+    f,a=plt.subplots(1,2,figsize=(11,5));z=2+1.5j;ax=a[0];axes(ax);arrow(ax,0j,z);seg(ax,2+0j,z,color=MUT,ls='--');seg(ax,1.5j,z,color=MUT,ls='--');dot(ax,z);dot(ax,z.conjugate(),RED);arrow(ax,0j,z.conjugate(),c=RED);txt(ax,z+.45+.12j,'z = x + iy',fontsize=13);txt(ax,z.conjugate()+.45-.15j,'z̄ = x − iy',fontsize=13,color=RED);txt(ax,.8+.95j,'|z|',fontsize=13);txt(ax,2.15-.2j,'x',fontsize=13);txt(ax,-.2+1.5j,'iy',fontsize=13);ax.add_patch(Arc((0,0),1.2,1.2,theta1=0,theta2=math.degrees(cmath.phase(z)),color=BLUE,lw=2));txt(ax,.85+.25j,'θ',color=BLUE,fontsize=14);fin(ax,-.7,3.4,-2,2.1);ax.set_title('Modulus, angle and conjugate',fontsize=13)
     ax=a[1];axes(ax);z=1.5*cmath.exp(1j*.45);w=1.3*cmath.exp(1j*.95);poly(ax,[0j,1+0j,z],'#cfe4f7',ec=BLUE,alpha=.7);poly(ax,[0j,w,z*w],'#f9cf8f',ec=RED,alpha=.7)
     for q,t in((1+0j,'1'),(z,'z'),(w,'w'),(z*w,'zw')): dot(ax,q);txt(ax,q+.17*q/abs(q)+(.05-.1j if t=='1' else 0),t,fontsize=15)
-    fin(ax,-.7,2,-.35,2.2);ax.set_title('Multiplying by w: turn and stretch',fontsize=13)
-    ax=a[2];axes(ax);r=1.12*cmath.exp(1j*math.pi/5);ax.add_patch(Circle((0,0),1,fc='none',ec=PALE,ls='--'));ps=[r**k for k in range(12)]
+    fin(ax,-.7,2,-.35,2.2);ax.set_title('Multiplying by w: turn and stretch',fontsize=13);save(f,'33_complex_plane')
+def f_powers():
+    f,ax=plt.subplots(figsize=(6.4,6));axes(ax);r=1.12*cmath.exp(1j*math.pi/5);ax.add_patch(Circle((0,0),1,fc='none',ec=PALE,ls='--'));ps=[r**k for k in range(12)]
     for x,y in zip(ps,ps[1:]): seg(ax,x,y,color=BLUE,lw=1.5)
     for k,q in enumerate(ps): dot(ax,q,RED if k%10==0 else INK,6);txt(ax,q*(1+.2/abs(q)),'1' if k==0 else 'z' if k==1 else f'z{str(k).translate(str.maketrans("0123456789","⁰¹²³⁴⁵⁶⁷⁸⁹"))}',fontsize=11)
-    fin(ax,-2.9,3.6,-2.9,3.1);ax.set_title('Powers of z when |z| = 1.12: a spiral',fontsize=13);save(f,'33_complex_plane')
+    fin(ax,-2.9,3.6,-2.9,3.1);ax.set_title('Powers of z, for |z| = 1.12 and angle 36°',fontsize=13);save(f,'50_powers')
 def f_roots():
     f,a=plt.subplots(1,4,figsize=(16,4.4))
     for ax,n in zip(a,(3,4,5,10)):
@@ -430,12 +446,12 @@ def dial(ax,n,hl={},r=1,lab=True):
     for k,z in enumerate(reg(n)): ax.add_patch(Circle((z.real,z.imag),.13,fc=hl.get(k,DEC),ec=INK,lw=1.2,zorder=4));txt(ax,z,str(k),fontsize=12,zorder=5)
     fin(ax,-1.45,1.45,-1.3,1.3)
 def f_clock():
-    f,a=plt.subplots(1,3,figsize=(14.5,4.8));z=reg(10)
-    ax=a[0];dial(ax,10,{7:BOW,2:BOB})
+    f,ax=plt.subplots(figsize=(5,4.8));dial(ax,10,{7:BOW,2:BOB})
     for k in range(7,12): x=1.28*cmath.exp(1j*math.pi*k/5);y=1.28*cmath.exp(1j*math.pi*(k+1)/5);arrow(ax,x,y,c=RED,lw=1.6,ms=11)
-    ax.set_title('7 + 5 ≡ 2 (mod 10)',fontsize=14)
-    ax=a[1];dial(ax,10,{0:BOW,5:BOW});seg(ax,z[0],z[5],color=RED,lw=2.5);ax.set_title('Subgroup {0, 5}: opposite directions',fontsize=13)
-    ax=a[2];e=[z[2*k] for k in range(5)];poly(ax,e,'#d9efec',ec=GRN,lw=2.2);dial(ax,10,{k:BOB for k in(0,2,4,6,8)});ax.patches[0].set_zorder(1);ax.patches[1].set_zorder(0);ax.set_title('Subgroup {0, 2, 4, 6, 8}: a pentagon',fontsize=13);save(f,'36_clock')
+    ax.set_title('7 + 5 ≡ 2 (mod 10)',fontsize=14);save(f,'36_clock')
+def f_subgroups():
+    f,a=plt.subplots(1,2,figsize=(10,4.8));z=reg(10);ax=a[0];dial(ax,10,{0:BOW,5:BOW});seg(ax,z[0],z[5],color=RED,lw=2.5);ax.set_title('Subgroup {0, 5}: opposite directions',fontsize=13)
+    ax=a[1];e=[z[2*k] for k in range(5)];poly(ax,e,'#d9efec',ec=GRN,lw=2.2);dial(ax,10,{k:BOB for k in(0,2,4,6,8)});ax.patches[0].set_zorder(1);ax.patches[1].set_zorder(0);ax.set_title('Subgroup {0, 2, 4, 6, 8}: a pentagon',fontsize=13);save(f,'49_subgroups')
 def f_cayley():
     f,a=plt.subplots(1,2,figsize=(12.5,5.8));cm=plt.get_cmap('twilight_shifted')
     for ax,op,t in zip(a,(lambda x,y:(x+y)%10,lambda x,y:x*y%10),('Addition mod 10: a group','Multiplication mod 10: not a group')):

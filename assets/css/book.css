@@ -18,7 +18,8 @@
   border: 1px solid #c9d3dc;
   border-radius: 6px;
 }
-.ptx-content iframe#fig-app-steps-app {
+.ptx-content iframe#fig-app-steps-app,
+.ptx-content iframe#fig-app-triangle-app {
   min-height: 590px;
 }
 .ptx-content iframe#fig-app-tester-app {

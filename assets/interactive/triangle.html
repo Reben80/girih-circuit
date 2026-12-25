@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The golden triangle in six steps</title>
+<link rel="stylesheet" href="style.css">
+<script src="girih.js"></script>
+<style>#note { min-height:5.8em; } @media (max-width:480px) { #note { min-height:8.6em; } }</style>
+</head>
+<body>
+<svg id="s" role="img" aria-label="Golden triangle ABC with base AB of length 1, built up in six steps"></svg>
+<p class="msg" id="note" aria-live="polite"></p>
+<div class="row">
+  <button type="button" id="back">Back</button>
+  <button type="button" id="next">Next</button>
+  <span class="out" id="count"></span>
+</div>
+<script>
+const st = new Stage($('s'), -0.6, 1.6, -0.17, 1.7);
+const A = [0, 0], B = [1, 0], C = add(A, dir(2), TAU), D = dir(1);
+const STEPS = [
+  '<b>We choose the base.</b> The red side AB is our unit of length, so AB = 1. This is the only length we choose.',
+  '<b>Cut the angle at A in half.</b> The line AD cuts the 72° at A into two angles of 36°.',
+  '<b>Why is AD = 1?</b> Look at the bottom triangle ABD. It has 36° at A and 72° at B, so 180° − 36° − 72° = 72° is left for D. The angles at B and D are equal, so the sides opposite them are equal: AD = AB = 1.',
+  '<b>Why is CD = 1?</b> Look at the top triangle ADC. It has 36° at A and 36° at C. The sides opposite these equal angles are equal: CD = AD = 1. Now all three red sides are as long as the base.',
+  '<b>Name the long side x.</b> Both long sides of the big triangle are equal, so AC = BC = x. The red part CD of BC is 1, so the blue part BD is x − 1.',
+  '<b>Compare the big and the bottom triangle.</b> They have the same angles, so long side ÷ short side is the same in both: x ÷ 1 = 1 ÷ (x − 1). This gives x² = x + 1, so x = τ ≈ 1.618.'
+];
+const last = STEPS.length;
+let step = Math.min(last, Math.max(1, Number(query.get('step')) || 1));
+/* The angle at p between the directions of q and r; equal angles that are used in a step are green. */
+function angle(p, q, r, label, equal, size = 0.15) {
+  const at = z => Math.atan2(z[1] - p[1], z[0] - p[0]), a = at(q), b = at(r);
+  const arc = [...Array(13).keys()].map(k => a + (b - a) * k / 12).map(t => add(p, [Math.cos(t), Math.sin(t)], size));
+  const color = equal ? 'var(--green)' : 'var(--mut)', m = (a + b) / 2;
+  if (equal) st.poly([p, ...arc], '#bfe3c9', 'none');
+  st.el('polyline', { points: arc.map(z => `${z[0]},${-z[1]}`).join(' '), fill: 'none', stroke: color, 'stroke-width': (equal ? 0.7 : 0.3) * st.unit });
+  st.text(add(p, [Math.cos(m), Math.sin(m)], size + (label === '72°' ? 0.09 : 0.12)), label, 3.2, color, equal ? { 'font-weight': 700 } : {});
+}
+function draw() {
+  st.clear();
+  const red = (p, q) => st.line(p, q, 'var(--red)', 1.2), one = p => st.text(p, '1', 4.6, 'var(--red)', { 'font-weight': 700 });
+  st.poly([A, B, C], '#f3f8fc', 'var(--ink)', 0.5);
+  if (step === 3 || step === 6) st.poly([A, B, D], '#d9efec', 'var(--ink)', 0.5);
+  if (step === 4) st.poly([A, D, C], '#fdebcb', 'var(--ink)', 0.5);
+  if (step === 1) angle(A, B, C, '72°');
+  else { angle(A, B, D, '36°', false, 0.2); angle(A, D, C, '36°', step === 4, 0.2); }
+  angle(B, C, A, '72°', step === 3); angle(C, A, B, '36°', step === 4, 0.2);
+  if (step > 2) angle(D, A, B, '72°', step === 3);
+  if (step === 2) st.line(A, D, 'var(--ink)', 0.6);
+  red(A, B); one([0.5, -0.09]);
+  if (step > 2) { red(A, D); one(add(add(A, D, 0.62), [-0.05, 0.08])); }
+  if (step > 3) { red(C, D); one(add(add(C, D).map(v => v / 2), [0.09, 0.03])); }
+  if (step > 4) { st.line(B, D, 'var(--blue)', 1.2); st.text(add(add(B, D).map(v => v / 2), [0.17, 0.02]), 'x − 1', 4.6, 'var(--blue)', { 'font-weight': 700 }); st.text(add(C.map(v => v / 2), [-0.09, 0.03]), 'x', 4.6, 'var(--ink)', { 'font-weight': 700 }); }
+  st.text([-0.08, -0.03], 'A', 4.6); st.text([1.08, -0.03], 'B', 4.6); st.text(add(C, [0, 0.08]), 'C', 4.6);
+  if (step > 1) st.text(add(D, [0.09, 0.03]), 'D', 4.6);
+  $('note').innerHTML = STEPS[step - 1]; $('count').textContent = `Step ${step} of ${last}`;
+  $('back').disabled = step === 1; $('next').disabled = step === last;
+}
+const go = d => { step = Math.min(last, Math.max(1, step + d)); draw(); };
+$('back').addEventListener('click', () => go(-1)); $('next').addEventListener('click', () => go(1));
+draw();
+</script>
+</body>
+</html>

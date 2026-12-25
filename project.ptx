@@ -2,7 +2,7 @@
 <project ptx-version="2">
   <targets>
     <target name="web" format="html" publication="web.ptx">
-      <stringparams html.css.extra="external/css/book.css?v=5" html.js.extra="external/reminders/reminders.js?v=1"/>
+      <stringparams html.css.extra="external/css/book.css?v=6" html.js.extra="external/reminders/reminders.js?v=1"/>
     </target>
     <target name="print" format="pdf" pdf-method="pdflatex" publication="print.ptx">
       <!-- colored boxes in the PDF, to match the website -->

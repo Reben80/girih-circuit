@@ -19,7 +19,8 @@
   border-radius: 6px;
 }
 .ptx-content iframe#fig-app-steps-app,
-.ptx-content iframe#fig-app-triangle-app {
+.ptx-content iframe#fig-app-triangle-app,
+.ptx-content iframe#fig-app-planimeter-app {
   min-height: 590px;
 }
 .ptx-content iframe#fig-app-tester-app {

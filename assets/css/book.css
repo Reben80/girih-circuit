@@ -18,6 +18,9 @@
   border: 1px solid #c9d3dc;
   border-radius: 6px;
 }
+.ptx-content iframe#fig-app-steps-app {
+  min-height: 590px;
+}
 .ptx-content iframe#fig-app-tester-app {
   max-width: none;
   height: min(900px, 90vh) !important;
@@ -302,6 +305,10 @@
 #gc-reminder-box a {
   color: #1d6fa5;
   white-space: nowrap;
+}
+:root.dark-mode .gc-reminder {
+  text-decoration-color: #8cc7ec;
+  border-bottom-color: #8cc7ec;
 }
 :root.dark-mode .gc-reminder:hover,
 :root.dark-mode .gc-reminder[aria-expanded="true"] {

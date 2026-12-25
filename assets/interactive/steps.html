@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steps, their sum, and closed walks</title>
+<link rel="stylesheet" href="style.css">
+<script src="girih.js"></script>
+<style>
+#chips { min-height:34px; gap:6px; }
+#chips button { border-width:2px; padding:3px 8px; font-variant-numeric:tabular-nums; }
+#chips button[aria-pressed=true] { background:var(--ink); color:#fff; }
+#s { cursor:pointer; }
+</style>
+</head>
+<body>
+<svg id="s" role="application" tabindex="0" aria-label="A walk on a grid. Click a grid point to walk there, or choose one with the arrow keys and press Enter."></svg>
+<div class="row" id="chips" role="group" aria-label="The steps in order"></div>
+<div class="row"><button id="earlier">Move earlier</button><button id="later">Move later</button><button id="remove">Remove</button></div>
+<div class="row"><button id="home">Walk home</button><button id="shuffle">Shuffle all</button>
+<select id="pre" aria-label="Examples"><option value="">Examples</option><option value="0">3 right, 2 up, 3 left</option><option value="1">3 right, 2 up, 3 left, 2 down</option><option value="2">triangle</option><option value="3">edge of a bowtie</option><option value="4">edge of a bobbin</option></select></div>
+<p class="msg" id="m1"></p>
+<p class="msg out" id="m2"></p>
+<script>
+const st = new Stage($('s'), -4, 6, -2, 4), COLORS = ['#2c6fa8', '#b4531a', '#1c7a3a', '#8a3fa8', '#9a6b00', '#0f7c80', '#b3316a', '#5b6b78'], MAX = 8;
+const edge = word => word.map(k => dir(k).map(t => 2 * t));
+const PRESETS = [[[3, 0], [0, 2], [-3, 0]], [[3, 0], [0, 2], [-3, 0], [0, -2]], [[4, 0], [-1, 3], [-3, -3]], edge(BOWTIE), edge(BOBBIN)];
+let steps, selected, ghost, note, cursor = null;
+const zero = v => Math.abs(v[0]) < 1e-9 && Math.abs(v[1]) < 1e-9;
+const path = list => list.reduce((p, s) => [...p, add(p[p.length - 1], s.v)], [[0, 0]]);
+const short = t => num(t, Math.abs(t - Math.round(t)) < 1e-9 ? 0 : 2);
+const pair = v => `(${short(v[0])}, ${short(v[1])})`;
+const terms = i => steps.map((s, k) => { const t = short(s.v[i]), minus = t[0] === '−'; return k ? (minus ? ' − ' + t.slice(1) : ' + ' + t) : t; }).join('');
+const words = v => [[v[0], 'to the right', 'to the left'], [v[1], 'up', 'down']].filter(([t]) => Math.abs(t) > 1e-9).map(([t, a, b]) => short(Math.abs(t)) + ' ' + (t > 0 ? a : b)).join(' and ');
+
+function load(list) {
+  cursor = null;
+  steps = list.map((v, i) => ({ v, color: COLORS[i] }));
+  selected = -1; ghost = null; note = '';
+  draw();
+}
+function push(v) {
+  if (steps.length >= MAX || zero(v)) return;
+  steps.push({ v, color: COLORS.find(c => !steps.some(s => s.color === c)) });
+  selected = -1; ghost = null; note = '';
+  draw();
+}
+function reorder(next, keep) {
+  ghost = path(steps); steps = next; selected = keep;
+  note = 'New order, same end point. The old path is gray. ';
+  draw();
+}
+function draw() {
+  const p = path(steps), end = p[p.length - 1], closed = steps.length > 0 && zero(end), [a, b, c, d] = bounds([p, ghost || p], 0.8);
+  const x0 = Math.floor(Math.min(-4, a)), x1 = Math.ceil(Math.max(6, b)), y0 = Math.floor(Math.min(-2, c)), y1 = Math.ceil(Math.max(4, d));
+  st.view(x0, x1, y0, y1); st.clear();
+  for (let x = x0; x <= x1; x++) st.line([x, y0], [x, y1], 'var(--line)', 0.12);
+  for (let y = y0; y <= y1; y++) st.line([x0, y], [x1, y], 'var(--line)', 0.12);
+  if (ghost) for (let i = 1; i < ghost.length; i++) st.arrow(ghost[i - 1], ghost[i], '#b3bfc8', 0.4);
+  steps.forEach((s, i) => {
+    st.arrow(p[i], p[i + 1], s.color, i === selected ? 1.1 : 0.65);
+    const l = Math.hypot(...s.v), m = p[i].map((t, k) => (t + p[i + 1][k]) / 2 + 0.32 * [s.v[1], -s.v[0]][k] / l);
+    st.text(m, i + 1, 3.2, s.color, { 'font-weight': 700 });
+  });
+  if (steps.length && !closed) st.line(end, [0, 0], 'var(--red)', 0.4, { 'stroke-dasharray': st.unit });
+  if (cursor) st.dot(cursor, 'none', 1.6, { stroke: 'var(--blue)', 'stroke-width': 0.5 * st.unit });
+  st.dot([0, 0], 'var(--ink)', 1.1);
+  if (steps.length && !closed) st.dot(end, 'var(--red)', 1.1);
+  st.text([0, -0.45], closed ? 'start = end' : 'start', 3, 'var(--ink)', { 'font-weight': 700 });
+  if (steps.length && !closed) st.text(add(end, [0, 0.45]), 'end', 3, 'var(--red)', { 'font-weight': 700 });
+
+  $('chips').replaceChildren(...steps.map((s, i) => {
+    const e = document.createElement('button');
+    e.textContent = `${i + 1}: ${pair(s.v)}`; e.style.borderColor = s.color;
+    e.setAttribute('aria-pressed', i === selected);
+    e.onclick = () => { selected = i === selected ? -1 : i; draw(); $('chips').children[i].focus(); };
+    return e;
+  }));
+  $('earlier').disabled = selected < 1; $('later').disabled = selected < 0 || selected === steps.length - 1;
+  $('remove').disabled = selected < 0; $('shuffle').disabled = steps.length < 2;
+  $('home').disabled = !steps.length || closed || steps.length >= MAX;
+  if (!steps.length) { $('m1').className = 'msg'; $('m1').textContent = 'Click a grid point to take the first step.'; $('m2').textContent = ''; return; }
+  verdict($('m1'), closed, closed ? 'The steps add up to (0, 0). The walk is closed.' : `The steps add up to ${pair(end)}. You end ${words(end)} from the start.`);
+  $('m2').textContent = note + `Across: ${terms(0)} = ${short(end[0])}.  Up: ${terms(1)} = ${short(end[1])}.`;
+}
+$('s').addEventListener('click', ev => { cursor = null; const p = path(steps); push(add(st.point(ev).map(Math.round), p[p.length - 1], -1)); });
+$('s').addEventListener('keydown', ev => {
+  const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[ev.key], end = path(steps).pop();
+  if (!d && !(ev.key === 'Enter' && cursor)) return;
+  ev.preventDefault();
+  if (d) { cursor = add(cursor || end.map(Math.round), d); draw(); } else push(add(cursor, end, -1));
+});
+$('s').addEventListener('blur', () => { if (cursor) { cursor = null; draw(); } });
+$('home').onclick = () => push(path(steps).pop().map(t => -t));
+$('remove').onclick = () => { steps.splice(selected, 1); selected = -1; ghost = null; note = ''; draw(); };
+const move = by => () => { const n = [...steps], [s] = n.splice(selected, 1); n.splice(selected + by, 0, s); reorder(n, selected + by); };
+$('earlier').onclick = move(-1); $('later').onclick = move(1);
+$('shuffle').onclick = () => {
+  let n;
+  do n = steps.map(s => [Math.random(), s]).sort((a, b) => a[0] - b[0]).map(t => t[1]); while (n.every((s, i) => s === steps[i]));
+  reorder(n, -1);
+};
+$('pre').onchange = e => { if (e.target.value) load(PRESETS[e.target.value]); e.target.value = ''; };
+load(PRESETS[0]);
+</script>
+</body>
+</html>

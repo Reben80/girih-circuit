@@ -549,6 +549,21 @@ def f_orbit():
         for i,c in enumerate(R['C']): txt(ax,c,str(g[i]),fontsize=17,weight='bold' if i==st else 'normal',color=RED if i==st else INK)
         m=sum(R['C'])/6;ax.set_title(t,fontsize=12.5);c=R['C'][st];d=(R['C'][(st+(-1 if rv else 1))%6]-c);n=(c-m)/abs(c-m);arrow(ax,c+n*1.95,c+n*1.95+d*.45,c=RED,lw=2.4);x=ax.get_xlim();y=ax.get_ylim();fin(ax,x[0]-.5,x[1]+.5,y[0]-.7,y[1]+.5)
     save(f,'45_reading_codes')
+def f_closed():
+    f,a=plt.subplots(1,3,figsize=(13,4.3));G='#1c7a3a';V='#8a3fa8';O='#b4531a'
+    def walk(ax,steps,cols,names,off=.3):
+        p=0j
+        for v,c,n in zip(steps,cols,names): arrow(ax,p,p+v,c=c,lw=2.6);txt(ax,p+v/2-1j*v/abs(v)*(off*(2.05 if len(n)>1 and v.real==0 else 1)),n,color=c,fontsize=11.5);p+=v
+        return p
+    for ax in a:
+        for k in range(-1,6): ax.plot([k,k],[-1,4],color='#dfe6ec',lw=.8,zorder=0)
+        for k in range(-1,5): ax.plot([-1,5],[k,k],color='#dfe6ec',lw=.8,zorder=0)
+    ax=a[0];e=walk(ax,(3,2j,-3),(BLUE,O,G),('(3, 0)','(0, 2)','(−3, 0)'),.38);ax.plot([0,0],[0,2],color=RED,ls='--',lw=1.6);ax.plot(0,2,'o',color=RED);txt(ax,-.6+2.05j,'end',color=RED,weight='bold')
+    ax.set_title('Open: the sum is (0, 2)',fontsize=13)
+    ax=a[1];walk(ax,(3,2j,-3,-2j),(BLUE,O,G,V),('(3, 0)','(0, 2)','(−3, 0)','(0, −2)'),.38);ax.set_title('Closed: the sum is (0, 0)',fontsize=13)
+    ax=a[2];S=(3,1+2j,-2+1j);C=(BLUE,O,G);walk(ax,S,C,'123');e=walk(ax,S[::-1],C[::-1],'321',-.3);ax.plot(e.real,e.imag,'o',color=RED);txt(ax,e+.4j,'same end',color=RED,weight='bold');ax.set_title('Another order: another path, the same end',fontsize=13)
+    for ax,x in zip(a,(-.6,-.6,-.55)): ax.plot(0,0,'o',color=INK);txt(ax,x-.35j,'start',weight='bold');fin(ax,-2.6,5.1,-1.1,4.1)
+    save(f,'46_closed_walks')
 if __name__=='__main__':
     import sys
     from multiprocessing import Pool

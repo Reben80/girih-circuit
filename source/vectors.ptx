@@ -13,15 +13,30 @@
 The <term>length</term> of <m>u</m> is <m>|u|=\sqrt{u_1^2+u_2^2}</m>. A vector of length 1 is a <term>unit vector</term>.</p></statement></definition>
 <p>The step from a point <m>P</m> to a point <m>Q</m> is <m>Q-P</m>, so the distance between them is <m>|Q-P|</m>. The paper usually compares squared distances, to avoid square roots.</p>
 <figure xml:id="fig-vectors"><caption>Left: adding steps. Right: turning an arrow, the subject of the next chapter.</caption><image source="figures/16_vectors" width="85%"><shortdescription>Arrows u and v placed head to tail with their sum; an arrow z and the same arrow turned by 36 degrees.</shortdescription></image></figure>
+<p>A <term>walk</term> is a list of steps, taken one after another. You start at some point, take the first step, take the next step from the place where you now are, and so on. A walk is <term>closed</term> if it ends where it started. In the next example, follow the steps with a finger.</p>
+<example xml:id="ex-grid-walk"><title>A walk on a grid</title><statement><p>Go 3 to the right, 2 up, and 3 to the left. Where are you, seen from the start? Which step brings you home?</p></statement>
+<solution><p>As vectors the steps are <m>(3,0)</m>, <m>(0,2)</m> and <m>(-3,0)</m>. Add the first coordinates, and then the second ones:
+<md>\begin{aligned}\amp (3,0)+(0,2)+(-3,0)\\\amp \quad=(3+0-3,\ 0+2+0)=(0,2).\end{aligned}</md>
+So you are 2 above the start, as in the left picture of Figure<nbsp/><xref ref="fig-closed" text="global"/>. The step home is <m>(0,-2)</m>, which is 2 down. With this fourth step the sum is <m>(0,0)</m>, and the walk is closed.</p></solution>
+</example>
+<figure xml:id="fig-closed"><caption>Left: three steps that do not lead back. Middle: a fourth step closes the walk. Right: the same three steps in two orders.</caption><image source="figures/46_closed_walks" width="100%"><shortdescription>Three walks drawn with arrows on a grid. The first ends 2 above its start. The second is a rectangle that returns to its start. The third shows steps 1, 2, 3 and 3, 2, 1, two paths with the same end point.</shortdescription></image></figure>
+<p>The next proposition says that this always works: to know where a walk ends, you do not have to draw it. You only have to add.</p>
 <proposition xml:id="prop-closed"><title>Closed walks</title><statement><p>A walk with steps <m>v_1,\dots,v_n</m> ends where it started if and only if <m>v_1+\dots+v_n=0</m>. Changing the order of the steps does not change the end point.</p></statement>
-<proof><p>The walk starts at <m>P</m> and ends at <m>P+v_1+\dots+v_n</m>. This is <m>P</m> exactly when the sum is zero. Addition of vectors does not depend on the order.</p></proof>
+<proof><p>Call the starting point <m>P</m>. After the first step you are at <m>P+v_1</m>, after the second at <m>P+v_1+v_2</m>, and after the last at <m>P+v_1+\dots+v_n</m>. This is <m>P</m> exactly when the sum of all steps is zero, that is, <m>(0,0)</m>. For the order, remember that vectors are added coordinate by coordinate, and numbers can be added in any order: <m>3+0-3</m> is the same as <m>-3+3+0</m>.</p></proof>
 </proposition>
+<p>In Figure<nbsp/><xref ref="fig-app-steps" text="global"/> you can build walks yourself. Click a grid point to walk there. The numbered boxes list your steps, and the line at the bottom adds them up. Notice two things. The walk is closed at the very moment when both sums are 0. And when you change the order of the steps, the path can look completely different, but the end point stays where it is.</p>
+<figure xml:id="fig-app-steps"><caption>Interactive: build a walk step by step, and change the order of the steps.</caption><interactive xml:id="fig-app-steps-app" iframe="interactive/steps.html" width="100%" aspect="620:600"><static><image source="figures/app-steps.png" width="70%"><shortdescription>A picture of the interactive figure.</shortdescription></image></static></interactive></figure>
+<paragraphs><title>Try this</title><p><ol><li><p>The figure starts with 3 right, 2 up, 3 left. Press <q>Walk home</q>. Which step was added?</p></li>
+<li><p>Click one of the boxes, and press <q>Move earlier</q> or <q>Move later</q>. What changes, and what does not?</p></li>
+<li><p>Under <q>Examples</q>, choose the edge of a bowtie. Why must the sum be <m>(0,0)</m>? Now press <q>Shuffle all</q>. Is it still a closed walk? Is it still a bowtie?</p></li>
+</ol></p></paragraphs>
+<p>This is why the book needs the proposition. Going once around a tile brings you back to the corner where you began, so the sides of a tile, taken as arrows, always add up to zero. The same is true for a ring of decagons: the steps from center to center must bring you back to the first decagon. So one addition tells us whether a ring closes.</p>
 <example xml:id="ex-walk"><title>Opposite steps cancel</title><statement><p>A walk has steps <m>(1,0)</m>, <m>(2,3)</m>, <m>(-1,0)</m>, <m>(-2,-3)</m>. Does it close?</p></statement>
 <solution><p>Yes. The first and third steps cancel, and so do the second and fourth. They need not be neighbors in the walk. The paper stretches a ring in just this way: it inserts two opposite steps far apart.</p></solution>
 </example>
-<exercise xml:id="chk-close"><statement><p>Three steps of a closed walk are <m>(3,1)</m>, <m>(-1,2)</m> and <m>(1,-5)</m>. What is the fourth and last step, and how long is it?</p></statement>
+<exercise xml:id="chk-close"><statement><p>Three steps of a closed walk are <m>(3,1)</m>, <m>(-1,2)</m> and <m>(1,-5)</m>. Find the fourth and last step. What is the length of that one step?</p></statement>
 <hint><p>All four add up to <m>(0,0)</m>.</p></hint>
-<solution><p>The first three add up to <m>(3,-2)</m>, so the last step is <m>(-3,2)</m>, with length <m>\sqrt{13}</m>.</p></solution>
+<solution><p>The first three add up to <m>(3,-2)</m>, so the last step is <m>(-3,2)</m>. Its length is <m>\sqrt{(-3)^2+2^2}=\sqrt{13}\approx3.61</m>. This is the length of the last step alone, not of the whole walk.</p></solution>
 </exercise>
 <historical xml:id="note-a-word-for-something"><title>A word for something that carries</title><p><em>Vector</em> is Latin for <q>carrier</q>. William Rowan Hamilton gave the word its mathematical meaning in the 1840s. The rule for adding arrows is much older. It is already in the <em>Mechanics</em> of Heron of Alexandria, from the first century.</p></historical>
 <reading-questions xml:id="quiz-les-vectors"><title>Quick check</title><exercise xml:id="quiz-les-vectors-1"><statement><p>When does a walk return to its start?</p></statement><choices randomize="yes"><choice correct="no"><statement><p>When it has an even number of steps</p></statement><feedback><p>A triangle closes with 3 steps.</p></feedback></choice>

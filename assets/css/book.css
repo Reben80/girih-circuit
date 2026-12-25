@@ -286,7 +286,7 @@
   z-index: 900;
   box-sizing: border-box;
   width: max-content;
-  max-width: min(340px, calc(100vw - 16px));
+  max-width: min(380px, calc(100vw - 16px));
   padding: 0.55em 0.8em;
   background: #fff;
   color: #1f2d3a;
@@ -301,8 +301,18 @@
 #gc-reminder-box p {
   margin: 0;
 }
-#gc-reminder-box p + p {
-  margin-top: 0.4em;
+#gc-reminder-box div {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+}
+#gc-reminder-box div + div {
+  margin-top: 0.5em;
+}
+#gc-reminder-box svg {
+  --gc-red: #c8242b;
+  flex: none;
+  font-family: var(--font-body, sans-serif);
 }
 #gc-reminder-box a {
   color: #1d6fa5;
@@ -319,6 +329,9 @@
 :root.dark-mode #gc-reminder-box {
   background: #1e2a33;
   color: #e6edf2;
+}
+:root.dark-mode #gc-reminder-box svg {
+  --gc-red: #ff9a9a;
 }
 :root.dark-mode #gc-reminder-box a {
   color: #8cc7ec;

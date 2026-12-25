@@ -565,6 +565,22 @@ def f_orbit():
         for i,c in enumerate(R['C']): txt(ax,c,str(g[i]),fontsize=17,weight='bold' if i==st else 'normal',color=RED if i==st else INK)
         m=sum(R['C'])/6;ax.set_title(t,fontsize=12.5);c=R['C'][st];d=(R['C'][(st+(-1 if rv else 1))%6]-c);n=(c-m)/abs(c-m);arrow(ax,c+n*1.95,c+n*1.95+d*.45,c=RED,lw=2.4);x=ax.get_xlim();y=ax.get_ylim();fin(ax,x[0]-.5,x[1]+.5,y[0]-.7,y[1]+.5)
     save(f,'45_reading_codes')
+def f_tile_areas():
+    f,a=plt.subplots(1,3,figsize=(14,4.7),gridspec_kw=dict(width_ratios=[1,1.35,1.5]));w=T*s
+    def height(ax,x,y0,y1,t): ax.annotate('',xy=(x,y1),xytext=(x,y0),arrowprops=dict(arrowstyle='<->',color=BLUE,lw=1.4,shrinkA=0,shrinkB=0));txt(ax,x+.2+1j*(y0+y1)/2,t,color=BLUE,fontsize=15)
+    ax=a[0];p=walk(BT);poly(ax,p,BOW,lw=2);seg(ax,p[5],p[2],color=RED,ls='--',lw=2)
+    for z in(p[0]+.21+.15j,p[1]-.21+.15j,p[3]-.21-.15j,p[4]+.21-.15j): txt(ax,z,'72°',fontsize=12)
+    txt(ax,p[5]-.32,'216°',fontsize=12);txt(ax,.5-.15j,'1',fontsize=14);txt(ax,.5+1j*(2*w+.15),'1',fontsize=14);txt(ax,1.0+1j*(w+.12),'2 − τ',color=RED,fontsize=13);seg(ax,1+0j,1.5+0j,color=PALE,lw=1);seg(ax,p[2],1.5+1j*w,color=PALE,lw=1);seg(ax,1+2j*w,1.5+2j*w,color=PALE,lw=1)
+    height(ax,1.35,0,w,'τs');height(ax,1.35,w,2*w,'τs');fin(ax,-.35,1.8,-.3,2.15);ax.set_title('Bowtie: area (2τ − 1)s ≈ 1.314',fontsize=13)
+    ax=a[1];p=walk(BB,6,-.5+1j*s);poly(ax,p,BOB,lw=2);seg(ax,p[1],p[4],color=RED,ls='--',lw=2)
+    txt(ax,p[1]+.52+.13j,'72°',fontsize=12);txt(ax,p[4]-.52-.13j,'72°',fontsize=12)
+    for z in(p[2]+.16+.14j,p[3]-.16+.14j,p[0]+.16-.14j,p[5]-.16-.14j): txt(ax,z,'144°',fontsize=12)
+    txt(ax,-1j*(s+.15),'1',fontsize=14);txt(ax,1j*(s+.15),'1',fontsize=14);txt(ax,.0+.12j,'1 + τ',color=RED,fontsize=13);seg(ax,.5-1j*s,1.75-1j*s,color=PALE,lw=1);seg(ax,p[4],1.75+0j,color=PALE,lw=1);seg(ax,.5+1j*s,1.75+1j*s,color=PALE,lw=1)
+    height(ax,1.6,-s,0,'s');height(ax,1.6,0,s,'s');fin(ax,-1.45,2,-1.05,1.05);ax.set_title('Bobbin: area (τ + 2)s ≈ 2.127',fontsize=13)
+    ax=a[2]
+    for o,k,h,x,l in((0j,1,s,T/2,'s'),(1.45+0j,2,w,(T-1)/2,'τs')):
+        q=o+Z[k];poly(ax,[o,o+x,q],'#eef4fa',lw=1.8);seg(ax,o+x,q,color=BLUE,lw=4);txt(ax,o+x+(.13 if k==1 else .17)+.5j*h,l,color=BLUE,fontsize=15);txt(ax,o+Z[k]/2+(-.08+.1j if k==1 else -.13+.04j),'1',fontsize=14);ax.add_patch(Arc((o.real,0),.44,.44,theta1=0,theta2=36*k,color=INK));txt(ax,o+(.36+.1j if k==1 else .15+.09j),f'{36*k}°',fontsize=12 if k==1 else 10)
+    fin(ax,-.15,2.15,-.25,1.15);ax.set_title('The two heights: s = sin 36°, τs = sin 72°',fontsize=13);save(f,'53_tile_areas')
 def f_closed():
     f,a=plt.subplots(1,3,figsize=(13,4.3));G='#1c7a3a';V='#8a3fa8';O='#b4531a'
     def walk(ax,steps,cols,names,off=.3):
